@@ -1,0 +1,660 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=2em
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+
+\DeclareRobustCommand{\Sha}{\mathord{\text{\normalfont\rmfamily\ooalign{\hfil\rule{0.76em}{0.45pt}\hfil\cr I\kern-0.08em I\kern-0.08em I\cr}}}}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Prin}{\operatorname{Prin}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\num}{\operatorname{num}}
+\newcommand{\prim}{\operatorname{prim}}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\ur}{\mathrm{ur}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\im}{\operatorname{Im}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Five-isogeny descent, generic ranks, and exact rank five\\
+for elliptic curves with torsion $\Z/5\Z$}
+\author{Ryosuke Shiroshita\\[3pt]
+\small\href{mailto:Ryosuke.Shiroshita@exactory.ai}{Ryosuke.Shiroshita@exactory.ai}}
+\date{10 December 2026}
+\hypersetup{
+  pdftitle={Five-isogeny descent, generic ranks, and exact rank five for elliptic curves with torsion Z/5Z},
+  pdfauthor={Ryosuke Shiroshita}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Motivated by the open problem of deciding whether infinitely many elliptic curves $E/\Q$ with pairwise distinct $j$-invariants satisfy $E(\Q)_{\tors} \cong \Z/5\Z$ and algebraic rank $5$, we develop a uniform cyclic $5$-isogeny descent over the universal curve $E_t$ above $X_1(5)$, both over function fields of characteristic $0$ and over $\Q$. On the function-field side, we prove unconditionally that $\rank E_{t(k)}(\Q(C')) = 5$ on the genus-one curve $C'$ constructed by Dujella and Peral (\texttt{arXiv:2611.28977v2}, Theorem~3), resolving the open question of Section~4 of that preprint without finite-field point counting. The same method gives point-count-free re-proofs of the generic rank upper bounds $\le 4$ for Theorems~1 and~2 of Dujella and Peral, and proves unconditionally that Eroshkin's degree-$12$ family $E_{-s(T)}/\Q(T)$ satisfies $E_{-s(T)}(\Q(T))_{\tors} \cong \Z/5\Z$ and $\rank E_{-s(T)}(\Q(T)) \le 4$ (with invariant-subfield rank $r_1 = 1$, witnessed by an explicit section). On the arithmetic side, we introduce fixed-prime saturation of the $5$-isogeny Selmer matrix on Dujella and Peral's second degree-$8$ family, avoiding all quintic residue symbols at the moving prime factor of the degree-$16$ discriminant component. Assuming Schinzel's Hypothesis~H, this yields infinitely many distinct $j$-invariants with $E(\Q)_{\tors} \cong \Z/5\Z$, global root number $-1$, and $\rank E(\Q) \in \{4, 5\}$ (forcing exact rank $5$ if in addition either $\Sha(E/\Q)[5^\infty]$ is finite or the parity conjecture holds), as well as infinitely many with exact rank $4$ and $\Sha(E/\Q)[5] = 0$ under Schinzel's Hypothesis~H alone. Combining the same Selmer formula with an almost-prime sieve bound of Halberstam and Richert gives infinitely many specializations with torsion $\Z/5\Z$ and rank in a finite interval $[4, 3 + s]$ unconditionally. At $k = -2$, we certify $E_{-2641/20160}(\Q) \cong \Z/5\Z \oplus \Z^5$ and $\Sha(E_{-2641/20160}/\Q)[5] = 0$ elementarily without GRH. Finally, we prove five structural barriers showing why recent unconditional exact-rank methods using $2$-isogenies, quadratic twists, linear-form prime-value theorems, or abelian reciprocity do not apply directly on $X_1(5)$, and summarize heuristic and exact-Selmer exploratory searches covering over $1.53 \times 10^6$ split quadratic twists over $\Q(\sqrt{5})$ and $\cO_{\Q(\sqrt{-39})}$. The unconditional infinitude question for exact rank $5$ with torsion $\Z/5\Z$ remains open.
+
+\medskip
+\noindent\textit{MSC 2020:} 11G05 (primary); 11G20, 11G40, 11N32, 11N36 (secondary).\\
+\noindent\textit{Keywords:} elliptic curves, torsion subgroup $\Z/5\Z$, $5$-isogeny descent, generic rank, Schinzel's Hypothesis~H, Selmer groups.
+\end{abstract}
+
+\section{Introduction}
+
+Recent advances have established the existence of infinitely many elliptic curves $E/\Q$ with pairwise distinct $j$-invariants and prescribed exact small algebraic rank. Using maximal-rank rational elliptic surfaces with a $2$-torsion point, $2$-isogeny descent, and Kai's theorem on linear patterns of prime elements, Zywina~\cite{Zywina2026} proved unconditionally that every exact rank $r \in \{0, 1, 2, 3, 4\}$ occurs for infinitely many distinct $j$-invariants over every number field $K$. Over $\Q$, Aronow and Lopatto~\cite{AronowLopatto2026} proposed an unconditional construction for exact ranks $r \in \{5, 6, 7\}$ via conic base changes (K3 surfaces), $2$-isogeny descent across twelve binary linear discriminant factors, quadratic reciprocity, and the Green--Tao--Ziegler theorem (we note that their preprint has not been audited in full here). For fixed $j$-invariant, Achenjang and Woo~\cite{AchenjangWoo2026} proved simultaneous primality of binary linear forms together with one positive-definite imaginary-quadratic norm form and deduced infinitely many exact-rank-$2$ quadratic twists for admissible full-$2$-torsion curves over $\Q$.
+
+Much less is known once the torsion subgroup is fixed to contain no element of order $2$. In the case $E(\Q)_{\tors} \cong \Z/5\Z$, let $G(\Z/5\Z)$ denote the largest generic rank attained by a non-constant elliptic curve $E/\Q(T)$ with $\Z/5\Z \subseteq E(\Q(T))_{\tors}$, and let $C(\Z/5\Z)$ denote the largest $r$ for which infinitely many distinct $j$-invariants over $\Q$ satisfy $\Z/5\Z \subseteq E(\Q)_{\tors}$ and $\rank E(\Q) \ge r$. Eroshkin~\cite{Eroshkin2020} gave an unpublished degree-$12$ family over $X_1(5)$ showing $G(\Z/5\Z) \ge 4$. Recently, Dujella and Peral~\cite{DujellaPeral2026} constructed two non-isomorphic degree-$8$ dihedral families over $\Q(k)$ with torsion $\Z/5\Z$ and unconditional exact generic rank $4$, verified by point counting over finite fields $\F_\ell$, and pulled back their second family to the genus-one rank-$2$ curve
+\begin{equation}\label{eq:Cprime}
+  C' : w^2 = -5(3k^4 + 116k^3 - 218k^2 - 116k + 3),
+\end{equation}
+obtaining $\rank E_{t(k)}(\Q(C')) \ge 5$ and hence $C(\Z/5\Z) \ge 5$. Under the heuristic of Park, Poonen, Voight, and Wood combined with the $H^{1/6}$ count for torsion $\Z/5\Z$ (see \cite[Remark~8]{DujellaPeral2026}), rank $5$ is the borderline value $1 + 24/6 = 5$ for this torsion subgroup.
+
+These results motivate the following open question: do there exist infinitely many elliptic curves $E/\Q$, with pairwise distinct $j$-invariants, such that $E(\Q)_{\tors} \cong \Z/5\Z$ and algebraic rank $\rank E(\Q) = 5$? We do not resolve this question unconditionally. Instead, we exploit the explicit cyclic $5$-isogeny $\phi : E_t \to E_t'$ of the universal elliptic curve over $X_1(5)$ to establish five theorems, a sieve corollary, and a collection of structural obstructions.
+
+\begin{theorem}[Unconditional exact generic rank on $C'$]\label{thm:Cprime}
+Let $u(k) = (3k^4 + 16k^3 - 18k^2 - 16k + 3) / (3(k^2 + 1)^2)$, $t(k) = (5 - 9u(k)^2) / (90(u(k)^2 - 1))$, and let $C'/\Q$ be the smooth projective curve of genus $1$ with affine model~\eqref{eq:Cprime} from \cite[Theorem~3]{DujellaPeral2026}. Then
+\[
+  \rank E_{t(k)}(\Q(C')) = 5.
+\]
+In the decomposition $\rank E_{t(k)}(\Q(C')) = 4 + r_D + r_{Dh}$ of \cite[Section~4]{DujellaPeral2026}, we have $r_D = 1$ and $r_{Dh} = 0$. In particular, choosing sections $P_1, \dots, P_5 \in E_{t(k)}(\Q(C'))$ with the five explicit $x$-coordinates $x_1, \dots, x_5$ of \cite[Theorems~2 and~3]{DujellaPeral2026} yields a finite-index subgroup of $E_{t(k)}(\Q(C'))$.
+\end{theorem}
+
+In \cite[Section~4]{DujellaPeral2026}, the authors left $\rank E_{t(k)}(\Q(C'))$ open because the associated elliptic surfaces have parabolic cohomology of dimensions $16$ and $20$, requiring point counts over $\F_{13^8}$ and $\F_{13^{10}}$ at the first good prime $\ell = 13$. Cyclic $5$-isogeny descent over $\Q(s)$ avoids all Frobenius trace computations: the bound $r_D \le 1$ is certified by two simple roots of a degree-$16$ polynomial modulo $101$ and one root modulo $109$, and $r_{Dh} = 0$ is certified by point counts on a single auxiliary genus-one curve $E_W/\Q$ modulo $7$, $41$, and $137$. Remark~\ref{rem:DP12} applies the same method to give point-count-free proofs of the generic rank upper bounds $\le 4$ for \cite[Theorems~1 and~2]{DujellaPeral2026}. Applying it to Eroshkin's degree-$12$ family~\cite{Eroshkin2020} yields our second result.
+
+\begin{theorem}[Unconditional generic rank upper bound for Eroshkin's family]\label{thm:eroshkin}
+Let $t_{\mathrm{E}}(T) = -s(T)$ be Eroshkin's degree-$12$ parameter recorded in \cite[Section~6]{DujellaPeral2026}:
+\[
+  t_{\mathrm{E}}(T) = -\frac{(T^3 + 2T^2 - 4)(T^3 - 2T^2 + 4)(T^3 - 2T - 2)(T^3 - 2T + 2)}{12 T^2 (T^2 - 4)(T^2 - 1)(T^2 + 2T + 2)(T^2 - 2T + 2)},
+\]
+and set $z = T^2 + 4/T^2$, so that $\Q(T) = \Q(z)(\sqrt{z + 4}, \sqrt{z - 4})$ is a biquadratic extension of $\Q(z)$. Write $r_1 = \rank E_{t(z)}(\Q(z))$ and $r_F = \rank E_{t(z)}^F(\Q(z))$ for $F \in \{z + 4, z - 4, z^2 - 16\}$, where $t(z) = t_{\mathrm{E}}(T)$. Then unconditionally, with $E = E_{t_{\mathrm{E}}(T)}$, we have $E(\Q(T))_{\tors} \cong \Z/5\Z$ and
+\[
+  \rank E_{t_{\mathrm{E}}(T)}(\Q(T)) = r_1 + r_{z+4} + r_{z-4} + r_{z^2 - 16} \le 4,
+\]
+with $r_1 = 1$ (witnessed by the explicit non-torsion section $P_1 = ((4 - z)/(4(z - 5)),\, (z - 3)/(12(z - 5)))$ over $\Q(z)$) and $r_{z+4}, r_{z-4}, r_{z^2 - 16} \le 1$.
+\end{theorem}
+
+Combined with Eroshkin's four independent points over $\Q(T)$ (reported verified via height determinant $5922.44\dots$ at $T = 7/3$ in \cite[Section~6]{DujellaPeral2026}, though not printed explicitly there), Theorem~\ref{thm:eroshkin} implies $\rank E_{t_{\mathrm{E}}(T)}(\Q(T)) = 4$ with each of the four Klein-four eigenspaces having exact rank $1$. Together with Theorem~\ref{thm:Cprime} and Remark~\ref{rem:DP12}, cyclic $5$-isogeny descent certifies the exact generic rank upper bounds of all three known rank-$4$ families over $\Q(T)$ and of the rank-$5$ family over $\Q(C')$.
+
+Next, we specialize Dujella and Peral's second degree-$8$ family $E_{t(k)}$ to two explicit congruence progressions, Class~R5 and Class~R4 (defined in Section~\ref{sec:schinzel}), each producing an admissible $10$-tuple of irreducible polynomials in $\Z[n]$ of total degree $31$. Unlike quadratic residue symbols, quintic residuacity modulo a moving prime $q_*$ cannot be controlled by linear congruences (Proposition~\ref{prop:barriers}(4)). We bypass $q_*$ completely by prescribing eight fixed primes $q_1, \dots, q_8 \equiv 1 \pmod 5$ dividing the degree-$16$ discriminant factor $f_{10}(k)$ whose constant $8 \times 13$ submatrix $M_{\mathrm{fix}}$ already has full $\F_5$-rank $8$.
+
+\begin{theorem}[Conditional exact rank $5$]\label{thm:schinzel5}
+Let $g_1(n), \dots, g_{10}(n) \in \Z[n]$ be the admissible irreducible polynomials of Class~R5 defined in Section~\ref{sec:schinzel}, and assume Schinzel's Hypothesis~H for this $10$-tuple.
+\begin{enumerate}
+  \item There exist infinitely many elliptic curves $E/\Q$, with pairwise distinct $j$-invariants, such that $E(\Q)_{\tors} \cong \Z/5\Z$, $E$ is semistable with global root number $w(E) = -1$, $\dim_{\F_5} \Sel^{(\phi)}(E/\Q) = 1$, $\dim_{\F_5} \Sel^{(\hat{\phi})}(E'/\Q) = 5$, and $\rank E(\Q) \in \{4, 5\}$.
+  \item Assume in addition that for these curves either $\Sha(E/\Q)[5^\infty]$ is finite or the parity conjecture holds (specifically $(-1)^{\rank E(\Q)} = w(E)$). Then there exist infinitely many elliptic curves $E/\Q$, with pairwise distinct $j$-invariants, such that $E(\Q)_{\tors} \cong \Z/5\Z$ and $\rank E(\Q) = 5$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Conditional exact rank $4$]\label{thm:schinzel4}
+Let $g_1'(n), \dots, g_{10}'(n) \in \Z[n]$ be the admissible irreducible polynomials of Class~R4 defined in Section~\ref{sec:schinzel}. Assuming Schinzel's Hypothesis~H for this $10$-tuple alone, there exist infinitely many elliptic curves $E/\Q$, with pairwise distinct $j$-invariants, such that $E(\Q)_{\tors} \cong \Z/5\Z$, $\rank E(\Q) = 4$, and $\Sha(E/\Q)[5] = 0$.
+\end{theorem}
+
+\begin{corollary}[Unconditional bounded-rank interval]\label{cor:sieve}
+Let $h_i(n) = f_i(678 + 194040 n) / c_i \in \Z[n]$ ($1 \le i \le 10$) be the admissible $10$-tuple of Section~\ref{sec:schinzel} with $c_{10} = 1$. By Halberstam and Richert~\cite[Theorem~10.4]{HalberstamRichert1974} (as cited in \cite[Theorem~2.7]{Melistas2024}), there exist an explicitly computable integer $s \ge 1$ and a constant $C > 0$ such that for all sufficiently large $X$, at least $C X / (\log X)^{10}$ integers $1 \le n \le X$ give specializations $k = 678 + 194040 n$ with $E_{t(k)}(\Q)_{\tors} \cong \Z/5\Z$ and $4 \le \rank E_{t(k)}(\Q) \le 3 + s$ (realizing infinitely many pairwise distinct $j$-invariants).
+\end{corollary}
+
+In the absence of rational $2$-torsion, standard rank computations via general $2$-descent in PARI/GP can rely on GRH to certify class groups of cubic number fields (see \cite[Remark~7]{DujellaPeral2026}). Using our exact $5$-isogeny Selmer formula (Lemma~\ref{lem:selmerQ}) together with six explicit rational points gives an elementary, self-contained certification of exact rank $5$.
+
+\begin{theorem}[Unconditional GRH-free exact rank $5$]\label{thm:km2}
+Specializing \cite[Theorem~2]{DujellaPeral2026} at $k = -2$ yields $t_0 = -2641/20160$ and the elliptic curve
+\[
+  E_{t_0} : y^2 + \frac{22801}{20160} xy + \frac{2641}{20160} y = x^3 + \frac{2641}{20160} x^2.
+\]
+Unconditionally (without GRH, BSD, or floating-point height approximations),
+\[
+  E_{t_0}(\Q) \cong \Z/5\Z \oplus \Z^5 \qquad \text{and} \qquad \Sha(E_{t_0}/\Q)[5] = 0.
+\]
+\end{theorem}
+
+We also record unconditional Selmer bounds on the additional specializations $k = 3/2, 4, 5, 9$ of \cite[Theorem~2]{DujellaPeral2026} and $k = -23, -19/8$ on $C'$ (Section~\ref{sec:fiber}), confirming exact rank $4$ at $k = 3/2$, $\rank \le 5$ at $k = 4, 5, 9$, $5 \le \rank \le 6$ at $k = -23$, and root-number sign variation on $C'(\Q)$.
+
+\begin{proposition}[Structural barriers on $X_1(5)$]\label{prop:barriers}
+The following obstructions hold unconditionally over $\Q$.
+\begin{enumerate}
+  \item No elliptic curve $E/\Q$ with $E(\Q)_{\tors} \cong \Z/5\Z$ admits a $\Q$-rational $2$-isogeny. For prime $p \neq 2, 5$, only finitely many $\overline{\Q}$-isomorphism classes of elliptic curves over $\Q$ admit both a $\Q$-rational $5$-isogeny and a $\Q$-rational $p$-isogeny.
+  \item If $E/\Q$ has a $\Q$-rational point of order $5$ and $d \in \Q^\times \setminus (\Q^\times)^2$, then $E^d(\Q)[5] = 0$.
+  \item Let $B/\Q$ be a smooth projective geometrically integral curve of genus $g$, and let $E/\Q(B)$ be a non-constant elliptic curve with a $\Q(B)$-rational point of order $5$, induced via Tate normal form by a degree-$d$ morphism $\pi : B \to X_1(5) \cong \PP^1$. Put $a = |\pi^{-1}(0)(\overline{\Q})|$, $b = |\pi^{-1}(\infty)(\overline{\Q})|$, and $c = |\pi^{-1}(\{\alpha, \bar{\alpha}\})(\overline{\Q})|$, where $\alpha, \bar{\alpha} = (11 \pm 5\sqrt{5})/2$ are the roots of $t^2 - 11t - 1$. Then
+  \[
+    \rank E(\overline{\Q}(B)) \le \rank E(\C(B)) \le a + b + c + 2g - 2d - 2 \le c + 2g - 2.
+  \]
+  In particular, when $g = 0$ and $\rank E(\overline{\Q}(\PP^1)) \ge 5$, we must have $c \ge 8$ (with $c$ even) and $d \ge 4$; writing $\pi([M : N]) = A(M, N)/B(M, N)$ with coprime homogeneous $A, B \in \Z[M, N]$ of degree $d$, every non-constant irreducible homogeneous factor of $A^2 - 11AB - B^2$ in $\Z[M, N]$ has even degree $\ge 2$, and its radical has degree $c \ge 8$.
+  \item For any fixed prime $\ell \neq 5$ and any prime $q \equiv 1 \pmod 5$ with $q \neq \ell$, we have $\ell \in (\F_q^\times)^5$ if and only if $q$ splits completely in $\Q(\zeta_5, \ell^{1/5})$. Because $\Gal(\Q(\zeta_5, \ell^{1/5})/\Q) \cong \mathrm{AGL}_1(\F_5) \cong C_5 \rtimes C_4$ is non-abelian of order $20$, the condition $\ell \in (\F_q^\times)^5$ cannot be prescribed by admissible congruence conditions on $q$ (compatible with $q \equiv 1 \pmod 5$) or on primitive linear forms $aM + bN$.
+  \item For any quadratic polynomial $F(t) = At^2 + Bt + C \in \Q[t]$ lying in the unique cyclotomic square class $F(\alpha) \in ((-5 - \sqrt{5})/2) \cdot (\Q(\sqrt{5})^\times)^2$ generating $\Q(\zeta_5)$ over $\Q(\sqrt{5})$, we have $(-\bar{\alpha})F(\alpha) + \alpha F(\bar{\alpha}) = 5\sqrt{5}(A + C) < 0$, so $A + C < 0$ and at most one of $A, C$ is a rational square.
+\end{enumerate}
+\end{proposition}
+
+In Section~\ref{sec:prelim} we establish the general local Kummer image lemma and the global Selmer matrix formula over $\Q$. Sections~\ref{sec:Cprime} and~\ref{sec:eroshkin} prove Theorems~\ref{thm:Cprime} and~\ref{thm:eroshkin}. Section~\ref{sec:schinzel} constructs Classes~R5 and~R4 and proves Theorems~\ref{thm:schinzel5} and~\ref{thm:schinzel4} and Corollary~\ref{cor:sieve}. Section~\ref{sec:fiber} proves Theorem~\ref{thm:km2} and lists the additional fiber bounds. Section~\ref{sec:barriers} proves Proposition~\ref{prop:barriers}. Section~\ref{sec:searches} summarizes our exploratory C searches for $G(\Z/5\Z) \ge 5$ and $C(\Z/5\Z) \ge 6$ (including over $1.53 \times 10^6$ split quadratic twists over $\Q(\sqrt{5})$ and $\cO_{\Q(\sqrt{-39})}$, plus follow-up Klein-four, Galois-cover, degree-$3$ moduli, and $48$-prime exact $5$-Selmer scans), and Section~\ref{sec:data} records code availability and open problems.
+
+\section{Preliminaries on cyclic \texorpdfstring{$5$}{5}-isogeny descent}\label{sec:prelim}
+
+Let $K$ be any field of characteristic $0$. Every elliptic curve $E/K$ equipped with a $K$-rational point $P$ of order $5$ is $K$-isomorphic via Tate normal form to
+\[
+  E_t : y^2 + (1 - t)xy - ty = x^3 - tx^2, \qquad P = (0, 0),
+\]
+for a unique parameter $t \in K \setminus \{0\}$ with $t^2 - 11t - 1 \neq 0$. The nonzero multiples of $P$ are $P = (0, 0)$, $2P = (t, t^2)$, $3P = (t, 0)$, and $4P = (0, t)$. Its invariants are $b_2 = t^2 - 6t + 1$, $b_4 = t(t - 1)$, $b_6 = t^2$, $b_8 = -t^3$,
+\begin{align*}
+  c_4(t) &= t^4 - 12t^3 + 14t^2 + 12t + 1, \\
+  c_6(t) &= -(t^2 + 1)(t^4 - 18t^3 + 74t^2 + 18t + 1), \\
+  \Delta(t) &= t^5 (t^2 - 11t - 1).
+\end{align*}
+One checks directly that $\Res_t(c_4(t), t^2 - 11t - 1) = 25$, $\disc_t(t^2 - 11t - 1) = 125$, $c_4(0) = 1$, $c_6(0) = -1$, and $\Res_t(c_4(t)^3, \Delta(t)) = 5^6 \neq 0$, so $j(E_t) = c_4(t)^3 / \Delta(t)$ has degree $12$. Throughout the paper we set $\alpha = (11 + 5\sqrt{5})/2$ and $\bar{\alpha} = (11 - 5\sqrt{5})/2$ for the roots of $t^2 - 11t - 1$.
+
+The normalized V\'elu quotient $\phi : E_t \to E_t' = E_t / \langle P \rangle$ is given by
+\[
+  E_t' : y^2 + (1 - t)xy - ty = x^3 - tx^2 + (-5t^3 - 10t^2 + 5t)x + (-t^5 - 10t^4 + 5t^3 - 15t^2 + t),
+\]
+with $c_4'(t) = t^4 + 228t^3 + 494t^2 - 228t + 1$, $\Delta'(t) = t(t^2 - 11t - 1)^5$, $c_4'(0) = 1$, $c_6'(0) = -1$, $\Res_t(c_4'(t), t^2 - 11t - 1) = 5^{10}$, and $\phi^* \omega_{E_t'} = \omega_{E_t}$ for the standard invariant differentials $\omega = dx / (2y + (1 - t)x - t)$. Replacing $t$ by $-1/t$ yields a $K$-isomorphism $E_{-1/t} \xrightarrow{\sim} E_t$,
+\[
+  (x, y) = (t + t^2 X,\; t^2 + t^3 X + t^3 Y),
+\]
+which maps $(0, 0) \in E_{-1/t}(K)$ to $2P = (t, t^2) \in E_t(K)$ and therefore preserves $\langle P \rangle$ and the cyclic $5$-isogeny.
+
+Let $\hat{\phi} : E_t' \to E_t$ be the dual $5$-isogeny. As $G_K$-modules, $E_t[\phi] = \langle P \rangle \cong \Z/5\Z$, and the Weil pairing identifies $E_t'[\hat{\phi}] \cong \mu_5$. Whenever $E_t(K)$ is finitely generated (and analogously for any quadratic twist $E_t^F$ and $(E_t')^F$ over $K$), the snake lemma applied to $E_t(K) \xrightarrow{\phi} E_t'(K) \xrightarrow{\hat{\phi}} E_t(K)$ gives
+\begin{equation}\label{eq:rank-formula}
+  \rank E_t(K) = \dim_{\F_5} \frac{E_t'(K)}{\phi(E_t(K))} + \dim_{\F_5} \frac{E_t(K)}{\hat{\phi}(E_t'(K))} - \dim_{\F_5} E_t(K)[\phi] - \dim_{\F_5} E_t'(K)[\hat{\phi}].
+\end{equation}
+Kummer theory yields injective connecting homomorphisms
+\begin{align*}
+  \delta_{E'} &: \frac{E_t'(K)}{\phi(E_t(K))} \hookrightarrow H^1(K, \Z/5\Z) = \Hom_{\mathrm{cont}}(G_K, \Z/5\Z), \\
+  \delta_E &: \frac{E_t(K)}{\hat{\phi}(E_t'(K))} \hookrightarrow H^1(K, \mu_5) \cong K^\times / (K^\times)^5.
+\end{align*}
+On $E_t$, we have $\divv(y) = 2(P) + (3P) - 3(\cO)$, $\divv(y - tx) = (P) + 2(2P) - 3(\cO)$, and $\divv(x - t) = (2P) + (3P) - 2(\cO)$, so
+\[
+  f_{5, P}(x, y) = \frac{y^2 (y - tx)}{(x - t)^2} \in K(E_t)^\times
+\]
+has divisor $5(P) - 5(\cO)$. In the local uniformizer $z = -x/y$ at $\cO$, we have $x = z^{-2}(1 + \cdots)$ and $y = -z^{-3}(1 + \cdots)$, so $f_{5, P} = -z^{-5}(1 + \cdots)$ with leading coefficient $-1 = (-1)^5 \in (K^\times)^5$. Since $\hat{\phi}^* \omega_{E_t} = 5 \omega_{E_t'}$, we have $\hat{\phi}^* z = 5 z' + O((z')^2)$ in the uniformizer $z'$ on $E_t'$, so $f_{5, P} \circ \hat{\phi}$ has leading coefficient $-5^{-5} \in (K^\times)^5$ and thus equals $g_P^5$ for some $g_P \in K(E_t')^\times$. By the Weil-pairing description of the Kummer map~\cite{Schaefer1998,Silverman2009}, the assignment $Q \mapsto f_{5, P}(Q) \bmod (K^\times)^5$ for $Q \notin \{\cO, P, 2P, 3P\}$ extends uniquely to a homomorphism $E_t(K) \to K^\times / (K^\times)^5$ representing $\delta_E$ (up to a fixed scalar in $\F_5^\times$), with kernel $\hat{\phi}(E_t'(K))$. At $4P = (0, t)$, we obtain $f_{5, P}(4P) = t^3 / t^2 = t$, hence $\delta_E(P) \equiv t^{-1} \pmod{(K^\times)^5}$.
+
+\begin{lemma}[Exact local Kummer images]\label{lem:local}
+Let $M$ be a complete discretely valued field of characteristic $0$ with valuation $v$, valuation ring $\cO_M$, maximal ideal $\fm_M$, and residue field $\kappa$. Let $t \in M \setminus \{0\}$ with $t^2 - 11t - 1 \neq 0$, and put $n = v(t)$.
+\begin{enumerate}
+  \item \emph{Good reduction ($n = 0$, $v(t^2 - 11t - 1) = 0$, $\operatorname{char}(\kappa) \neq 5$).} Every class in $\im(\delta_{E', M})$ is unramified, and every $[f] \in \im(\delta_{E, M})$ satisfies $v(f) \equiv 0 \pmod 5$. When $M = \Q_p$ ($p \neq 5$), $\im(\delta_{E', p}) = H^1_{\ur}(\Q_p, \Z/5\Z)$ (order $5$) and $\im(\delta_{E, p}) = \Z_p^\times / (\Z_p^\times)^5$.
+  \item \emph{Fibers over $t = 0$ or $t = \infty$ ($n \neq 0$, any residue characteristic, including $\operatorname{char}(\kappa) \in \{2, 3, 5\}$).} Both $E_t$ and $E_t'$ have split multiplicative reduction (of types $I_{5|n|}$ and $I_{|n|}$), $\im(\delta_{E', M}) = 0$, and $\im(\delta_{E, M}) = M^\times / (M^\times)^5$.
+  \item \emph{Fibers over $t^2 - 11t - 1 = 0$ ($n = 0$, $m = v(t^2 - 11t - 1) > 0$, $\operatorname{char}(\kappa) \neq 5$).} Both $E_t$ and $E_t'$ are minimal with multiplicative reduction of types $I_m$ and $I_{5m}$, and every $[f] \in \im(\delta_{E, M})$ satisfies $v(f) \equiv 0 \pmod 5$. If $E_t$ is split multiplicative over $M$ (which holds automatically whenever $\mu_5 \subset \kappa$), then $\im(\delta_{E, M}) = 0$. When $M = \Q_q$ with $q \equiv 1 \pmod 5$, $\im(\delta_{E, q}) = 0$ and $\im(\delta_{E', q}) = H^1(\Q_q, \Z/5\Z)$ (order $25$). When $M = \Q_q$ with $q \equiv 4 \pmod 5$, $E_t$ is non-split multiplicative, $\im(\delta_{E, q}) = 0$, and $\im(\delta_{E', q}) = H^1_{\ur}(\Q_q, \Z/5\Z) = H^1(\Q_q, \Z/5\Z)$ (order $5$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Both models have good reduction over $\cO_M$. Over the maximal unramified extension $M^{\ur}$ (whose valuation ring is strictly Henselian), $\phi$ and $\hat{\phi}$ extend to finite \'etale isogenies of N\'eron models and are therefore surjective on $M^{\ur}$-points by properness and strict Henselianity. This gives the first assertion. For $M = \Q_p$ ($p \neq 5$), we have $c_p(E_t) = c_p(E_t') = 1$, $|\phi^* \omega_{E_t'}/\omega_{E_t}|_p^{-1} = 1$, and $|\hat{\phi}^* \omega_{E_t}/\omega_{E_t'}|_p^{-1} = |5|_p^{-1} = 1$. Schaefer's local image formula~\cite[Lemma~3.8]{Schaefer1996} yields $\#\im(\delta_{E', p}) = \#E_t(\Q_p)[\phi] = 5 = \#H^1_{\ur}(\Q_p, \Z/5\Z)$ and $\#\im(\delta_{E, p}) = \#E_t'(\Q_p)[\hat{\phi}] = \#\mu_5(\Q_p) = |\Z_p^\times / (\Z_p^\times)^5|$.
+
+(2) Applying $t \mapsto -1/t$ if $n < 0$, assume $n > 0$. Reducing $E_t$ modulo $\fm_M$ yields $y(y + x) = x^3$, which has a split node at $(0, 0)$ with $\kappa$-rational tangents $y = 0$ and $y = -x$ in every characteristic (including characteristic $2$). Since $v(c_4(t)) = v(c_4'(t)) = 0$, both $E_t$ and $E_t'$ are minimal with split multiplicative reduction of types $I_{5n}$ and $I_n$. By Tate uniformization over $M$, $E_t(M) \cong M^\times / q_E^\Z$ with $v(q_E) = 5n$. Over $\overline{M}$, because $P = (0, 0)$ reduces to the singular node rather than the identity component, $\ker(\phi) \subset \overline{M}^\times / q_E^\Z$ is cyclic of order $5$ with $\ker(\phi) \cap \mu_5 = \{1\}$; hence it is generated by a fifth root $\tilde{q} \in \overline{M}^\times$ of $q_E$ ($\tilde{q}^5 = q_E$, $v(\tilde{q}) = n$). Because $\ker(\phi) = \langle P \rangle$ is fixed pointwise by $G_M$, each $\sigma \in G_M$ satisfies $\sigma(\tilde{q}) = \tilde{q} q_E^k$ for some $k \in \Z$. Comparing valuations gives $n = n + 5nk$, so $k = 0$ and $\tilde{q} \in M^\times$. Taking the quotient by $\langle \tilde{q} \rangle$ yields an $M$-isomorphism $E_t'(M) \cong M^\times / \tilde{q}^\Z$ under which $\phi : M^\times / \tilde{q}^{5\Z} \to M^\times / \tilde{q}^\Z$ is the canonical projection (up to inversion $u \mapsto u^{\pm 1}$), which is surjective on $M$-points; thus $\im(\delta_{E', M}) = 0$. The dual isogeny is $\hat{\phi}(u) = u^{\pm 5}$, fitting into the exact sequence of $G_M$-modules
+\[
+  0 \longrightarrow \mu_5 \longrightarrow \overline{M}^\times / \tilde{q}^\Z \xrightarrow{\;(\cdot)^5\;} \overline{M}^\times / \tilde{q}^{5\Z} \longrightarrow 0
+\]
+(where replacing $u^5$ by $u^{-5}$ flips the cocycle sign without affecting surjectivity). Lifting any $u \in M^\times$ (modulo $\tilde{q}^{5\Z}$) to $u^{1/5} \bmod \tilde{q}^\Z$ yields the Kummer cocycle $\sigma \mapsto \sigma(u^{1/5})/u^{1/5}$ of $[u] \in M^\times / (M^\times)^5$. Hence $\im(\delta_{E, M}) = M^\times / (M^\times)^5$, whether or not $M^\times / (M^\times)^5$ is finite.
+
+(3) Because $\Res_t(c_4, t^2 - 11t - 1) = 25$ and $\Res_t(c_4', t^2 - 11t - 1) = 5^{10}$ lie in $\cO_M^\times$, both $E_t$ and $E_t'$ are minimal with multiplicative reduction of types $I_m$ and $I_{5m}$. Since $\partial_y (y^2 + (1 - t)xy - ty - x^3 + tx^2)|_{(0, 0)} = -t \in \cO_M^\times$, the point $P = (0, 0)$ reduces to a smooth point of order $5$ in the identity component. Over the complete unramified extension $M_2/M$ of degree at most $2$ splitting $E_t$ (which preserves the value group $\Z$), Tate uniformization represents $\phi$ by $u \mapsto u^5$ (kernel $\mu_5$) and $\hat{\phi}$ by the surjective canonical projection $M_2^\times / q_E^{5\Z} \to M_2^\times / q_E^\Z$. Thus every $[f] \in \im(\delta_{E, M})$ lies in $(M_2^\times)^5$, forcing $v(f) \equiv 0 \pmod 5$; when $M_2 = M$, this gives $\im(\delta_{E, M}) = 0$.
+
+If $\mu_5 \subset \kappa$, then $\mu_5 \subset M^\times$ by Hensel's lemma (as $\operatorname{char}(\kappa) \neq 5$). Were $E_t$ non-split over $M$, the nontrivial element of $\Gal(M_2/M)$ would fix $\mu_5 \subset M_2^\times$ and therefore act by inversion $\zeta \mapsto \zeta^{-1} \neq \zeta$ on the twisted Tate torus $\mu_5 \subset E_{t, 0}(M_2)$, contradicting that $\ker(\phi) = \mu_5$ is pointwise fixed by $G_M$. Hence $E_t$ is split. For $M = \Q_q$ with $q \equiv 1 \pmod 5$, $\mu_5 \subset \F_q^\times$, so $\im(\delta_{E, q}) = 0$ and \cite[Lemma~3.8]{Schaefer1996} (with differential factor $1$) gives $\#\im(\delta_{E', q}) = 5 \cdot (c_q(E_t')/c_q(E_t)) = 25 = \#H^1(\Q_q, \Z/5\Z)$. For $M = \Q_q$ with $q \equiv 4 \pmod 5$, split multiplicative reduction would give smooth identity component $\F_q^\times$ with $5 \nmid (q - 1)$, contradicting that $P$ reduces to a smooth point of order $5$. Thus $E_t$ is non-split multiplicative, and because $5$ is odd, $c_q(E_t) = c_q(E_t') = \gcd(2, m) \in \{1, 2\}$. Applying \cite[Lemma~3.8]{Schaefer1996} (with differential factors $1$ and $|5|_q^{-1} = 1$) gives $\#\im(\delta_{E, q}) = 1 \cdot 1 = 1$ and $\#\im(\delta_{E', q}) = 5 \cdot 1 = 5 = \#H^1_{\ur}(\Q_q, \Z/5\Z) = \#H^1(\Q_q, \Z/5\Z)$, since $5 \nmid (q - 1)$ forbids tame degree-$5$ ramification.
+\end{proof}
+
+Note that because $\disc_t(t^2 - 11t - 1) = 125$, for coprime integers $A, B$ every prime $q \neq 5$ dividing $A^2 - 11AB - B^2$ satisfies $q \equiv 1$ or $4 \pmod 5$.
+
+\begin{lemma}[Exact $5$-isogeny Selmer formula over $\Q$ when $5 \mid AB$]\label{lem:selmerQ}
+Let $A, B \in \Z \setminus \{0\}$ be coprime integers with $5 \mid AB$ and $Q = A^2 - 11AB - B^2 \neq 0$. Set
+\[
+  S_1 = \{p \text{ prime} : p \mid AB,\; p \neq 5\}, \qquad
+  S_{2, 1} = \{q \text{ prime} : q \mid Q,\; q \equiv 1 \pmod 5\}.
+\]
+For each $q \in S_{2, 1}$, fix a surjective homomorphism $\lambda_q : \F_q^\times \to \F_5$, and let $M$ be the $|S_{2, 1}| \times (1 + |S_1|)$ matrix over $\F_5$ with entries $M_{q, \ell} = \lambda_q(\ell \bmod q)$ for $q \in S_{2, 1}$ and $\ell \in \{5\} \cup S_1$. Then:
+\begin{enumerate}
+  \item $\Sel^{(\hat{\phi})}(E_{A/B}'/\Q) \cong \ker(M)$, so $\dim_{\F_5} \Sel^{(\hat{\phi})}(E_{A/B}'/\Q) = 1 + |S_1| - \rk_{\F_5}(M)$.
+  \item $\Sel^{(\phi)}(E_{A/B}/\Q) \cong \ker(M^T)$, so $\dim_{\F_5} \Sel^{(\phi)}(E_{A/B}/\Q) = |S_{2, 1}| - \rk_{\F_5}(M)$.
+  \item $\rank E_{A/B}(\Q) \le |S_1| + |S_{2, 1}| - 2 \rk_{\F_5}(M) \le |S_1| + |S_{2, 1}|$.
+  \item $E_{A/B}/\Q$ is semistable, with split multiplicative reduction at $\{5\} \cup S_1 \cup S_{2, 1}$ and non-split multiplicative reduction at $\{q \text{ prime} : q \mid Q,\; q \equiv 4 \pmod 5\}$; its global root number is $w(E_{A/B}) = (-1)^{|S_1| + |S_{2, 1}|}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\R^\times = (\R^\times)^5$ and $H^1(\R, \Z/5\Z) = 0$, the archimedean place imposes no constraint. From $\gcd(A, B) = 1$ and $5 \mid AB$, we have $\gcd(5, Q) = \gcd(AB, Q) = 1$. By Lemma~\ref{lem:local}, a class $[x] \in \Q^\times / (\Q^\times)^5$ (where $-1 = (-1)^5$ is trivial) lies in $\Sel^{(\hat{\phi})}$ if and only if $v_p(x) \equiv 0 \pmod 5$ for all $p \notin \{5\} \cup S_1$ and $x \in (\Q_q^\times)^5$ for all $q \in S_{2, 1}$. Unique factorization and Hensel's lemma identify $\Sel^{(\hat{\phi})}$ with $\ker(M) \subseteq \F_5^{\{5\} \cup S_1}$.
+
+Similarly, by Lemma~\ref{lem:local}, $\chi \in \Hom_{\mathrm{cont}}(G_\Q, \Z/5\Z)$ lies in $\Sel^{(\phi)}$ if and only if $\chi$ is unramified outside $S_{2, 1}$ and satisfies $\chi(\Frob_\ell) = 0$ for all $\ell \in \{5\} \cup S_1$. When $S_{2, 1} = \emptyset$, Minkowski's theorem gives no nontrivial unramified extension of $\Q$, matching the empty $0 \times (1 + |S_1|)$ matrix of rank $0$. In general, by the Kronecker--Weber theorem, the maximal elementary abelian $5$-quotient (maximal abelian quotient of exponent $5$) of $G_{\Q, S_{2, 1}}$ is isomorphic via the Artin map to $\prod_{q \in S_{2, 1}} (\F_q^\times / (\F_q^\times)^5)$, since $-1$ and $1 + q\Z_q$ are $5$-divisible. Using $\{\lambda_q\}$ as a basis identifies $\Hom_{\mathrm{cont}}(G_{\Q, S_{2, 1}}, \Z/5\Z)$ with $\F_5^{S_{2, 1}}$, and $\chi(\Frob_\ell) = 0$ becomes $\alpha \in \ker(M^T)$ (independent of arithmetic versus geometric Frobenius, which only negates $M$). Part~(3) follows from~\eqref{eq:rank-formula} using $E_{A/B}(\Q)[\phi] \cong \Z/5\Z$ and $E_{A/B}'(\Q)[\hat{\phi}] = 0$ ($\mu_5 \not\subset \Q$). Part~(4) follows from Lemma~\ref{lem:local} and the local root numbers of a semistable elliptic curve over $\Q$: $w_\infty = -1$, $w_p = -1$ at each of the $1 + |S_1| + |S_{2, 1}|$ split multiplicative primes, and $w_p = +1$ elsewhere.
+\end{proof}
+
+\subsection{Function-field quadratic-twist descent setup}\label{subsec:ff-setup}
+
+Let $K = \Q(s)$, let $t(s) = A(s)/B(s) \in K \setminus \Q$ with polynomials $A, B \in \Z[s]$ that are coprime and squarefree in $\Q[s]$, write $Q_0(s) = A(s)^2 - 11A(s)B(s) - B(s)^2$, and let $F(s) \in \Z[s]$ be a non-constant polynomial that is squarefree and coprime to $A(s) B(s) Q_0(s)$ in $\Q[s]$. Let $C_F / \Q$ be the smooth projective geometrically integral curve with affine model $y^2 = F(s)$, let $L = \Q(C_F) = K(\sqrt{F})$, and let $\sigma \in \Gal(L/K)$ denote $\sqrt{F} \mapsto -\sqrt{F}$. By the Lang--N\'eron theorem, $E_{t(s)}^F(K)$ is finitely generated, and~\eqref{eq:rank-formula} gives
+\[
+  \rank E_{t(s)}^F(K) \le \dim_{\F_5} \Sel^{(\phi)}(E_{t(s)}^F / K) + \dim_{\F_5} \Sel^{(\hat{\phi})}((E_{t(s)}')^F / K),
+\]
+where the Selmer groups are defined by the local Kummer images at all closed points of $\PP^1_\Q$. Since $[L : K] = 2$ is invertible in $\F_5$, inflation--restriction induces canonical isomorphisms
+\[
+  H^1(K, (\Z/5\Z)(\chi_F)) \xrightarrow{\;\sim\;} \Hom_{\mathrm{cont}}(G_L, \Z/5\Z)^{\sigma = -1}, \qquad
+  H^1(K, \mu_5(\chi_F)) \xrightarrow{\;\sim\;} (L^\times / (L^\times)^5)^{\sigma = -1}.
+\]
+Over each completion $L_w$ ($w \in |C_F|$, always of residue characteristic $0$), the quadratic twist trivializes, so restriction lands in $\im(\delta_{E_{t(s)}', L_w})$ (respectively $\im(\delta_{E_{t(s)}, L_w})$). Applying Lemma~\ref{lem:local} yields two standing constraints:
+\begin{enumerate}
+  \item[\textbf{(U1)}] Every $\gamma \in \Sel^{(\phi)}(E_{t(s)}^F / K)$ is unramified at every $w \in |C_F|$ not lying over $Q_0(s) = 0$ (including any point over $s = \infty$ if $E_{t(s)}$ has good or split multiplicative type $I_{5|n|}$ reduction there). At any $w$ over $Q_0(s) = 0$, the maximal exponent-$5$ quotient of the tame inertia group $I_w$ is isomorphic to $\mu_5$ as a $G_{\kappa(w)}$-module, so $\Hom_{\mathrm{cont}}(I_w, \Z/5\Z)^{G_{\kappa(w)}} = \Hom_{G_{\kappa(w)}}(\mu_5, \Z/5\Z) = 0$ whenever $\mu_5 \not\subset \kappa(w)$.
+  \item[\textbf{(U2)}] Every $[f] \in \Sel^{(\hat{\phi})}((E_{t(s)}')^F / K)$ satisfies $v_w(f) \equiv 0 \pmod 5$ at every $w \in |C_F|$ not lying over a zero or pole of $t(s)$. If a closed point $v$ of $\PP^1_\Q$ with $v(t) \neq 0$ is inert or ramified in $C_F \to \PP^1_\Q$ with unique point $w$ above it, then $\sigma(w) = w$ and $[\sigma(f)] = [f^{-1}]$ force $v_w(f) \equiv -v_w(f) \pmod 5$, hence $v_w(f) \equiv 0 \pmod 5$. If $v$ splits as $w + w'$ with $\sigma(w) = w'$, then $v_{w'}(f) \equiv -v_w(f) \pmod 5$.
+\end{enumerate}
+
+\section{Exact generic rank over Dujella and Peral's genus-one curve \texorpdfstring{$C'$}{C'}}\label{sec:Cprime}
+
+\begin{proof}[Proof of Theorem~\ref{thm:Cprime}]
+On $K = \Q(s)$, set $u(s) = 5(s^2 - 9)/(3(s^2 + 9))$ and
+\[
+  t(s) = \frac{5 - 9u(s)^2}{90(u(s)^2 - 1)} = \frac{A(s)}{B(s)},
+\]
+where $A(s) = -(s^2 - 3s - 9)(s^2 + 3s - 9)$ and $B(s) = 2(s - 6)(s + 6)(2s - 3)(2s + 3)$. Direct expansion gives
+\[
+  A(s)^2 - 11A(s)B(s) - B(s)^2 = 25 Q(s), \qquad
+  Q(s) = s^8 - 36s^6 + 81s^4 - 2916s^2 + 6561.
+\]
+Put $h(s) = 5(s^2 + 9)$, $D(s) = -15(s^2 + 2s - 39)$, and $F_2(s) = D(s)h(s)/25 = -3(s^2 + 9)(s^2 + 2s - 39)$. Setting $s = 6(k^2 + k - 1)/(k^2 - 4k - 1)$ satisfies $u(s) = u(k)$. The defining quadratic $(s - 6)k^2 - (4s + 6)k - (s - 6) = 0$ has discriminant $20(s^2 + 9) = 4h(s)$, so $\Q(k) = \Q(s)(\sqrt{h(s)})$ (also $2(3u(s) + 5) = h(s)(2s/(s^2 + 9))^2$). Furthermore,
+\[
+  D(s) = \frac{9 \cdot (-5)(3k^4 + 116k^3 - 218k^2 - 116k + 3)}{(k^2 - 4k - 1)^2},
+\]
+so $\sqrt{D(s)} = 3w / (k^2 - 4k - 1)$ and $\Q(C') = \Q(s)(\sqrt{h(s)}, \sqrt{D(s)})$ is a biquadratic extension of $\Q(s)$. Decomposing $E_{t(s)}(\Q(C')) \otimes \Q$ into the four eigenspaces of $\Gal(\Q(C')/\Q(s)) \cong (\Z/2\Z)^2$ yields
+\[
+  \rank E_{t(k)}(\Q(C')) = \rank E_{t(k)}(\Q(k)) + r_D + r_{Dh} = 4 + r_D + r_{Dh},
+\]
+where $\rank E_{t(k)}(\Q(k)) = 4$ by \cite[Theorem~2]{DujellaPeral2026} (see Remark~\ref{rem:DP12} for the upper bound $\le 4$), $r_D = \rank E_{t(s)}^D(\Q(s)) \ge 1$ because $P_5$ has $x_5 \in \Q(s)$ and $2y_5 + (1 - t(s))x_5 - t(s) \in \sqrt{D(s)}\, \Q(s)^\times$ (see \cite[Section~4]{DujellaPeral2026}), and $r_{Dh} = \rank E_{t(s)}^{F_2}(\Q(s)) \ge 0$.
+
+The five polynomials $A, B, Q, D, h \in \Z[s]$ are squarefree and pairwise coprime over $\overline{\Q}$ (all ten pairwise resultants are nonzero; in particular $\Res_s(A, Q) = \Res_s(B, Q) = 2^8 3^{32}$), and $Q(s)$ is irreducible of degree $8$ over $\Q$. At $s = \infty$, $t(\infty) = -1/8$ has $\Delta(-1/8) = -25 / 2^{21} \neq 0$ (good reduction). We apply the setup of Section~\ref{subsec:ff-setup} to $F = D$ and $F = F_2$.
+
+\medskip
+\noindent\textit{Step 1: Proof that $r_D \le 1$ (hence $r_D = 1$).}
+Since $(-6, 15)$ lies on $y^2 = D(s) = -15(s^2 + 2s - 39)$, we have $C_D \cong \PP^1_\Q$ via
+\[
+  s(v) = \frac{-6(v^2 + 5v - 10)}{v^2 + 15}, \qquad
+  y(v) = \frac{-15(v^2 - 10v - 15)}{v^2 + 15}, \qquad
+  \sigma(v) = \frac{5(v + 3)}{v - 5},
+\]
+with two-sided inverse $v = (y - 15)/(s + 6)$.
+
+To show $\Sel^{(\phi)}(E_{t(s)}^D / K) = 0$, compute $(v^2 + 15)^8 Q(s(v)) = 6561\, Q_v(v)$, where
+\begin{align*}
+  Q_v(v) &= v^{16} + 2720 v^{15} + 71720 v^{14} + 593600 v^{13} - 213700 v^{12} - 26028000 v^{11} \\
+         &\quad - 76721000 v^{10} + 323800000 v^9 + 1241543750 v^8 - 2760500000 v^7 \\
+         &\quad - 7946225000 v^6 + 16813000000 v^5 + 10671437500 v^4 - 24922500000 v^3 \\
+         &\quad - 26164375000 v^2 + 72425000000 v - 39562109375.
+\end{align*}
+At $p = 71$, $Q(12) \equiv 0$, $Q'(12) \equiv 44 \not\equiv 0$, and $D(12) \equiv 53 \pmod{71}$ with $\left(\frac{53}{71}\right) = -1$. By Hensel's lemma, $D(s)$ is not a square in the field $\Q[s]/(Q(s))$, so $Q_v(v)$ is irreducible of degree $16$ over $\Q$ and there is a unique closed point $w_Q \in |C_D|$ above $Q(s)$, with $\kappa(w_Q) = \Q[v]/(Q_v)$. At $p = 109 \equiv 4 \pmod 5$, $Q_v(9) \equiv 0$ and $Q_v'(9) \equiv 75 \not\equiv 0 \pmod{109}$, so Hensel's lemma embeds $\kappa(w_Q) \hookrightarrow \Q_{109}$. Since $5 \nmid (109 - 1)$, $\mu_5 \not\subset \kappa(w_Q)$. By~\textbf{(U1)}, every $\gamma \in \Sel^{(\phi)}(E_{t(s)}^D / K)$ lies in $H^1_\et(\PP^1_\Q, \Z/5\Z)^{\sigma = -1}$. Since $\pi_1^\et(\PP^1_{\overline{\Q}}) = 1$, Grothendieck's fundamental exact sequence identifies $H^1_\et(\PP^1_\Q, \Z/5\Z) = H^1(G_\Q, \Z/5\Z)$, on which the $\Q$-automorphism $\sigma$ acts trivially. Hence $\Sel^{(\phi)}(E_{t(s)}^D / K) = 0$.
+
+To show $\dim_{\F_5} \Sel^{(\hat{\phi})}((E_{t(s)}')^D / K) \le 1$, factor the pulled-back numerators in $\Z[v]$ (both having denominator $(v^2 + 15)^4$, which cancels in $A/B$):
+\begin{align*}
+  \num(A(s(v))) &= -405 (v^2 - 5)(v^2 + 10v + 5)(v^4 + 30v^3 - 20v^2 - 550v + 475), \\
+  \num(B(s(v))) &= 16200 (v - 5)(v - 1)(v + 5)(2v^2 + 5v + 5)(3v^2 + 20v - 55).
+\end{align*}
+The three factors $v^4 + 30v^3 - 20v^2 - 550v + 475$, $2v^2 + 5v + 5$, and $3v^2 + 20v - 55$ are irreducible over $\Q$ and $\sigma$-invariant (inert above $s^2 + 3s - 9$, $s - 6$, and $2s + 3$, respectively). The three split pairs above $s + 6$ ($v = 5$ and $v = \infty$), $2s - 3$ ($v = 1$ and $v = -5$), and $s^2 - 3s - 9$ ($v^2 - 5$ and $v^2 + 10v + 5$) yield the anti-invariant functions
+\[
+  g_1(v) = \frac{(v - 5)^2}{40}, \qquad
+  g_2(v) = \frac{5(v - 1)^2}{2(v + 5)^2}, \qquad
+  g_3(v) = \frac{4(v^2 - 5)^2}{(v^2 + 10v + 5)^2},
+\]
+satisfying $g_i(\sigma(v)) = g_i(v)^{-1}$ identically with valuations $(2, -2) \not\equiv (0, 0) \pmod 5$ at their respective split pairs and $0$ elsewhere. For any $[f] \in \Sel^{(\hat{\phi})}((E_{t(s)}')^D / K)$, \textbf{(U2)} provides $a_1, a_2, a_3 \in \{0, 1, 2, 3, 4\}$ such that $\divv(f / (g_1^{a_1} g_2^{a_2} g_3^{a_3})) = 5 \Delta_0$ on $\PP^1_\Q$. Since $\Pic^0(\PP^1_\Q) = 0$, we get $f = c g_1^{a_1} g_2^{a_2} g_3^{a_3} h_0^5$ with $c \in \Q^\times$ and $h_0 \in \Q(v)^\times$. From $[\sigma(f)] = [f^{-1}]$, $g_i(\sigma(v)) = g_i(v)^{-1}$, and $\sigma(c) = c$, we obtain $c^2 = h_1^5$ for some $h_1 \in \Q(v)^\times$; taking divisors forces $h_1 \in \Q^\times$, so $c = (c/h_1^2)^5 \in (\Q^\times)^5$ and $[f] = [g_1^{a_1} g_2^{a_2} g_3^{a_3}]$.
+
+At $p = 101 \equiv 1 \pmod 5$, $Q_v(v) \bmod 101$ has simple roots $r = 44$ ($Q_v'(44) \equiv 77$, $r^2 + 15 \equiv 32$) and $r = 72$ ($Q_v'(72) \equiv 94$, $r^2 + 15 \equiv 48$). Each lifts by Hensel's lemma to a root $\alpha_r \in \Z_{101}$ of $Q_v$, giving embeddings $\Q(v) \hookrightarrow L_{w_Q} \hookrightarrow M_r = \Q_{101}((v - \alpha_r))$. By irreducibility of $Q_v$ and coprimality over $\Q$ ($\Res_s(AB, Q) = 2^{16} 3^{64}$), we have $A(s(\alpha_r)), B(s(\alpha_r)), \alpha_r^2 + 15 \neq 0$ in $\Q_{101}$, and $t(s(v))^2 - 11t(s(v)) - 1$ has a simple zero at $\alpha_r$. Because $\mu_5 \subset \Q_{101}^\times$, Lemma~\ref{lem:local}(3) implies $\im(\delta_{E, M_r}) = 0$, so $g_1^{a_1} g_2^{a_2} g_3^{a_3} \in (M_r^\times)^5$. Moreover, the numerators and denominators of $g_1, g_2, g_3$ are units modulo $101$ at $r = 44, 72$. Extracting the constant term in $(v - \alpha_r)$ yields $g_1(r)^{a_1} g_2(r)^{a_2} g_3(r)^{a_3} \in (\F_{101}^\times)^5$. Taking $z_5 = 2^{20} \equiv 95 \pmod{101}$ and $\lambda_{101}(x) = j \in \F_5$ when $x^{20} \equiv 95^j \pmod{101}$, we obtain
+\[
+  r = 44 : (\lambda_{101}(g_1), \lambda_{101}(g_2), \lambda_{101}(g_3)) = (3, 1, 0), \qquad
+  r = 72 : (0, 2, 1).
+\]
+Columns $(1, 3)$ have determinant $3 \not\equiv 0 \pmod 5$, so $\dim_{\F_5} \Sel^{(\hat{\phi})}((E_{t(s)}')^D / K) \le 3 - 2 = 1$ (with kernel spanned by $(-1, 3, -1)$; as an independent cross-check, for a suitable choice of sign of $P_5$, $f_{5, P}(P_5) \in g_1^{-1} g_2^3 g_3^{-1} (\Q(v)^\times)^5$ identically). Thus $r_D = 1$.
+
+\medskip
+\noindent\textit{Step 2: Proof that $r_{Dh} = 0$.}
+The curve $C_{Dh} : y^2 = F_2(s) = -3(s^2 + 9)(s^2 + 2s - 39)$ has genus $1$ and rational point $w_1 = (-6, 45)$. Writing $u_0 = s + 6$, the explicit map
+\[
+  X = \frac{90(y + 45) + 810 u_0}{u_0^2}, \qquad
+  Y = \frac{-810(59 u_0^2 - 90 u_0 - 10 y - 450)}{u_0^3},
+\]
+with inverse $u_0 = 90(X - 531)/Y$ and $y = (X u_0^2 - 810 u_0 - 4050)/90$, defines a $\Q$-isomorphism $C_{Dh} \xrightarrow{\sim} E_W$ sending $w_1 \mapsto \cO$, where
+\[
+  E_W : Y^2 + 18 XY + 5940 Y = X^3 - 531 X^2 + 24300 X - 12903300.
+\]
+(Scaling $(X, Y) = (9X', 27Y')$ gives the model $[6, -59, 220, 300, -17700]$.) We have $\Delta(E_W) = -2^{15} \cdot 3^{12} \cdot 5^3 \cdot 13^2$, so $E_W$ has good reduction at every prime $p \notin \{2, 3, 5, 13\}$.
+
+At the good prime $p = 7$, direct counting gives $\#E_W(\F_7) = 8 \not\equiv 0 \pmod 5$. Since reduction modulo $7$ injects prime-to-$7$ torsion, $E_W(\Q)[5] = 0$. Moreover, $E_W[5]$ is unramified at $7$ and $\Hom_{G_\Q}(E_W[5], \Z/5\Z) = 0$: any nonzero (hence surjective) $G_\Q$-homomorphism $E_W[5] \to \Z/5\Z$ would have kernel isomorphic to $\mu_5$ by the Weil pairing, forcing arithmetic Frobenius $\Frob_7$ on $E_W[5]$ to have eigenvalues $1$ and $7$ and hence $\#E_W(\F_7) \equiv 7 + 1 - (1 + 7) = 0 \pmod 5$, a contradiction.
+
+For $\Sel^{(\phi)}(E_{t(s)}^{F_2} / K)$: at $p = 139$, $Q(12) \equiv 0$, $Q'(12) \equiv 72 \not\equiv 0$, and $F_2(12) \equiv 3 \pmod{139}$ with $\left(\frac{3}{139}\right) = -1$, so $F_2$ is not a square in $\Q[s]/(Q(s))$ and there is a unique closed point $w_Q' \in |C_{Dh}|$ above $Q(s)$. At $p = 109 \equiv 4 \pmod 5$, $Q(5) \equiv 0$, $Q'(5) \equiv 35 \not\equiv 0$, and $F_2(5) \equiv 81 = 9^2 \pmod{109}$, embedding $\kappa(w_Q') \hookrightarrow \Q_{109}$ and showing $\mu_5 \not\subset \kappa(w_Q')$. By~\textbf{(U1)} and Grothendieck's fundamental exact sequence,
+\[
+  0 \longrightarrow H^1(G_\Q, \Z/5\Z) \longrightarrow H^1_\et(E_W, \Z/5\Z) \longrightarrow \Hom_{G_\Q}(E_W[5], \Z/5\Z) = 0,
+\]
+so $\Sel^{(\phi)}(E_{t(s)}^{F_2} / K) \subseteq H^1(G_\Q, \Z/5\Z)^{\sigma = -1} = 0$.
+
+For $\Sel^{(\hat{\phi})}((E_{t(s)}')^{F_2} / K)$, inspect the six closed points of $\PP^1_\Q$ dividing $A(s)B(s)$:
+\begin{itemize}
+  \item $s = 6$: $F_2(6) = -1215 = -3^5 \cdot 5 \notin (\Q^\times)^2$ (inert).
+  \item $s = -3/2$: $F_2(-3/2) = 21465/16 = 3^4 \cdot 5 \cdot 53 / 16 \notin (\Q^\times)^2$ (inert).
+  \item $s^2 - 3s - 9$: $\Res_s(s^2 - 3s - 9, y^2 - F_2(s)) = y^4 - 2025 y^2 + 820125$ is irreducible modulo $7$, hence in $\Z[y]$; therefore $y^2 - F_2(s)$ is irreducible over $K_m = \Q[s]/(s^2 - 3s - 9)$ (any root in $K_m$ would have minimal polynomial over $\Q$ of degree $\le 2$ dividing this norm polynomial), so the place is inert.
+  \item $s^2 + 3s - 9$: $\Res_s(s^2 + 3s - 9, y^2 - F_2(s)) = y^4 - 3645 y^2 + 2919645$ is irreducible modulo $17$, hence inert by the same norm argument.
+  \item $s = -6$: $F_2(-6) = 45^2$, splitting into $w_1 = (-6, 45)$ and $w_1' = (-6, -45)$.
+  \item $s = 3/2$: $F_2(3/2) = (135/4)^2$, splitting into $w_2 = (3/2, 135/4)$ and $w_2' = (3/2, -135/4)$.
+\end{itemize}
+Let $[f] \in \Sel^{(\hat{\phi})}((E_{t(s)}')^{F_2} / K)$. By~\textbf{(U2)}, $\divv(f) = a_1 (w_1' - w_1) + a_2 (w_2 - w_2') + 5 \Delta_0$ for integers $a_1, a_2$ and a $\Q$-rational degree-$0$ divisor $\Delta_0 \in \Div^0(C_{Dh})(\Q)$. Since $w_1 \in C_{Dh}(\Q)$, we have $\Pic^0(C_{Dh})(\Q) = \Div^0(C_{Dh})(\Q) / \Prin(C_{Dh})(\Q) \xrightarrow{\sim} E_W(\Q)$ via $w_1 \mapsto \cO$. The images are $w_1' \mapsto (531, -15498)$, $w_2 \mapsto (234, -3564)$, and $w_2' \mapsto (126, -4860)$. Putting $D_1 = [w_1' - w_1] = (531, -15498)$ and $D_2 = [w_2 - w_2'] = (234, -3564) - (126, -4860) = (139, -5068)$ in $E_W(\Q)$, we obtain
+\[
+  a_1 D_1 + a_2 D_2 = -5 [\Delta_0] \in 5 E_W(\Q).
+\]
+Reducing modulo the good prime $p = 41$, we find $\#E_W(\F_{41}) = 40 = 5 \cdot 8$, $8 \overline{D_1} = \cO$, and $8 \overline{D_2} = (3, 14) \neq \cO$ (order $5$); multiplying by $8$ gives $5 \mid a_2$. Reducing modulo the good prime $p = 137$, we find $\#E_W(\F_{137}) = 120 = 5 \cdot 24$ and $24 \overline{D_1} = (107, 74) \neq \cO$ (order $5$); since $5 \mid a_2$, multiplying by $24$ gives $5 \mid a_1$.
+
+Therefore $\divv(f) = 5 \Delta_1$ for some $\Delta_1 \in \Div^0(C_{Dh})(\Q)$. Then $5[\Delta_1] = 0$ in $E_W(\Q)$, so $[\Delta_1] = 0$ since $E_W(\Q)[5] = 0$. Writing $\Delta_1 = \divv(g)$ yields $f = c g^5$ with $c \in \Q^\times$. From $[\sigma(f)] = [f^{-1}]$ and $\sigma(c) = c$, we get $c^2 = h_0^5$ for some $h_0 \in L^\times$; taking divisors forces $h_0 \in \Q^\times$, so $c = (c/h_0^2)^5 \in (\Q^\times)^5$ and $[f] = 1$. Hence $r_{Dh} = 0$, and $\rank E_{t(k)}(\Q(C')) = 4 + 1 + 0 = 5$.
+\end{proof}
+
+\begin{remark}[Generic rank upper bounds in \cite{DujellaPeral2026}, Theorems~1 and~2]\label{rem:DP12}
+Using $\rank E_t(\Q(t)) = 0$ and the fact that each of the eight quadratic covers $C_F$ below has a split rational place (hence $C_F \cong \PP^1_\Q$), Section~\ref{subsec:ff-setup} gives point-count-free proofs of $\rank E_{t(k)}(\Q(k)) \le 4$ for both degree-$8$ dihedral families of \cite{DujellaPeral2026} (verified in \texttt{verify\_fixes.py} and \texttt{indep\_audit.py}). In all eight cases the pullback of $t^2 - 11t - 1$ is irreducible over $\Q$ (single closed point $w_Q$):
+\begin{itemize}
+  \item \emph{Theorem~2 of~\cite{DujellaPeral2026}:} $\delta(t) = 5(10t+1)(18t+1)$ has $\Sel^{(\phi)} = 0$ via $p = 19$ ($t = 2$, $\delta(2) \equiv 3^2$) and $1$ split place ($t = \infty$), giving $r_\delta \le 1$; $c(t) = 5(8t+1)(10t+1)$ has $\Sel^{(\phi)} = 0$ via $p = 29$ ($t = 7$, $c(7) \equiv 22 = \square$), $1$ split place ($t = \infty$), killed at $p = 31$ ($t = 5$), giving $r_c = 0$; $p(t) = (8t+1)(18t+1)$ has $\Sel^{(\phi)} = 0$ via $p = 19$ ($t = 9$, $p(9) \equiv 5 = \square$), $2$ split places ($t = 0, \infty$), rank $1$ at $p = 11$ ($t = 10$), giving $r_p \le 1$; $h(u) = 2(3u+5)$ over $t = (5 - 9u^2)/(90(u^2 - 1))$, parametrized by $6u + 10 = m^2$, gives irreducible $Q_{h_2}(m) = 11m^8 - 440m^6 + 7600m^4 - 64000m^2 + 160000$, $\Sel^{(\phi)} = 0$ via $p = 19$ ($m = 8, 11$), $2$ split places ($u = \pm 1$; $9u^2 - 5$ is inert since $N_{\Q(\sqrt{5})/\Q}(10 + 2\sqrt{5}) = 80$ is non-square), rank $1$ at $p = 41$ ($u = 39$), giving $r_{h(u)} \le 1$. Since $u \mapsto -u$ preserves $t(u)$, $r_{h(u)} + r_{h(-u)} = 2 r_{h(u)} \le 2$, totaling $1 + 0 + 1 + 2 = 4$.
+  \item \emph{Theorem~1 of~\cite{DujellaPeral2026}:} $\delta(t) = (3t-1)(3t-4)$ has $\Sel^{(\phi)} = 0$ via $p = 19$ ($t = 9$), $2$ split places ($t = 0, \infty$), rank $1$ at $p = 11$ ($t = 1$), giving $r_\delta \le 1$; $q(t)\delta(t)/(3t-1)^2 = -(1573t+36)(3t-4)$ has $\Sel^{(\phi)} = 0$ via $p = 19$ ($t = 2$), $1$ split place ($t = 0$), killed at $p = 71$ ($t = 34$, $w = 19$, $71 \nmid 4719$), giving $r_{q\delta} = 0$; $q(t) = -(1573t+36)(3t-1)$ satisfies $q(\alpha) = (-10 - 2\sqrt{5})((385 + 181\sqrt{5})/4)^2$ (the cyclotomic sector $\kappa(w_Q) = \Q(\zeta_5)$), so $\dim_{\F_5} \Sel^{(\phi)} \le \dim_{\F_5} \Hom_{G_{\Q(\zeta_5)}}(\mu_5, \Z/5\Z) = 1$, while its unique split place $t = 0$ ($q(0) = 6^2$, $-4719 < 0$) is killed at $p = 31$ ($t = 5$, $w = 5$, $31 \nmid 4719$), giving $r_q \le 1$; $h(u) = u(41u - 80)$ over $t = (u^2 - 4)/(3(u^2 - 1))$, parametrized by $u = 80/(41 - m^2)$ ($\sigma(m) = -m$), gives irreducible $Q_{h_1}(m) = m^8 - 164m^6 + 1126m^4 + 459036m^2 + 1198881$ (up to factor $-125$), $\Sel^{(\phi)} = 0$ via $p = 19$ ($m = 5, 14$), and $3$ split places $u = 2, -2, -1$ ($g_a(m) = (m - a)/(m + a)$, $a \in \{1, 9, 11\}$; $h(1) = -39$ is inert and $u = \infty$ has good reduction $t = 1/3$). At $p = 271 \equiv 1 \pmod 5$ (the smallest such prime achieving rank $2$), with $z_5 = 6^{54} \equiv 10 \pmod{271}$, the simple roots $m = 110$ ($Q_{h_1}' \equiv 107$, $41 - m^2 \equiv 136$) and $m = 116$ ($Q_{h_1}' \equiv 237$, $41 - m^2 \equiv 135$) yield rows $(2, 2, 1)$ and $(1, 2, 4)$ of $\F_5$-rank $2$. Hence $r_{h(u)} \le 1$, $r_{h(u)} + r_{h(-u)} \le 2$, and the total is $1 + 0 + 1 + 2 = 4$.
+\end{itemize}
+\end{remark}
+
+\section{Generic rank upper bound for Eroshkin's degree-\texorpdfstring{$12$}{12} family}\label{sec:eroshkin}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eroshkin}]
+Since $t_{\mathrm{E}}(T)$ is invariant under $T \mapsto -T$ and $T \mapsto 2/T$, substituting $z = T^2 + 4/T^2$ writes $t_{\mathrm{E}}(T) = t(z) = A_z(z) / B_z(z)$, where
+\[
+  A_z(z) = -(z^3 - 8z^2 + 24z - 36), \qquad B_z(z) = 12 z (z - 5),
+\]
+and $Q_z(z) = A_z(z)^2 - 11A_z(z)B_z(z) - B_z(z)^2$ is the monic degree-$6$ polynomial
+\[
+  Q_z(z) = z^6 + 116z^5 - 1748z^4 + 9432z^3 - 23040z^2 + 22032z + 1296.
+\]
+From $(T + 2/T)^2 = z + 4$, $(T - 2/T)^2 = z - 4$, and $T = ((T + 2/T) + (T - 2/T))/2$, and because $z + 4$ and $z - 4$ are distinct monic linear polynomials in $\Q[z]$ (so their square classes in $\Q(z)^\times / (\Q(z)^\times)^2$ are independent), we have $\Q(T) = \Q(z)(\sqrt{z + 4}, \sqrt{z - 4})$ of degree $4$ over $\Q(z)$, giving the Klein-four decomposition $\rank E_{t_{\mathrm{E}}(T)}(\Q(T)) = r_1 + r_{z+4} + r_{z-4} + r_{z^2 - 16}$ over $\Q(z)$. Direct verification (\texttt{verify\_eroshkin\_exact\_rank4.py}) checks that $A_z$ and $Q_z$ are irreducible over $\Q$ (in fact $A_z$ is irreducible modulo $5$ and $Q_z$ is irreducible modulo $47$), $\Res_z(A_z, B_z) = -2^8 3^7$, $\Res_z(A_z, Q_z) = -2^{16} 3^{14}$, $\Res_z(B_z, Q_z) = 2^{16} 3^{14}$, and $\Res_z(z^2 - 16, A_z B_z Q_z) \neq 0$. Note also that $\deg A_z = 3 > \deg B_z = 2$, so $z = \infty$ is a simple pole of $t(z)$ (split multiplicative type $I_5$).
+
+To determine torsion, specialize at $T = 4$, giving $t_{\mathrm{E}}(4) = -6003/5200$. The odd primes $7$ and $19$ do not divide the numerator, denominator, or $A^2 - 11AB - B^2$, and point counting gives $\#E_{-6003/5200}(\F_7) = 10$ and $\#E_{-6003/5200}(\F_{19}) = 25$. Since reduction at an odd prime of good reduction injects torsion (and specialization at a good rational fiber injects all torsion, as the residue field $\Q$ has characteristic $0$), $\#E_{t_{\mathrm{E}}(T)}(\Q(T))_{\tors} \mid \gcd(10, 25) = 5$, forcing $E_{t_{\mathrm{E}}(T)}(\Q(T))_{\tors} = \langle P \rangle \cong \Z/5\Z$ (and likewise over $\Q(z)$).
+
+\medskip
+\noindent\textit{1. Invariant rank $r_1 = 1$.}
+Let $\gamma \in \Sel^{(\phi)}(E_{t(z)} / \Q(z))$. At $p = 19 \equiv 4 \pmod 5$, $Q_z(6) \equiv 0$ and $Q_z'(6) \equiv 3 \not\equiv 0 \pmod{19}$, so $K_Q = \Q[z]/(Q_z)$ embeds in $\Q_{19}$ and $\mu_5 \not\subset K_Q$. By Lemma~\ref{lem:local}, $\gamma$ is unramified everywhere on $\PP^1_\Q$, hence lies in $H^1_\et(\PP^1_\Q, \Z/5\Z) = \Hom_{\mathrm{cont}}(G_\Q, \Z/5\Z)$. Restricting to the completion $\Q((z))$ at $z = 0$ (where $v_z(t(z)) = -1$), Lemma~\ref{lem:local}(2) forces $\gamma|_{G_{\Q((z))}} = 0$. Since $G_{\Q((z))} \twoheadrightarrow G_\Q$ is surjective, $\gamma = 0$; thus $\Sel^{(\phi)}(E_{t(z)} / \Q(z)) = 0$.
+
+Now let $[f] \in \Sel^{(\hat{\phi})}(E_{t(z)}' / \Q(z)) \subseteq \Q(z)^\times / (\Q(z)^\times)^5$. By Lemma~\ref{lem:local}, $v_w(f) \equiv 0 \pmod 5$ outside $\{z = 0, z = 5, z = \infty, w_{A_z}\}$, so $f = c \cdot z^{a_1} (z - 5)^{a_2} A_z(z)^{a_3} h^5$ for $c \in \Q^\times$, $a_1, a_2, a_3 \in \{0, 1, 2, 3, 4\}$, and $h \in \Q(z)^\times$. The forgetful map $[f] \mapsto (a_1, a_2, a_3) \in \F_5^3$ is injective: if $[c] \in \Sel^{(\hat{\phi})}$ with $c \in \Q^\times$, base-changing the completion at $w_Q$ to residue field $K_Q(\zeta_5)$ (of degree $d \mid 6 \cdot 4 = 24$ over $\Q$) and applying Lemma~\ref{lem:local}(3) gives $c \in (K_Q(\zeta_5)^\times)^5$; taking the norm to $\Q$ gives $c^d \in (\Q^\times)^5$, hence $c \in (\Q^\times)^5$ since $\gcd(d, 5) = 1$. Next, at $p = 71 \equiv 1 \pmod 5$, $Q_z$ has simple roots $r = 37$ ($Q_z'(37) \equiv 31$) and $r = 57$ ($Q_z'(57) \equiv 26$), lifting to $\alpha_r \in \Z_{71}$. Writing $g(z) = z^{a_1}(z - 5)^{a_2} A_z(z)^{a_3}$, Lemma~\ref{lem:local}(3) over $\Q_{71}((z - \alpha_r))$ yields $c\, g(\alpha_r) \in (\Q_{71}^\times)^5$. Since $g(37), g(57) \in \Z_{71}^\times$, this first forces $5 \mid v_{71}(c)$, and dividing the $r = 57$ condition by the $r = 37$ condition cancels $c$, giving $g(57)/g(37) \in (\F_{71}^\times)^5$. With $z_5 = 7^{14} \equiv 54 \pmod{71}$, evaluating $\lambda_{71}$ on $(z, z - 5, A_z)$ gives $(0, 0, 3)$ at $r = 37$ and $(2, 1, 1)$ at $r = 57$, whose difference is $(2, 1, 3) \not\equiv (0, 0, 0) \pmod 5$ (orthogonal to $(-1, -1, 1)$, matching $\delta_E(4P) = [t(z)]$). Thus $\dim_{\F_5} \Sel^{(\hat{\phi})}(E_{t(z)}' / \Q(z)) \le 2$, and~\eqref{eq:rank-formula} gives $r_1 \le 0 + 2 - 1 = 1$. Conversely, direct substitution confirms that
+\[
+  P_1(z) = \left(\frac{4 - z}{4(z - 5)},\; \frac{z - 3}{12(z - 5)}\right)
+\]
+lies on $E_{t(z)}(\Q(z))$ and has $x$-coordinate distinct from $0$ and $t(z)$, so $P_1 \notin E_{t(z)}(\Q(z))_{\tors}$ and $r_1 = 1$.
+
+\medskip
+\noindent\textit{2. Quadratic-twist ranks $r_{z+4}, r_{z-4}, r_{z^2 - 16} \le 1$.}
+Each double cover $y^2 = F(z)$ is isomorphic to $\PP^1_\Q$ with involution $\sigma(w) = -w$. For each $F$, a pair of simple roots of $Q_z$ modulo primes $p_{\mathrm{nsq}}$ and $p_{\mathrm{sq}} \equiv 4 \pmod 5$ with Legendre symbols $\left(\frac{F}{p_{\mathrm{nsq}}}\right) = -1$ and $\left(\frac{F}{p_{\mathrm{sq}}}\right) = +1$ proves that the degree-$12$ pullback $Q_w(w) = \prim(\num(Q_z(z(w))))$ (dividing out the positive integer content, preserving the leading sign) is irreducible over $\Q$ (single closed point $w_Q$) and $\mu_5 \not\subset \kappa(w_Q)$, whence $\Sel^{(\phi)} = 0$ by~\textbf{(U1)} as in Theorem~\ref{thm:Cprime}, Step~1 (for $F = z \pm 4$, the unique point $w = \infty$ above $z = \infty$ has split multiplicative type $I_{10}$; for $F = z^2 - 16$, $w = \infty$ lies over $z = 4$ with good reduction $t(4) = -1/12$, and $w = \pm 1$ lie over $z = \infty$ with type $I_5$). For each split place listed below with factor $f_i(w)$, set $g_i(w) = f_i(w) / f_i(-w)$ (anti-invariant, killing constants as in Step~1 of Theorem~\ref{thm:Cprime}):
+\begin{itemize}
+  \item $F = z + 4$: $p_{\mathrm{nsq}} = 19$ ($z = 6$, $F = 10$), $p_{\mathrm{sq}} = 79$ ($z = 51$, $Q_z'(51) \equiv 52$, $F = 55$). Set $z = w^2 - 4$; $z = \infty$ ramifies, while $z = 0$, $z = 5$, and $A_z$ split via $f_1 = w - 2$, $f_2 = w - 3$, $f_3 = w^3 - 2w^2 - 8w + 18$. Simple roots of $Q_w$ at $p = 71$ ($z_5 = 54$, $w = 1$, $Q_w' \equiv 36$) and $p = 101$ ($z_5 = 95$, $w = 7$, $Q_w' \equiv 55$) yield rows $(4, 4, 2)$ and $(1, 2, 3)$ (first $2 \times 2$ minor $4 \not\equiv 0 \pmod 5$), rank $2$, so $r_{z+4} \le 3 - 2 = 1$.
+  \item $F = z - 4$: $p_{\mathrm{nsq}} = 19$ ($z = 6$, $F = 2$), $p_{\mathrm{sq}} = 29$ ($z = 28$, $Q_z'(28) \equiv 9$, $F = 24$). Set $z = w^2 + 4$; $z = \infty$ ramifies, $z = 0$ pulls back to the irreducible $\sigma$-invariant polynomial $w^2 + 4$ (inert), and $z = 5$ and $A_z$ split via $f_1 = w - 1$, $f_2 = w^3 - 2w^2 + 4w - 2$. At $p = 11$ ($z_5 = 4$), $w = 4$ ($Q_w' \equiv 6$) yields row $(4, 4) \neq (0, 0)$, rank $1$, so $r_{z-4} \le 2 - 1 = 1$.
+  \item $F = z^2 - 16$: $p_{\mathrm{nsq}} = 29$ ($z = 28$, $F \equiv 14$), $p_{\mathrm{sq}} = 19$ ($z = 6$, $F \equiv 1$). Set $z = 4(w^2 + 1)/(w^2 - 1)$, $y = 8w/(w^2 - 1)$ (inverse $w = (z + 4)/y$); $z = 0$ pulls back to irreducible $w^2 + 1$ (inert), while $z = \infty$, $z = 5$, and $A_z$ split via $f_1 = w - 1$, $f_2 = w - 3$, $f_3 = w^3 - 3w^2 - 5w - 9$. Here $(w^2 - 1)^6 Q_z(z(w)) = 16 Q_w(w)$ with $\lc(Q_w) = -11$. At $p = 71$ ($z_5 = 54$), $w = 9$ ($Q_w' \equiv 59$) and $w = 15$ ($Q_w' \equiv 54$) (both with $w^2 \not\equiv 1 \pmod{71}$; negating $Q_w$ gives $12$ and $17$) yield rows $(4, 4, 3)$ and $(3, 0, 3)$ (first $2 \times 2$ minor $3 \not\equiv 0 \pmod 5$), rank $2$, so $r_{z^2 - 16} \le 3 - 2 = 1$.
+\end{itemize}
+Summing the four bounds completes the proof.
+\end{proof}
+
+\section{Conditional exact rank \texorpdfstring{$5$}{5} and \texorpdfstring{$4$}{4} via fixed-prime saturation}\label{sec:schinzel}
+
+In \cite[Theorem~2]{DujellaPeral2026}, the parameter is $t(k) = A(k)/B(k)$ with $A(k) = -f_8(k) f_9(k)$, $B(k) = 40 \prod_{i=1}^7 f_i(k)$, and $A(k)^2 - 11A(k)B(k) - B(k)^2 = f_{10}(k)$, where
+\begin{align*}
+  f_1 &= k - 2, \quad f_2 = k - 1, \quad f_3 = k, \quad f_4 = k + 1, \quad f_5 = k + 3, \quad f_6 = 2k + 1, \quad f_7 = 3k - 1, \\
+  f_8 &= k^4 + 2k^3 - 6k^2 - 2k + 1, \qquad f_9 = k^4 + 22k^3 - 6k^2 - 22k + 1, \\
+  f_{10} &= k^{16} + 2688k^{15} + 9480k^{14} + 6720k^{13} - 73780k^{12} - 173376k^{11} + 361592k^{10} + 295680k^9 \\
+         &\quad - 594330k^8 - 295680k^7 + 361592k^6 + 173376k^5 - 73780k^4 - 6720k^3 + 9480k^2 - 2688k + 1.
+\end{align*}
+All ten polynomials are irreducible in $\Z[k]$, have leading coefficients in $\{1, 2, 3\}$, have all real roots strictly less than $5$ (the largest is $2$), have total degree $31$, and are pairwise coprime; exact factorization shows that every prime divisor of all $\binom{10}{2} = 45$ pairwise resultants $\Res_k(f_i, f_j)$ lies in $\{2, 3, 5\}$.
+
+Fix cofactors $(c_1, \dots, c_9) = (4, 1, 6, 7, 3, 1, 1, 1, 1)$ (so $40 \prod_{i=1}^7 c_i = 20160 = 2^6 \cdot 3^2 \cdot 5 \cdot 7$), base residue $k_b = 678$ (satisfying $k_b \equiv 3 \pmod 5$ with $5 \nmid f_i(k_b)$ for all $i$, and $k_b \equiv 7 \pmod{11}$), and the eight prime-root pairs $(q_j, r_j)$ with $q_j \equiv 1 \pmod 5$, $q_j \mid f_{10}(r_j)$, $q_j \nmid f_{10}'(r_j)$, and $q_j \nmid \prod_{i=1}^9 f_i(r_j)$:
+\[
+  (151, 16),\; (211, 44),\; (251, 42),\; (461, 18),\; (761, 143),\; (1031, 21),\; (1061, 11),\; (1171, 205).
+\]
+For each $q_j$, let $\tilde{r}_j \in \{r_j, r_j + q_j\}$ satisfy $q_j^2 \nmid f_{10}(\tilde{r}_j)$. Note $8 \cdot 9 \cdot 5 \cdot 49 \cdot 11 = 194040$.
+\begin{itemize}
+  \item \emph{Class~R5:} Set $c_{10} = \prod_{j=1}^8 q_j = 3593764799349158531291$. Let $k_0 \in [0, M - 1]$ be the Chinese Remainder Theorem solution to $k \equiv 678 \pmod{194040}$ and $k \equiv \tilde{r}_j \pmod{q_j^2}$ ($1 \le j \le 8$):
+  \begin{align*}
+    M &= 2506054819827294593666182373545549567397621181240, \\
+    k_0 &= 148176840954374576050544627145795774541182355518.
+  \end{align*}
+  Define $g_i(n) = f_i(k_0 + Mn) / c_i$ for $1 \le i \le 10$.
+  \item \emph{Class~R4:} Adjoin the prime $q_0 = 109 \equiv 4 \pmod 5$ with simple root $r_0 = \tilde{r}_0 = 4$ of $f_{10}$ ($109^2 \nmid f_{10}(4)$), set $c_{10}' = 109 c_{10} = 391720363129058279910719$, and solve $k \equiv k_0 \pmod M$, $k \equiv 4 \pmod{109^2}$:
+  \begin{align*}
+    M' &= 29774437314368087067347912780094674410251137254312440, \\
+    k_0' &= 2365863926757920470996926705254144587397895577446078.
+  \end{align*}
+  Define $g_i'(n) = f_i(k_0' + M'n) / c_i'$ (with $c_i' = c_i$ for $i \le 9$).
+\end{itemize}
+
+\begin{proof}[Proof of Theorems~\ref{thm:schinzel5} and~\ref{thm:schinzel4}]
+Each $g_i(n)$ is irreducible in $\Q[n]$ with positive leading coefficient $\lc(g_i) = \lc(f_i) M^{\deg f_i} / c_i$. Exact valuation checks at $k_0$ (\texttt{build\_schinzel\_classes.py}, \texttt{indep\_audit.py}) verify $v_p(f_i(k_0)) = v_p(c_i) < v_p(M)$ for every prime $p \mid M$ and every $1 \le i \le 10$. Expanding $f_i(k_0 + Mn) = f_i(k_0) + \sum_{r \ge 1} \frac{f_i^{(r)}(k_0)}{r!} M^r n^r$ (where $\frac{f_i^{(r)}(k_0)}{r!} \in \Z$ since $f_i \in \Z[k]$), every coefficient with $r \ge 1$ is divisible by $p^{v_p(M)}$, and the constant term has exact $p$-adic valuation $v_p(c_i)$. Hence $g_i(n) \in \Z[n]$ has integer coefficients and satisfies $p \nmid g_i(n)$ for all $n \in \Z$ and all $p \mid M$. Because $\lc(f_i) \in \{1, 2, 3\}$ and $6 \mid M$, every prime divisor of $\lc(g_i)$ divides $M$, so each $g_i$ is primitive in $\Z[n]$. The polynomials $g_1, \dots, g_{10}$ are pairwise non-associate (having nonzero pairwise resultants) and satisfy $g_i(n) > 0$ for all $n \ge 0$ (since $k_0 > 5$ and all real roots of $f_i$ are strictly less than $5$). For the primes $p \le 31$ not dividing $M$, namely $p \in \{13, 17, 19, 23, 29, 31\}$, the witnesses $n \in \{1, 2, 0, 2, 1, 0\}$ (respectively $\{2, 0, 1, 1, 0, 2\}$ for Class~R4) satisfy $p \nmid \prod_{i=1}^{10} g_i(n)$. For every prime $p > 31$ with $p \nmid M$, $\prod_{i=1}^{10} g_i(n) \bmod p$ is a nonzero polynomial of degree $31 < p$, so it cannot vanish identically on $\F_p$. The identical check establishes admissibility for Class~R4.
+
+Assuming Schinzel's Hypothesis~H, infinitely many positive integers $n$ make $p_1 = g_1(n), \dots, p_9 = g_9(n)$ and $q_* = g_{10}(n)$ simultaneously positive primes. Every such prime is coprime to $M$ (respectively $M'$). Since all $45$ resultants $\Res_k(f_i, f_j)$ are $\{2, 3, 5\}$-smooth while $2, 3, 5 \nmid g_i(n)$, the ten primes $p_1, \dots, p_9, q_*$ are pairwise distinct, and $A(k) = -p_8 p_9$ and $B(k) = 2^6 \cdot 3^2 \cdot 5 \cdot 7 \cdot p_1 \cdots p_7$ are coprime with $5 \parallel B(k)$. Discarding the finitely many exceptions to Silverman's specialization theorem~\cite{Silverman1983} for \cite[Theorem~2]{DujellaPeral2026} guarantees $\rank E_{t(k)}(\Q) \ge 4$.
+
+Because $k \equiv 7 \pmod{11}$, $t(k) \equiv 4 \pmod{11}$ (good reduction) and $\#E_4(\F_{11}) = 15$ (odd), so $E_{t(k)}(\Q)$ has no point of order $2$; by Mazur's torsion theorem~\cite{Mazur1977}, $E_{t(k)}(\Q)_{\tors} \cong \Z/5\Z$. Since $k \mapsto j(E_{t(k)})$ has degree $8 \cdot 12 = 96$, infinitely many $n$ yield pairwise distinct $j$-invariants.
+
+In both classes, $S_1 = \{2, 3, 7, p_1, \dots, p_9\}$ has $|S_1| = 12$ ($1 + |S_1| = 13$). Since $k \equiv 3 \pmod 5$, we have $f_{10}(k) \equiv 1 \pmod 5$. Because each $q_j \equiv 1 \pmod 5$ and $109 \equiv 4 \pmod 5$, it follows that $q_* \equiv 1 \pmod 5$ in Class~R5 ($S_{2, 1} = \{q_1, \dots, q_8, q_*\}$, size $9$) and $q_* \equiv 4 \pmod 5$ in Class~R4 ($S_{2, 1} = \{q_1, \dots, q_8\}$, size $8$). Since $k \equiv r_j \pmod{q_j}$, each residue $p_i \equiv f_i(r_j) c_i^{-1} \pmod{q_j}$ ($1 \le i \le 9$, $1 \le j \le 8$) is independent of $n$. Using primitive fifth roots of unity $z_5 = (59, 107, 219, 88, 67, 264, 381, 70)$ modulo $(151, 211, 251, 461, 761, 1031, 1061, 1171)$ (with $\lambda_{q_j}(x) = e \in \F_5$ for $x^{(q_j - 1)/5} \equiv z_5^e \pmod{q_j}$), the $8 \times 8$ submatrix $M_8$ of $M$ on rows $(q_1, \dots, q_8)$ and columns $(5, 2, 3, 7, p_1, p_2, p_3, p_5)$ is
+\[
+  M_8 = \begin{pmatrix}
+  2 & 0 & 1 & 2 & 2 & 3 & 4 & 4 \\
+  2 & 1 & 3 & 4 & 1 & 0 & 0 & 1 \\
+  0 & 0 & 1 & 3 & 0 & 4 & 3 & 1 \\
+  3 & 1 & 1 & 4 & 2 & 3 & 1 & 4 \\
+  0 & 1 & 0 & 3 & 4 & 2 & 0 & 4 \\
+  4 & 1 & 1 & 0 & 3 & 1 & 4 & 3 \\
+  4 & 1 & 2 & 1 & 2 & 0 & 4 & 0 \\
+  3 & 1 & 0 & 0 & 3 & 0 & 3 & 0
+  \end{pmatrix} \in M_8(\F_5),
+\]
+which satisfies $\det(M_8) \equiv 3 \not\equiv 0 \pmod 5$. Therefore $\rk_{\F_5}(M) \ge 8$, with no condition on any quintic residue symbol at $q_*$.
+
+In Class~R4 (Theorem~\ref{thm:schinzel4}), $M$ has $8$ rows, so $\rk_{\F_5}(M) = 8$. Lemma~\ref{lem:selmerQ} yields $\dim_{\F_5} \Sel^{(\phi)} = 0$ and $\dim_{\F_5} \Sel^{(\hat{\phi})} = 5$, forcing $4 \le \rank E_{t(k)}(\Q) \le 4$. Thus $\rank E_{t(k)}(\Q) = 4$, and both $\Sha(E)[\phi]$ and $\Sha(E')[\hat{\phi}]$ vanish, giving $\Sha(E/\Q)[5] = 0$ via $0 \to \Sha(E)[\phi] \to \Sha(E)[5] \xrightarrow{\phi} \Sha(E')[\hat{\phi}]$.
+
+In Class~R5 (Theorem~\ref{thm:schinzel5}), $M$ has $9$ rows, so $\rk_{\F_5}(M) \in \{8, 9\}$. If $\rk_{\F_5}(M) = 9$, Lemma~\ref{lem:selmerQ}(3) would give $\rank E_{t(k)}(\Q) \le 12 + 9 - 18 = 3$, contradicting $\rank E_{t(k)}(\Q) \ge 4$. Hence $\rk_{\F_5}(M) = 8$, $\dim_{\F_5} \Sel^{(\phi)} = 1$, $\dim_{\F_5} \Sel^{(\hat{\phi})} = 5$, $\rank E_{t(k)}(\Q) \in \{4, 5\}$, and $w(E_{t(k)}) = (-1)^{12 + 9} = -1$. Under the parity conjecture, $\rank E_{t(k)}(\Q)$ is odd and hence equals $5$. Alternatively, suppose $\Sha(E/\Q)[5^\infty]$ is finite (equivalently, $\Sha(E'/\Q)[5^\infty]$ is finite, since the kernels of $\phi$ and $\hat{\phi}$ on $\Sha[5^\infty]$ lie inside the finite Selmer groups). Were $\rank E(\Q) = 4$, equation~\eqref{eq:rank-formula} would give $\dim_{\F_5} \Sha(E)[\phi] + \dim_{\F_5} \Sha(E')[\hat{\phi}] = (1 + 5) - (4 + 1) = 1$, forcing either $\Sha(E)[5] \cong \Z/5\Z$ or $\Sha(E')[5] \cong \Z/5\Z$ from the exact sequences for $\phi$ and $\hat{\phi}$ on $5$-torsion. However, because distinct primary components of $\Sha$ are orthogonal under the Cassels--Tate pairing~\cite{Cassels1962}, its restriction to a finite $5$-primary group $A = \Sha[5^\infty]$ has kernel $\Sha_{\mathrm{div}} \cap A = A_{\mathrm{div}} = 0$ and is therefore non-degenerate and alternating. Inductively splitting off a hyperbolic plane $\langle x, y \rangle \cong (\Z/5^e \Z)^2$ of maximal exponent yields a symplectic decomposition $A \cong B \oplus B$, so $\dim_{\F_5} A[5] = 2 \dim_{\F_5} B[5]$ is even, a contradiction. Hence $\rank E_{t(k)}(\Q) = 5$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sieve}]
+For $h_i(n) = f_i(678 + 194040 n) / c_i$ ($1 \le i \le 10$, $c_{10} = 1$), admissibility follows exactly as in Class~R5: $v_p(f_i(678)) = v_p(c_i) < v_p(194040)$ eliminates all primes $p \in \{2, 3, 5, 7, 11\}$, and free residues modulo $p \in \{13, 17, 19, 23, 29, 31\}$ carry over from Class~R5 because $\gcd(194040, p) = 1$. Since all $45$ pairwise resultants $\Res_k(f_i, f_j)$ are supported exclusively in $\{2, 3, 5\}$ and none of $2, 3, 5$ divides any $h_i(n)$, the integers $h_1(n), \dots, h_{10}(n)$ are pairwise coprime and $\gcd(A(k), B(k)) = 1$ with $5 \parallel B(k)$ for every $n \in \Z$ without exception. Since $678 > 5$, we have $h_i(n) > 0$ for all $n \ge 0$. Applying \cite[Theorem~10.4]{HalberstamRichert1974} (as quoted in \cite[Theorem~2.7]{Melistas2024}) yields an explicitly computable $s \ge 1$ and $C > 0$ such that at least $C X / (\log X)^{10}$ integers $1 \le n \le X$ satisfy $\Omega(\prod_{i=1}^{10} h_i(n)) \le s$. For all such $n$ outside the finite Silverman exception set (shrinking $C$ or raising the lower bound on $X$ accordingly), $k \equiv 7 \pmod{11}$ gives $E_{t(k)}(\Q)_{\tors} \cong \Z/5\Z$ and Lemma~\ref{lem:selmerQ}(3) gives $\rank E_{t(k)}(\Q) \le |S_1| + |S_{2, 1}| \le 3 + \omega(\prod_{i=1}^{10} h_i(n)) \le 3 + s$. (We leave $s$ uncomputed because we have not consulted the primary monograph~\cite{HalberstamRichert1974} directly to verify the numerical constant for $10$ polynomials of total degree $31$.)
+\end{proof}
+
+\section{Elementary GRH-free certification of exact rank \texorpdfstring{$5$}{5}}\label{sec:fiber}
+
+\begin{proof}[Proof of Theorem~\ref{thm:km2}]
+At $k = -2$ in \cite[Theorem~2]{DujellaPeral2026}, $t_0 = A_0 / B_0 = -2641/20160$ with $A_0 = -19 \cdot 139$ and $B_0 = 2^6 \cdot 3^2 \cdot 5 \cdot 7$ coprime and $5 \parallel B_0$, so $S_1 = \{2, 3, 7, 19, 139\}$ ($|S_1| = 5$). We compute
+\[
+  Q_0 = A_0^2 - 11 A_0 B_0 - B_0^2 = 186217441 = 829 \cdot 224629.
+\]
+Trial division verifies that $19, 139, 829, 224629$ are prime, and $829 \equiv 224629 \equiv 4 \pmod 5$. Thus $S_{2, 1} = \emptyset$.
+
+Since $11$ and $13$ do not divide $A_0 B_0 Q_0$, $E_{t_0}$ has good reduction at both odd primes, with $\#E_{t_0}(\F_{11}) = 15$ and $\#E_{t_0}(\F_{13}) = 20$. Because odd-prime good reduction injects $E_{t_0}(\Q)_{\tors}$, we have $\#E_{t_0}(\Q)_{\tors} \mid \gcd(15, 20) = 5$, so $E_{t_0}(\Q)_{\tors} = \langle P \rangle \cong \Z/5\Z$. By Lemma~\ref{lem:selmerQ} with $|S_1| = 5$ and $|S_{2, 1}| = 0$, $\Sel^{(\phi)}(E_{t_0}/\Q) = 0$ and $\dim_{\F_5} \Sel^{(\hat{\phi})}(E_{t_0}'/\Q) = 6$, whence $\rank E_{t_0}(\Q) \le 5$.
+
+For the lower bound, the six points of $E_{t_0}(\Q)$ listed in Table~\ref{tab:km2} satisfy the Weierstrass equation identically, and $Q_1, \dots, Q_5$ satisfy $x(Q_i) \notin \{0, t_0\}$ (avoiding $\{\cO, P, 2P, 3P\}$). Writing $f_{5, P}(Q) = r^5 \cdot 5^{e_1} 2^{e_2} 3^{e_3} 7^{e_4} 19^{e_5} 139^{e_6}$ uniquely with $r \in \Q^\times$ and $e_i \in \{0, 1, 2, 3, 4\}$ (with $f_{5, P}(4P) = t_0$), we obtain the exponent vectors in Table~\ref{tab:km2}. The resulting $6 \times 6$ integer matrix has determinant $34 \equiv 4 \not\equiv 0 \pmod 5$, so $\dim_{\F_5} \delta_E(E_{t_0}(\Q)) = 6$. Since $\delta_E$ factors through $E_{t_0}(\Q)/5E_{t_0}(\Q) \cong \F_5^{r + 1}$ (equivalently, by~\eqref{eq:rank-formula}), $r = \rank E_{t_0}(\Q) \ge 5$. Hence $\rank E_{t_0}(\Q) = 5$, $\Sha(E_{t_0})[\phi] = 0$, and $\Sha(E_{t_0}')[\hat{\phi}] = 0$, giving $\Sha(E_{t_0}/\Q)[5] = 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Six rational points on $E_{-2641/20160}$ and their exact images under $f_{5, P}(Q) = r^5 \cdot 5^{e_1} 2^{e_2} 3^{e_3} 7^{e_4} 19^{e_5} 139^{e_6}$. The $6 \times 6$ matrix of exponent vectors has determinant $34 \equiv 4 \pmod 5$.}\label{tab:km2}
+\small
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+Point & $(x, y) \in E_{t_0}(\Q)$ & $(e_1, e_2, e_3, e_4, e_5, e_6)$ & $r$ & Prime-to-$(\{5\} \cup S_1)$ part \\
+\midrule
+$4P$  & $(0,\; -2641/20160)$ & $(4, 4, 3, 4, 1, 1)$ & $-1/420$ & $(-1)^5$ \\
+$Q_1$ & $(-9/256,\; 59/46080)$ & $(4, 2, 3, 1, 0, 0)$ & $-1/240$ & $(-1)^5$ \\
+$Q_2$ & $(2780/441,\; 22702175/1778112)$ & $(1, 4, 4, 0, 0, 3)$ & $5/252$ & $1^5$ \\
+$Q_3$ & $(-19/196,\; 209/20580)$ & $(4, 0, 0, 0, 1, 0)$ & $-1/35$ & $(-1)^5$ \\
+$Q_4$ & $(184063/11025,\; 20453961/343000)$ & $(0, 0, 1, 0, 0, 0)$ & $319/105$ & $319^5$ \\
+$Q_5$ & $(-121/15625,\; 2833/46875000)$ & $(0, 0, 0, 1, 0, 0)$ & $-1/125$ & $(-1)^5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Additional unconditional fiber bounds]\label{rem:fibers}
+Applying Lemma~\ref{lem:selmerQ} to further specializations gives (\texttt{verify\_all\_theorems.py}, \texttt{verify\_fixes.py}, \texttt{indep\_audit.py}):
+\begin{itemize}
+  \item \cite[Theorem~2]{DujellaPeral2026} at $k = 3/2$ (same $t$ as $k = -8$, $t = -31919/604800 = -(59 \cdot 541)/(2^7 \cdot 3^3 \cdot 5^2 \cdot 7)$, $|S_1| = 5$, $S_{2, 1} = \{151\}$): $\dim \Sel = (0, 5)$, $w = +1$, torsion $\Z/5\Z$ ($\#E(\F_{11}) = 15$, $\#E(\F_{13}) = 20$), and $\delta_E$ on $\{4P, P_1, \dots, P_4\}$ has $\F_5$-rank $5$, proving $\rank = 4$ unconditionally.
+  \item \cite[Theorem~2]{DujellaPeral2026} at $k = 4$ ($t = -416161/3326400$, $|S_1| = 6$, $S_{2, 1} = \{167711\}$), $k = 5$ ($t = -139441/1108800$, $|S_1| = 7$, $S_{2, 1} = \{5741, 85479941\}$), and the additional fiber $k = 9$ ($t = -10295041/74692800$, $|S_1| = 7$, $S_{2, 1} = \{526681, 5668693801\}$): all three have $\dim \Sel = (0, 6)$, $w = -1$, and hence $\rank \le 5$ unconditionally (removing possible GRH dependence of the upper bounds for $k = 4$ and $k = 5$ listed in \cite[Remark~7]{DujellaPeral2026}).
+  \item Curve $C'$ of~\eqref{eq:Cprime} at $k = -23$ ($t = 239761/76507200$, $|S_1| = 7$, $S_{2, 1} = \{211, 9181, 4743091\}$): $\dim \Sel = (1, 6)$, $w = +1$, torsion $\Z/5\Z$ ($\#E(\F_{29}) = 35$, $\#E(\F_{31}) = 30$), and $\delta_E$ on $\{4P, P_1, \dots, P_5\}$ has $\F_5$-rank $6$, giving $5 \le \rank \le 6$ unconditionally. At $k = -19/8$ on $C'$ ($t = -150795121/985944960$, $|S_1| = 9$, $S_{2, 1} = \emptyset$), $\dim \Sel = (0, 10)$ and $w = -1$, confirming that the global root number changes sign on $C'(\Q)$.
+\end{itemize}
+\end{remark}
+
+\section{Structural barriers to an unconditional proof}\label{sec:barriers}
+
+\begin{proof}[Proof of Proposition~\ref{prop:barriers}]
+(1) The unique nonzero point of a $G_\Q$-stable subgroup of order $2$ is fixed by $G_\Q$, so a $\Q$-rational $2$-isogeny on $E$ would force $\Z/10\Z \subseteq E(\Q)_{\tors}$, contradicting $E(\Q)_{\tors} \cong \Z/5\Z$. For prime $p \neq 2, 5$, the classification of rational points on $X_0(N)$ due to Mazur and Kenku~\cite{Kenku1982} implies that $X_0(5p)(\Q)$ is finite (in fact only $p = 3$ has non-cuspidal rational points, and $X_0(15)(\Q)$ is finite).
+
+(2) The semisimplification of $E[5]$ is $\Z/5\Z \oplus \mu_5$, so that of $E^d[5]$ is $(\Z/5\Z)(\chi_d) \oplus \mu_5(\chi_d)$. Here $\chi_d$ is nontrivial of order $2$, and $\chi_{\mathrm{cyc}} \chi_d$ is nontrivial because $\chi_{\mathrm{cyc}} : G_\Q \to \F_5^\times$ is surjective of order $4$. Neither Jordan--H\"older factor is trivial, so $E^d(\Q)[5] = 0$.
+
+(3) Via Tate normal form (Section~\ref{sec:prelim}, allowing no quadratic twist), $E/\Q(B)$ is the pullback of the universal curve along a $\Q$-morphism $\pi : B \to X_1(5) \cong \PP^1$ of some degree $d \ge 1$. Because $B$ is geometrically integral and $E$ is non-constant, $\pi$ is non-constant over $\C$, and the $\C(B)/\C$-trace of $E$ vanishes. We have $\rank E(\overline{\Q}(B)) \le \rank E(\C(B))$. The relatively minimal regular elliptic surface $\cE \to B_\C$ is semistable, with Kodaira fibers $I_{5e_P}$ above $0$, $I_{5f_P}$ above $\infty$, and $I_{g_P}$ above $\alpha$ and $\bar{\alpha}$. Summing local Euler numbers gives $e(\cE) = 5d + 5d + 2d = 12d$. Since $K_\cE^2 = 0$, Noether's formula yields $\chi(\cO_\cE) = d$. Non-isotriviality gives irregularity $q(\cE) = g$, hence $p_g(\cE) = d + g - 1$, $b_2(\cE) = e(\cE) - 2 + 4q(\cE) = 12d + 4g - 2$, and $h^{1, 1}(\cE) = b_2(\cE) - 2p_g(\cE) = 10d + 2g$. The trivial lattice of $\cE$ has rank
+\[
+  2 + \sum_{P \in \pi^{-1}(0)} (5e_P - 1) + \sum_{P \in \pi^{-1}(\infty)} (5f_P - 1) + \sum_{P \in \pi^{-1}(\{\alpha, \bar{\alpha}\})} (g_P - 1) = 12d + 2 - a - b - c.
+\]
+Combining the Shioda--Tate formula with the Lefschetz $(1, 1)$ bound $\rho(\cE) \le h^{1, 1}(\cE)$ gives $\rank E(\C(B)) \le a + b + c + 2g - 2d - 2$; as $a, b \le d$, this is at most $c + 2g - 2$.
+
+When $g = 0$ and $\rank E(\overline{\Q}(\PP^1)) \ge 5$, we get $c \ge 7$. Any lift $\tau \in \Gal(\overline{\Q}/\Q)$ of the nontrivial automorphism of $\Q(\sqrt{5})/\Q$ bijects $\pi^{-1}(\alpha)(\overline{\Q})$ onto the disjoint set $\pi^{-1}(\bar{\alpha})(\overline{\Q})$, so $c = 2|\pi^{-1}(\alpha)(\overline{\Q})|$ is even; hence $c \ge 8$ and $d \ge c/2 \ge 4$. Writing $\pi([M : N]) = A(M, N)/B(M, N)$ with coprime homogeneous $A, B \in \Z[M, N]$ of degree $d$, let $h(M, N) \in \Z[M, N]$ be any non-constant irreducible homogeneous factor of $A^2 - 11AB - B^2$, and pick a root $[m : n] \in \PP^1(\overline{\Q})$ of $h$. Coprimality forces $B(m, n) \neq 0$, so $\Q(\sqrt{5}) = \Q(A(m, n)/B(m, n))$ embeds in the residue field $\kappa([m : n])$ of degree $\deg(h)$ over $\Q$, forcing $2 \mid \deg(h)$. The radical of $A^2 - 11AB - B^2$ has degree $c \ge 8$.
+
+(4) For prime $\ell \neq 5$ and prime $q \equiv 1 \pmod 5$ with $q \neq \ell$, $q$ splits completely in $\Q(\zeta_5)$, and the polynomial $X^5 - \ell$ is separable over $\F_q$ and splits completely over $\F_q$ if and only if $\ell \in (\F_q^\times)^5$. Thus $\ell \in (\F_q^\times)^5$ holds if and only if $q$ splits completely in $L_\ell = \Q(\zeta_5, \ell^{1/5})$. Because $\Gal(L_\ell / \Q) \cong \mathrm{AGL}_1(\F_5) \cong C_5 \rtimes C_4$ has commutator subgroup $C_5$, the maximal abelian subextension of $L_\ell / \Q$ is $\Q(\zeta_5)$, so $L_\ell \cap \Q(\zeta_K) \subseteq \Q(\zeta_5)$ for every $K \ge 1$. By the Kronecker--Weber and Chebotarev density theorems, inside every admissible congruence class $q \equiv a \pmod K$ compatible with $q \equiv 1 \pmod 5$, a relative density of $4/5$ of the primes in that class with $q \equiv 1 \pmod 5$ fail to satisfy $\ell \in (\F_q^\times)^5$; the same applies to prime values of a primitive linear form $aM + bN$ under admissible congruences on $(M, N)$. (By contrast, special non-generic higher-degree polynomial forms can force quintic residuacity algebraically, for instance $q = M^5 + \ell N^5 \equiv 1 \pmod 5$ with $q \nmid N$ satisfies $\ell \equiv (-M/N)^5 \in (\F_q^\times)^5$.)
+
+(5) Since $(\zeta_5 - \zeta_5^{-1})^2 = (-5 - \sqrt{5})/2$ and its conjugate $(-5 + \sqrt{5})/2$ differs by $((1 - \sqrt{5})/2)^2$, the unique nontrivial class in $\Q(\sqrt{5})^\times / (\Q(\sqrt{5})^\times)^2$ generating $\Q(\zeta_5)$ is $(-5 - \sqrt{5})/2$. Writing $F(\alpha) = ((-5 - \sqrt{5})/2) u^2$ with $u \in \Q(\sqrt{5})^\times \subset \R^\times$, the rationality $F \in \Q[t]$ gives $F(\bar{\alpha}) = ((-5 + \sqrt{5})/2) \bar{u}^2$. Direct expansion using $\alpha = (11 + 5\sqrt{5})/2$ yields $(-\bar{\alpha}) F(\alpha) + \alpha F(\bar{\alpha}) = 5\sqrt{5}(A + C)$. Because $\alpha > 0$, $-\bar{\alpha} > 0$, $u^2, \bar{u}^2 > 0$, and $(-5 \pm \sqrt{5})/2 < 0$, we obtain $A + C < 0$, so at most one of $A, C$ can be a rational square.
+\end{proof}
+
+By Proposition~\ref{prop:barriers}(3), even a genus-zero family with torsion $\Z/5\Z$ and rank $4$ requires $c \ge 6$ and $d \ge 3$ (attained by $t(z)$ in Theorem~\ref{thm:eroshkin} with $d = 3$ for rank $1$, while Eroshkin's rank-$4$ family has $d = 12$ and Dujella--Peral's have $d = 8$), and any rank-$5$ genus-zero family forces an even-degree factor structure of radical degree $c \ge 8$ outside current unconditional prime-value theorems~\cite{AchenjangWoo2026,Zywina2026,AronowLopatto2026}.
+
+\section{Exploratory searches for \texorpdfstring{$G(\Z/5\Z) \ge 5$}{G(Z/5Z) >= 5} and \texorpdfstring{$C(\Z/5\Z) \ge 6$}{C(Z/5Z) >= 6}}\label{sec:searches}
+
+A genus-zero rank-$5$ family ($G(\Z/5\Z) \ge 5$) would reduce the hypotheses of Theorem~\ref{thm:schinzel5}(2) to Schinzel's Hypothesis~H alone, and a rank-$6$ genus-one curve of positive rank would improve $C(\Z/5\Z) \ge 5$. Extending the heuristic searches reported in \cite[Section~7]{DujellaPeral2026}, we ran twelve C programs (compiled with \texttt{clang -O3}, all terminating cleanly with exit status~$0$); Table~\ref{tab:searches} summarizes the results.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of exploratory searches for higher-rank twists on $X_1(5)$. Only exact-Selmer rows omit Nagao screening (see text for non-existence caveats).}\label{tab:searches}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{5.15cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.15cm}@{}}
+\toprule
+Script & Family / parametrization and box & Filter & Outcome \\
+\midrule
+\texttt{search\_g5\_all.c} & $F(t) = u^2 t^2 + bt + v^2$, $1 \le u \le v \le 200$, $\gcd(u,v)=1$, $|b| \le 12000$ & Exact $5$-Selmer ($28$ primes $1 \bmod 5$) & $0$ candidates with $\dim \Sel^{(\hat{\phi})} = 2$. \\
+\texttt{search\_breakthrough.c} (Mode~0) & $x = rt$ K3 twists $F_r(t)$, $r = r_n/r_d$, $|r_n|, r_d \le 500$ ($|b|$ up to $\sim 5 \times 10^8$) & Exact $5$-Selmer ($24$ primes $1 \bmod 5$) & $0$ candidates with $\dim \Sel^{(\hat{\phi})} = 2$. \\
+\texttt{search\_triangles\_12t.c} & Reducible conics $c(t - r_1)(t - r_2)$, $H(r_i) \le 140$ ($23{,}999$ rationals) & $5$-Selmer + $45$-prime Nagao $> 0.5$ & $131$ edges, $353$ wedges, $0$ compatible rank-$\ge 3$ triangles. \\
+\texttt{search\_wedges\_exact.c} & Non-cyclotomic Jaswal wedges, unbounded $a/b$, $H(r_i) \le 180$ ($191$ edges, $1{,}068$ directed wedges) & Pinned $c_h$ + Nagao $> 0.65$ & Recovered \cite[Thm.~2]{DujellaPeral2026} ($r_h = 0.904$); $0$ other rank-$\ge 4$ hits. \\
+\texttt{search\_jaswal\_353.c} & $142$ oriented non-cyclotomic conics ($H \le 60$), $a \le 70$, $b \le 35$ & Pinned $c_h$ + Nagao & Recovered \cite[Thm.~2]{DujellaPeral2026} (sum $3.94$); $0$ rank-$\ge 5$ hits. \\
+\texttt{search\_jaswal\_wide.c} & $92$ oriented conics ($H \le 35$), $a \le 220$, $b \le 160$, incl.\ cyclotomic $q(t)$ & Pinned $c_h$, $14$/$48$-prime Nagao & Recovered \cite[Thm.~1]{DujellaPeral2026} ($b=41, a=80$, sum $3.21$); $0$ other hits $> 3.15$. \\
+\texttt{search\_dual\_sector\_k3.c} & Cyclotomic $F(\alpha) = s\frac{-5-\sqrt{5}}{2}(x+y\sqrt{5})^2$ ($s \in \{1,5\}$ lattice scaling), $C = v^2$, $x, |y| \le 40$, $v \le 250$ & $20$-prime $5$-power + $45$-prime Nagao $> 1.2$ & $0$ hits. \\
+\texttt{search\_dp2\_twists.c} & \cite[Thm.~2]{DujellaPeral2026} over $\Q(k)$: linear $|a|,|b|\le 500$; quad $|a|\le 20, |b|,|c|\le 120$; $2$-split linear ($y \le 2000$); $3$-split quad ($y \le 85$) & $16$/$55$-prime Nagao; $180$-prime recheck & $4$ marginal hits fell to $0.198, 0.405, 0.096, 0.246$ over $180$ primes ($101 \le p \le 1237$). \\
+\texttt{search\_g5\_split\_exact.c} & Unbounded squarefree $d \cdot f$ pinned at rational zeros/poles: DP1/DP2 $s$-quad ($a \le 20, |b|,|c| \le 90$); DP1/DP2/Eroshkin linear ($a, |b| \le 500$) and quad ($a \le 12, |b|,|c| \le 65/55$) & $14$/$64$-prime Nagao ($67 \le p < 600$) & Recovered $D(s) = -15(s^2+2s-39)$ ($r_D = 0.836$). Single Eroshkin candidate $683(263T+420)$ ($0.668$) has $\Sel^{(\hat{\phi})} = 0$ (\texttt{verify\_fixes.py}). \\
+\texttt{search\_breakthrough.c} (Modes~1--7) & $(\Z/2\Z)^3$ $4$-twist genus-$1$ scans on Eroshkin $z$, DP2 $u$, DP1 $u$ ($|r_n|, r_d \le 260$); palindromic $s$-quads ($a \le 220, b \le 900$); DP1/DP2 $m$-quads ($a \le 18, b, |c| \le 75$) & $14$--$16$/$64$-prime Nagao & $0$ genus-$1$ sum hits. Three palindromic candidates eliminated by $5$-Selmer (DP2 $411$, DP1 $11235$) or $120$-prime Nagao ($0.387$, DP2 $4281h$). \\
+\texttt{search\_selmer\_exact\_c6.c} & Purely $2$-split $s$-quads on DP2 and DP1: palindromic ($a \le 2000, |b| \le 4000$); general $2$-split ($y_i \le 40/80, |c| \le 600/800$) & Exact $5$-Selmer ($20$ primes) on $2$ splits & $0$ purely $2$-split hits ($\dim \Sel^{(\hat{\phi})} = 0$ on those $2$ splits). \\
+\texttt{search\_3split\_dp12.c} + \texttt{search\_3split\_dp1\_full.c} & $s$-quads split over $\Q(\sqrt{5})$ (DP2, $s = \pm 6$, $L \le 280$) or $\cO_{\Q(\sqrt{-39})}$ (DP1, $s = \pm 5/4$, $L \le 260$, $x \equiv y \pmod 2$, $\gcd(x,y,z)=1$) plus $\ge 1$ extra rational pole & $16$/$64$-prime Nagao ($r_D > 0.72$, $r_{Dh} > 0.72$, or sum $> 1.15$) & $1{,}539{,}430$ twists with $\ge 3$ splits ($63{,}489$ with $\ge 4$ splits). Sole hits: $D(s) = -15(s^2+2s-39)$ at $(-1,1,1)$ and its $s \mapsto -9/s$ dual $5(13s^2+6s-27)$ at $(3,1,3)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All searches in Table~\ref{tab:searches} are exploratory. Every row employing a Nagao-sum threshold is heuristic and does not certify non-existence of higher-rank twists even inside its stated finite box. The exact-Selmer rows (\texttt{search\_g5\_all.c}, \texttt{search\_breakthrough.c} Mode~0, and {\small\texttt{search\_selmer\_exact\_c6.c}}) avoid Nagao screening for the specified split counts, and would yield certified non-existence within their boxes only together with $\Sel^{(\phi)} = 0$ checks (ruling out cyclotomic twists), exclusion of extra split places (for the last of these scripts), and independent code audits. A small supplementary Python check also inspected $2{,}441$ coprime quadratic twists on Dujella and Peral's second $s$-line splitting both $s^2 - 3s - 9$ and $s^2 + 3s - 9$ ($|x|, |u|, y, v \le 55$); $132$ split at least one extra rational pole ($8$ split two), with maximum $24$-prime Nagao average $0.376$.
+
+The parameterization in the last row of Table~\ref{tab:searches} notes that imposing $D((3 + 3\sqrt{5})/2) = ((x + y\sqrt{5})/2)^2$ and $D(-6) = z^2$ on Dujella and Peral's second $s$-line uniquely yields, up to a square scaling factor,
+\[
+  D(s) = 5(-x^2 + 10xy - 5y^2 + 4z^2) s^2 + 5(3x^2 + 30xy + 15y^2 - 12z^2) s + 5(54x^2 - 180xy + 270y^2 - 36z^2),
+\]
+in which the curve $C'$ of~\cite[Theorem~3]{DujellaPeral2026} arises at the minimal triple $(x, y, z) = (-1, 1, 1)$ (and its image under $s \mapsto -9/s$ at $(3, 1, 3)$). No other hit emerged across $1{,}479{,}194$ such $3+$-split twists on Theorem~2 ($600{,}078$ at $s = -6$ and $879{,}116$ at $s = 6$, including $61{,}024$ with $\ge 4$ splits) or $60{,}236$ on Theorem~1 ($38{,}562$ at $s = 5/4$ and $21{,}674$ at $s = -5/4$, including $2{,}465$ with $\ge 4$ splits, using $(x + y\sqrt{-39})/2 \in \cO_{\Q(\sqrt{-39})}$ with $x \equiv y \pmod 2$ and $\gcd(x, y, z) = 1$, for the quadratic field of $40s^2 - 41s + 40$; each count includes the single ramified boundary triple $(0, 0, 1)$, and the remaining primitive mod-$2$ coset with $x \not\equiv y \pmod 2$ after scaling is covered in the follow-up run below). Note also that the curve of Theorem~\ref{thm:km2} gives exact rank $5$ on Theorem~2; on $C'$ itself, the smallest non-singular points ($k = -23, -19/8, 19/17, -31/2$) have $5$-Selmer upper bounds $6, 9, 8, 10$, respectively.
+
+Nine additional exploratory C programs (all compiled with \texttt{clang -O3}, exiting with status~$0$, and subject to the same heuristic and exact-Selmer caveats noted above; not independently re-audited) extended Table~\ref{tab:searches} in four new directions without producing a new rank-$\ge 4$ genus-zero or rank-$\ge 6$ genus-one candidate:
+\begin{enumerate}
+  \item \emph{Complementary Theorem~1 and Theorem~2 $s$-line twists:} On Theorem~1, the complementary odd-parity class $x \not\equiv y \pmod 2$, $\gcd(x, y, z) = 1$ up to $L \le 220$ (script \texttt{search\_eroshkin\_w\_and\_dp1gap.c}) evaluated $19{,}782$ further $3+$-split twists ($49$ with $\ge 4$ splits), with $0$ hits. On Theorem~2, because $h((3 + 3\sqrt{5})/2) = (45/4) \cdot 2(5 + \sqrt{5})$ is a non-square in $\Q(\sqrt{5})$, imposing $D((3 + 3\sqrt{5})/2) \in (\Q(\sqrt{5})^\times)^2$ forced $D h$ to be inert at $s^2 - 3s - 9$. Reversing this via $D((3 + 3\sqrt{5})/2) = 2(5 + \sqrt{5})((x + y\sqrt{5})/2)^2$ and $D(\pm 6) = z^2$ for $L \le 280$ (\texttt{search\_dp2\_dh\_3split.c}, sanity-checked by $(0, 1, 5) \mapsto h(s)$) evaluated $115{,}429$ twists splitting $s^2 - 3s - 9$ in the $r_{Dh}$ eigenspace ($50{,}062$ at $-6$, $65{,}367$ at $6$, including $208$ with $\ge 4$ splits and $0$ with $5$ splits), with $0$ hits.
+  \item \emph{Eroshkin intermediate lines:} On the $w = T + 2/T$ line (\texttt{search\_eroshkin\_w\_and\_dp1gap.c}), we evaluated $1{,}117{,}612$ twists splitting $\{2, -2, 3\}$ up to $L \le 110$ (both signs, $25{,}648$ with $4$ splits) and $273{,}029$ twists splitting $\{2, -2, 3, -3\}$ up to $L \le 340$ (five marginal $B = 0$ candidates fell to $160$-prime four-eigenspace Nagao sums $0.207$--$0.487$), together with cubic-field-split quadratic twists on Eroshkin's $w$-, $v$-, and $(z^2 - 16)$-lines ($L = 160, 180, 160$), yielding $0$ hits.
+  \item \emph{Generalized Klein-four and Galois covers:} Scanning $9{,}576{,}618$ degree-$12$ Klein-four pairs $(A_z, m)$ with $A_z$ a cubic orbit norm or $(z - z_0)$ times a quadratic orbit norm (\texttt{search\_eroshkin\_gen.c}) recovered only Eroshkin's family at $(1, 2, 0, -4)$, $m = 12$ ($64$-prime sum $3.644$). Totally-split Klein-four families with $z_i = k_i^2 + r^2/k_i^2$ ($r \in \{1, 2\}$, $9{,}072{,}000$ curves of degrees $8$ and $12$, \texttt{search\_split\_klein4.c}) and $551{,}040$ M\"obius lifts across twelve cyclic, dihedral, and $S_4$ rational maps of degrees $3$ to $24$ (\texttt{search\_galois\_c3\_s3\_c4\_d4.c}) gave $0$ hits.
+  \item \emph{Degree-$3$ moduli and $48$-prime exact $5$-Selmer scans:} Writing $y = s x$ solves Tate normal form linearly as $t = x(x - s^2 - s)/((1 - s)x - s)$. Setting $x = a/w$, $s = cw + k - c$, and $a = k/(1 - k)$ gives a two-parameter family $t_{c,k}(w)$ of degree-$3$ fibrations carrying a built-in section $P_1(w)$ and containing Eroshkin's quotient curve at $(c, k) = (1/3, -1/3)$ (with $w = (z - 5)/(z - 4)$, $F_1 = -(w - 1)$, $F_2 = -(8w - 9)$). Scanning $1{,}672{,}134$ pairs with $H(c), H(k) \le 32$ and unbounded pole-pinned linear twists (\texttt{search\_deg3\_moduli\_wide.c}) recovered only Eroshkin's $(1/3, -1/3)$ and its pole-swap $(5/12, -1/4)$ ($3.644$); one marginal base $r_0 = 1.560$ at $(-31/4, 7/18)$ fell to $1.107$ over $160$ primes. Using exact $5$-Selmer lookup across the $48$ primes $p \equiv 1 \pmod 5$ with $11 \le p \le 1181$, no rank-$2$ K3 survivor occurred for $x = rt$ ($|r_n|, r_d \le 25{,}000$) or $x = (r^2 - 1)/4$ ($1 \le r_n, r_d \le 25{,}000$) (\texttt{search\_k3\_rank2\_25k.c}); across five one-parameter branches of $t_{c,k}(w)$ where $F_1 = -(w - 1)$ splits the cubic numerator into two cubics identically, including $k = -c = 1/(1 - r^2)$ (\texttt{search\_5branches\_selmer.c}, $L = 12{,}000$ on four $r$-branches and $L = 10{,}000$ on the full genus-zero $r = 2$ branch), the sole survivors were Eroshkin's $r = 2$ and $t = 0$; and on the $3$-split locus $r = (a^2 + 2b^2)/(2ab)$ of $c = r^2/(r^2 - 1)$ ($1 \le a, b \le 15{,}000$, $31$-bit $\PP^2(\F_5)$ bitmask, \texttt{search\_mode1\_3split\_15k.c}), there were $0$ survivors.
+\end{enumerate}
+
+\section{Code availability and open problems}\label{sec:data}
+
+Every polynomial identity, irreducibility check, resultant, discriminant, birational map, finite-field point count, scalar multiple, discrete logarithm, determinant, congruence, and valuation used in Theorems~\ref{thm:Cprime}--\ref{thm:km2}, Corollary~\ref{cor:sieve}, Proposition~\ref{prop:barriers}, Remark~\ref{rem:DP12}, and Remark~\ref{rem:fibers} is verified in exact integer, rational, and polynomial arithmetic using Python~3.11 and SymPy across five primary reproduction scripts (\texttt{verify\_all\_theorems.py}, \texttt{verify\_eroshkin\_exact\_rank4.py}, \texttt{build\_schinzel\_classes.py}, \texttt{reprove\_thm12.py}, and \texttt{verify\_fixes.py}), supplemented by two independently authored audit scripts (\texttt{indep\_audit.py} and \texttt{indep\_audit\_paper1.py}, located in the workspace review subfolder; the latter passes $488$ exact assertions with $0$ failures against the manuscript claims, formulas, and Table~\ref{tab:searches} totals). These scripts, together with the exploratory C programs described in Section~\ref{sec:searches}, are bundled in the accompanying Zenodo source archive (\texttt{sources.zip}).
+
+Three concrete problems remain open beyond the main unconditional question for exact rank $5$ with torsion $\Z/5\Z$:
+\begin{enumerate}
+  \item Determine whether $G(\Z/5\Z) \ge 5$; an affirmative answer would remove the auxiliary $\Sha[5^\infty]$ or parity hypothesis from Theorem~\ref{thm:schinzel5}(2).
+  \item Determine whether $C(\Z/5\Z) \ge 6$ (either via a new base curve of positive rank over a rank-$4$ family or via a non-dihedral elliptic fibration over $X_1(5)$).
+  \item Compute an explicit numerical value of $s$ in Corollary~\ref{cor:sieve} directly from Halberstam and Richert~\cite[Theorem~10.4]{HalberstamRichert1974} (or from a sharper weighted vector sieve), and investigate whether $E_{-2641/20160}$ can be complemented by an unconditional GRH-free exact-rank-$5$ specialization lying on $C'(\Q)$ itself (for instance $k = -19/8$ via $2$-descent with unconditional class-group certification).
+\end{enumerate}
+
+\begin{thebibliography}{14}
+
+\bibitem{AchenjangWoo2026}
+N.~Achenjang and K.~Woo,
+\emph{Prime values of linear forms and a quadratic form: one proof and two arithmetic applications},
+preprint, 2026, \texttt{arXiv:2611.16062v1}.
+
+\bibitem{AronowLopatto2026}
+P.~M.~Aronow and P.~Lopatto,
+\emph{Infinitely Many Elliptic Curves of Exact Ranks Five, Six, and Seven},
+preprint, 2026, \texttt{hexagon:2610.00198v1}.
+
+\bibitem{Cassels1962}
+J.~W.~S.~Cassels,
+\emph{Arithmetic on curves of genus $1$. IV. Proof of the Hauptvermutung},
+J.~Reine Angew.\ Math.\ \textbf{211} (1962), 95--112.
+
+\bibitem{DujellaPeral2026}
+A.~Dujella and J.~C.~Peral,
+\emph{Elliptic curves with torsion $\Z/5\Z$: exact rank four over $\Q(k)$ and rank at least five infinitely often},
+preprint, 24 November 2026, \texttt{arXiv:2611.28977v2}.
+
+\bibitem{Eroshkin2020}
+Y.~G.~Eroshkin,
+personal communication to A.~Dujella (2020), degree-$12$ elliptic curve over $\Q(T)$ with torsion $\Z/5\Z$ and rank $\ge 4$, recorded in A.~Dujella's torsion-rank tables (\url{https://web.math.pmf.unizg.hr/~duje/tors/generic.html}) and \cite[Section~6]{DujellaPeral2026}.
+
+\bibitem{HalberstamRichert1974}
+H.~Halberstam and H.-E.~Richert,
+\emph{Sieve Methods},
+London Math.\ Soc.\ Monogr., no.~4, Academic Press, London, 1974 (Theorem~10.4 cited via \cite[Theorem~2.7]{Melistas2024}).
+
+\bibitem{Kenku1982}
+M.~A.~Kenku,
+\emph{On the number of $\Q$-isomorphism classes of elliptic curves in each $\Q$-isogeny class},
+J.~Number Theory \textbf{15} (1982), no.~2, 199--202.
+
+\bibitem{Mazur1977}
+B.~Mazur,
+\emph{Modular curves and the Eisenstein ideal},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{47} (1977), 33--186.
+
+\bibitem{Melistas2024}
+M.~Melistas,
+\emph{Low rank specializations of elliptic surfaces},
+preprint, 2024, \texttt{arXiv:2408.02419v1}.
+
+\bibitem{Schaefer1996}
+E.~F.~Schaefer,
+\emph{Class groups and Selmer groups},
+J.~Number Theory \textbf{56} (1996), no.~1, 79--114.
+
+\bibitem{Schaefer1998}
+E.~F.~Schaefer,
+\emph{Computing a Selmer group of a Jacobian using functions on the curve},
+Math.\ Ann.\ \textbf{310} (1998), no.~3, 447--471.
+
+\bibitem{Silverman1983}
+J.~H.~Silverman,
+\emph{Heights and the specialization map for families of abelian varieties},
+J.~Reine Angew.\ Math.\ \textbf{342} (1983), 197--211.
+
+\bibitem{Silverman2009}
+J.~H.~Silverman,
+\emph{The Arithmetic of Elliptic Curves},
+2nd ed., Grad.\ Texts in Math., vol.~106, Springer, Dordrecht, 2009.
+
+\bibitem{Zywina2026}
+D.~Zywina,
+\emph{On the infinitude of elliptic curves over a number field with prescribed small rank},
+preprint, 2026, \texttt{arXiv:2602.10865v1}.
+
+\end{thebibliography}
+
+\end{document}
