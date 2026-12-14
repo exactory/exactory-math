@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=0.62in,bottom=0.62in,left=0.72in,right=0.72in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\emergencystretch=2em
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\urlstyle{same}
+
+\DeclareRobustCommand{\Sha}{\mathord{\text{\normalfont\rmfamily\ooalign{\hfil\rule{0.76em}{0.45pt}\hfil\cr I\kern-0.08em I\kern-0.08em I\cr}}}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tors}{\mathrm{tors}}
+
+\title{\vspace{-2.0em}\large\bfseries Executive Summary: Five-isogeny descent, generic ranks, and exact rank five\\for elliptic curves with torsion $\Z/5\Z$}
+\author{Ryosuke Shiroshita\\[2pt]
+\small\href{mailto:Ryosuke.Shiroshita@exactory.ai}{Ryosuke.Shiroshita@exactory.ai}}
+\date{\small 13 December 2026}
+\hypersetup{
+  pdftitle={Executive Summary: Five-isogeny descent, generic ranks, and exact rank five for elliptic curves with torsion Z/5Z},
+  pdfauthor={Ryosuke Shiroshita}
+}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+
+\section*{1. Objective, Status, and Provenance}
+This note summarizes the 22-page preprint \emph{Five-isogeny descent, generic ranks, and exact rank five for elliptic curves with torsion $\Z/5\Z$} (Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25079598}{\texttt{10.5281/zenodo.25079598}}; code and full text in the public repository \href{https://github.com/exactory/exactory-math/tree/main/attempts/elliptic-curves-torsion-z5-exact-rank-5}{\texttt{exactory/exactory-math}}). The motivating open problem asks whether there exist infinitely many elliptic curves $E/\Q$, with pairwise distinct $j$-invariants, satisfying $E(\Q)_{\tors} \cong \Z/5\Z$ and algebraic rank $\rank E(\Q) = 5$.
+
+\emph{Status.} The unconditional infinitude question remains open. Building on Dujella and Peral (\texttt{arXiv:2611.28977v2}), we develop a uniform cyclic $5$-isogeny descent on the universal curve $E_t$ over $X_1(5)$ (both over function fields of characteristic $0$ and over $\Q$), establishing five theorems, a sieve corollary, six unconditional fiber bounds, and five structural obstructions.
+
+\emph{Provenance.} The manuscript and verification scripts were produced by the \texttt{exactory.ai} AI research system. An automated blind AI referee pass approved the manuscript with zero blocker and zero major findings, and an independently authored SymPy audit script passed $488$ exact assertions parsed directly from \texttt{paper/main.tex} ($0$ failures). No human mathematician has peer-reviewed the paper, and there is no Lean formalization.
+
+\section*{2. Summary of Results}
+\vspace{-0.4em}
+\begin{center}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{7.85cm}>{\raggedright\arraybackslash}p{3.05cm}>{\raggedright\arraybackslash}p{3.85cm}@{}}
+\toprule
+Result & Mathematical Statement and Scope & Hypotheses & Verification Script \\
+\midrule
+Theorem 1.1 & On the genus-one curve $C'$ from Dujella--Peral (\texttt{arXiv:2611.28977v2}, Thm.~3), $\rank E_{t(k)}(\Q(C')) = 5$ with $r_D = 1$ and $r_{Dh} = 0$, resolving Section~4 of that preprint without finite-field point counting. & Unconditional & {\ttfamily\tiny verify\_all\_theorems.py\newline indep\_audit\_paper1.py} \\
+Remark 3.1 & Point-count-free re-proofs of the generic rank upper bounds $\le 4$ for both degree-$8$ dihedral families in Dujella--Peral (Thms.~1 and~2). & Unconditional & {\ttfamily\tiny reprove\_thm12.py\newline indep\_audit\_paper1.py} \\
+Theorem 1.2 & For Eroshkin's degree-$12$ family $E_{-s(T)}/\Q(T)$, $E(\Q(T))_{\tors} \cong \Z/5\Z$ and $\rank E(\Q(T)) \le 4$; invariant-subfield rank $r_1 = 1$ via explicit section $P_1(z) = ((4-z)/(4(z-5)), (z-3)/(12(z-5)))$. & Unconditional & {\ttfamily\tiny verify\_eroshkin\_exact\_rank4.py\newline indep\_audit\_paper1.py} \\
+Theorem 1.3 & Class~R5 on Dujella--Peral's second degree-$8$ family yields infinitely many distinct $j$-invariants with torsion $\Z/5\Z$, $w(E) = -1$, and $\rank E(\Q) \in \{4, 5\}$; exact rank $5$ follows from parity or finiteness of $\Sha(E/\Q)[5^\infty]$. & Schinzel's Hypothesis~H (+ parity or $\Sha[5^\infty]$ finite for exact rank $5$) & {\ttfamily\tiny build\_schinzel\_classes.py\newline verify\_all\_theorems.py} \\
+Theorem 1.4 & Class~R4 on the same family yields infinitely many distinct $j$-invariants with torsion $\Z/5\Z$, $\rank E(\Q) = 4$, and $\Sha(E/\Q)[5] = 0$. & Schinzel's Hypothesis~H alone & {\ttfamily\tiny build\_schinzel\_classes.py\newline verify\_all\_theorems.py} \\
+Corollary 1.5 & Along $k = 678 + 194040n$, at least $C X / (\log X)^{10}$ integers $1 \le n \le X$ give torsion $\Z/5\Z$ and $4 \le \rank E_{t(k)}(\Q) \le 3 + s$ ($s$ uncomputed). & Unconditional (Halberstam--Richert Thm.~10.4 via Melistas) & {\ttfamily\tiny build\_schinzel\_classes.py\newline indep\_audit\_paper1.py} \\
+Theorem 1.6 & At $k = -2$ ($t_0 = -2641/20160$), $E_{t_0}(\Q) \cong \Z/5\Z \oplus \Z^5$ and $\Sha(E_{t_0}/\Q)[5] = 0$, certified via six explicit points and a $6 \times 6$ $\F_5$-matrix of determinant $34 \equiv 4 \pmod 5$. & Unconditional (no GRH, BSD, or floating-point heights) & {\ttfamily\tiny verify\_all\_theorems.py\newline indep\_audit\_paper1.py} \\
+Remark 6.1 & Exact rank $4$ at $k = 3/2$; $\rank \le 5$ at $k = 4, 5, 9$ (removing possible GRH dependence for $k = 4, 5$ in DP Remark~7); $5 \le \rank \le 6$ at $k = -23$ on $C'$; $w = -1$ at $k = -19/8$ on $C'$. & Unconditional & {\ttfamily\tiny verify\_all\_theorems.py\newline verify\_fixes.py} \\
+Proposition 1.7 & Five barriers on $X_1(5)$: no rational $2$-isogeny; quadratic twists kill $5$-torsion; genus-$0$ rank $\ge 5$ forces $c \ge 8$, $d \ge 4$, and even-degree factors of $A^2 - 11AB - B^2$; non-abelian $\mathrm{AGL}_1(\F_5)$ blocks congruence control of $\ell \in (\F_q^\times)^5$; cyclotomic quadratic twists satisfy $A + C < 0$. & Unconditional & Analytic proofs + {\ttfamily\tiny indep\_audit\_paper1.py} \\
+Section 8 & 21 exploratory C programs scanning $> 1.53 \times 10^6$ $3+$-split twists on DP1/DP2 plus Klein-four, Galois, degree-$3$ moduli, and $48$-prime exact $5$-Selmer scans; recovered only known rank-$4$ and rank-$5$ families. & Exploratory / heuristic (not certified exclusions) & {\ttfamily\tiny work/search\_*.c} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\vspace*{-1.0em}
+\section*{3. Core Method: Cyclic $5$-Isogeny Descent on $X_1(5)$}
+\vspace{-0.4em}
+{\small
+Every elliptic curve over a characteristic-$0$ field $K$ with a $K$-rational point of order $5$ has Tate normal form $E_t : y^2 + (1-t)xy - ty = x^3 - tx^2$, $P = (0, 0)$, with discriminant $\Delta(t) = t^5(t^2 - 11t - 1)$ and normalized V\'elu $5$-isogeny $\phi : E_t \to E_t'$ of discriminant $\Delta'(t) = t(t^2 - 11t - 1)^5$. The Kummer map $\delta_E : E_t(K)/\hat{\phi}(E_t'(K)) \hookrightarrow K^\times / (K^\times)^5$ is given away from $\{\mathcal{O}, P, 2P, 3P\}$ by $f_{5,P}(x, y) = y^2(y - tx)/(x - t)^2$.
+
+Lemma~2.1 determines the exact local Kummer images of $\phi$ and $\hat{\phi}$ over any complete discretely valued field of characteristic $0$ via Tate uniformization and Schaefer's local index formula. Over $\Q$ with coprime $A, B \in \Z \setminus \{0\}$ and $5 \mid AB$ (Lemma~2.2), setting $S_1 = \{p \neq 5 : p \mid AB\}$ and $S_{2,1} = \{q \equiv 1 \pmod 5 : q \mid A^2 - 11AB - B^2\}$ identifies $\Sel^{(\hat{\phi})}(E_{A/B}'/\Q) \cong \ker(M)$ and $\Sel^{(\phi)}(E_{A/B}/\Q) \cong \ker(M^T)$ for the $|S_{2,1}| \times (1 + |S_1|)$ quintic discrete-logarithm matrix $M$ over $\F_5$, yielding $\rank E_{A/B}(\Q) \le |S_1| + |S_{2,1}| - 2\operatorname{rk}_{\F_5}(M)$ and global root number $w(E_{A/B}) = (-1)^{|S_1| + |S_{2,1}|}$.
+
+This uniform framework produces three main payoffs:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item \emph{Point-count-free function-field rank bounds (Theorems~1.1, 1.2, Remark~3.1).} For a quadratic twist $E_{t(s)}^F$ over $\Q(s)$, anti-invariant descent kills $\Sel^{(\phi)}$ using small primes $p \equiv 4 \pmod 5$ where $Q_0 = A^2 - 11AB - B^2$ has simple roots (forbidding $\mu_5$ in the residue field), and bounds $\Sel^{(\hat{\phi})}$ by evaluating anti-invariant generators at simple roots of $Q_0$ modulo primes $p \equiv 1 \pmod 5$. On $C'$, where Frobenius point counting in Dujella and Peral (\texttt{arXiv:2611.28977v2}, Section~4) would require working over $\F_{13^8}$ and $\F_{13^{10}}$, $5$-isogeny descent certifies $r_D \le 1$ modulo $101$ and $109$, and certifies $r_{Dh} = 0$ via a single auxiliary genus-one curve $E_W/\Q$ modulo $7$, $41$, and $137$.
+  \item \emph{Fixed-prime saturation over $\Q$ (Theorems~1.3, 1.4, Corollary~1.5).} Because $\Gal(\Q(\zeta_5, \ell^{1/5})/\Q) \cong \mathrm{AGL}_1(\F_5)$ is non-abelian (Proposition~1.7(4)), linear congruences cannot control quintic residue symbols at the moving prime dividing the degree-$16$ factor $f_{10}(k)$ of $Q(k)$. We bypass the moving prime by prescribing eight fixed primes $q_1, \dots, q_8 \equiv 1 \pmod 5$ dividing $f_{10}(k)$ whose constant $8 \times 13$ submatrix $M_{\mathrm{fix}}$ already has $\F_5$-rank $8$ ($\det M_8 = -2 \equiv 3 \pmod 5$). This locks the Selmer dimensions for every Schinzel-prime specialization in Classes~R5 and~R4 without evaluating any symbol at the moving prime.
+  \item \emph{Elementary GRH-free fiber certification (Theorem~1.6).} At $k = -2$, $E_{-2641/20160}$ has $|S_1| = 5$ and $S_{2,1} = \emptyset$, giving $\rank \le 5$ immediately. Evaluating $f_{5,P}$ on $4P$ and five explicit points $Q_1, \dots, Q_5$ yields a $6 \times 6$ $\F_5$-matrix of determinant $34 \equiv 4 \pmod 5$, certifying exact rank $5$ and $\Sha[5] = 0$ without $2$-descent, cubic class groups, GRH, or floating-point heights.
+\end{enumerate}
+
+\vspace{-0.3em}
+\section*{4. Reproducibility, Limits, and Known Errata}
+\vspace{-0.4em}
+All theorem checks run in Python~3.11 with SymPy in under one minute from the attempt folder in \href{https://github.com/exactory/exactory-math/tree/main/attempts/elliptic-curves-torsion-z5-exact-rank-5}{\texttt{exactory/exactory-math}} (every script exits with status~$0$ and zero assertion failures):
+{\footnotesize
+\begin{verbatim}
+  cd attempts/elliptic-curves-torsion-z5-exact-rank-5
+  python3 work/verify_all_theorems.py && python3 work/verify_eroshkin_exact_rank4.py
+  python3 work/build_schinzel_classes.py && python3 work/reprove_thm12.py
+  python3 work/verify_fixes.py && python3 work/reviews/indep_audit_paper1.py
+\end{verbatim}
+}
+\vspace{-0.7em}
+
+\emph{Limits and known errata.}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item The unconditional infinitude question for exact rank $5$ with torsion $\Z/5\Z$ remains open.
+  \item There is no Lean formalization and no human peer review.
+  \item Corollary~1.5 cites Halberstam and Richert, Theorem~10.4, secondhand via Melistas (\texttt{arXiv:2408.02419v1}, Theorem~2.7) and leaves $s$ uncomputed.
+  \item The 21 C search programs in Section~8 are exploratory; Nagao-filtered rows are heuristic, and the C binaries were not independently re-audited in the final referee pass.
+  \item Two minor errata in Zenodo v1 (\texttt{10.5281/zenodo.25079598}) do not affect any theorem: \texttt{search\_wedges\_exact.c} in Table~2 omits a scalar multiplier $d_0$, and Section~9 refers to the archive as \texttt{sources.zip} instead of \texttt{supplementary-sources.zip}.
+\end{itemize}
+
+\vspace{-0.3em}
+\section*{5. Concrete Open Problems}
+\vspace{-0.4em}
+Beyond unconditional infinitude of exact rank $5$ with torsion $\Z/5\Z$, three specific questions remain open:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+  \item Determine whether $G(\Z/5\Z) \ge 5$ (a genus-zero rank-$5$ family would remove the parity / $\Sha[5^\infty]$ hypothesis from Theorem~1.3(2)).
+  \item Determine whether $C(\Z/5\Z) \ge 6$ via a new positive-rank base curve over a rank-$4$ family or a non-dihedral fibration over $X_1(5)$.
+  \item Compute an explicit $s$ in Corollary~1.5 directly from Halberstam and Richert (or a sharper weighted vector sieve), and certify an unconditional GRH-free exact-rank-$5$ specialization on $C'(\Q)$ itself (for instance $k = -19/8$).
+\end{enumerate}
+}
+
+\end{document}

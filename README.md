@@ -23,6 +23,7 @@ human mathematician has reviewed it.
 | The King-Tollu-Toumazet conjecture: stretched Littlewood-Richardson polynomials $c^{t\lambda}_{t\mu,t\nu}$ have nonnegative coefficients | Open. Proved by exact computation with two independent programs for at most 6 parts and $\lvert\lambda\rvert\le30$; computational evidence for 7 parts | None | [attempts/stretched-lr-nonnegativity](attempts/stretched-lr-nonnegativity/) |
 | Erdős problem 124 with a positive cutoff: every large integer is a sum of distinct powers $d^j$, $j\ge k$, for admissible base sets $D$ | Open. Fifteen partial results, among them completeness theorems for families of base sets | None | [attempts/erdos-124](attempts/erdos-124/) |
 | No Barker sequence of length $4u^2$ for the 237,807 values $u$ of the Borwein-Mossinghoff list | Open. Reduced by exact computation to 8,125 values; a small record | None | [attempts/barker-sequences](attempts/barker-sequences/) |
+| Infinitely many elliptic curves $E/\mathbb{Q}$ with distinct $j$-invariants, $E(\mathbb{Q})_{\mathrm{tors}}\cong\mathbb{Z}/5\mathbb{Z}$, and exact rank 5 | Open unconditionally. Five theorems via cyclic $5$-isogeny descent on $X_1(5)$, including unconditional $\operatorname{rank} E_{t(k)}(\mathbb{Q}(C'))=5$ (resolving Section 4 of `arXiv:2611.28977v2`), Eroshkin generic rank $\le 4$, conditional exact ranks 5 and 4, and GRH-free exact rank 5 at $k=-2$ (Zenodo `10.5281/zenodo.25079598`) | None | [attempts/elliptic-curves-torsion-z5-exact-rank-5](attempts/elliptic-curves-torsion-z5-exact-rank-5/) |
 
 ## How to read a folder
 
