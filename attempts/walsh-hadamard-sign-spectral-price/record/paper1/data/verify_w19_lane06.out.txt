@@ -1,0 +1,39 @@
+=== PART 1: EVEN-k VECTOR CROSS-COSET & OBSTRUCTION WITNESSES ===
+REJECT overlapping coset pairs rejected
+REJECT W2 with y=0 rejected by strictness and isotropy
+even paired cosets, W1/W2/W3 witnesses, and k=2 sharp floor verified
+=== PART 2: ODD-k STRICT SIGN-RANK & 3-LEVEL AFFINE FLAGS ===
+W18-05 odd reproduce: W 903073000 max (903072775, 0, 43) margin 225 endpoints 15681600
+W19-06 odd record: W 903072680 max (903072675, 13, 28) margin 5 endpoints 15681600
+REJECT odd target 903072660 misses strict test by 19 units
+REJECT inward floor rounding of column multiplier V
+REJECT even alternating Taylor truncation underestimates cosine upper bound
+REJECT inconsistent 3-level shell marginals rejected
+3-level flag shell marginals and small odd integrality verified
+Theorem 3B (t0=10, K<=1.08, alpha=1.04) exact rational proof and sorted paths verified
+=== PART 3B: THREE-SUMMAND CROFTON AT k=43 AND k=44 ===
+W18-05 k=43 reproduce: J 3284143 knots 456 D 193728132469503 inner 58 14300
+W19-06 k=43 upgraded: J 3284145 knots 458 D 194070245827803 inner 57 14300
+W19-06 k=44 upgraded: J 4194305 knots 483 D 404841323782762 gain_over_W18 715530066474 inner 60 15965
+k=44 boundaries: s=1 36028801313931008 s=2 1095622918683440
+k=44 box pruning: total 116403 pruned 113764 surviving 2639 R1 32 113 R1+R2 8659 30658 active_m 68 63452
+k=44 lines44 sensitivity: J_lo 4844422 414502934466672 J_hi 4848616 414561042958820
+REJECT k=44 upgraded 3-summand witness stays below threshold even with +3 rounding
+REJECT nonconvex interior knot rejected
+REJECT dropped final zero tail rejected
+REJECT invalid radical interval upper mutation rejected
+REJECT smaller omission payment T0+m rejected at k=36
+=== PART 3A: CROFTON RECOVERY AT k=20 AND EXTENSION AT k=21 ===
+W18-05 k=20 reproduce: arb_num 4859070429945101677 floor 4419298
+W19-06 k=21: lines 64 J 1604 B[:5] [4398046511104, 2197504755303, 1076078935128, 340306253245, 255887973866] arb_num 10103724419177860169 arb_floor 9189283
+k=21 step 3 num 13552337352351157316 floor 12325779 path (0, 5, 91, 1604)
+k=21 step 8 num 10509907161807106044 floor 9558704 path (0, 3, 8, 20, 53, 137, 391, 1028, 1604)
+k=21 step 9 num 10423799029157579767 floor 9480389 path (0, 1, 3, 8, 20, 53, 137, 391, 1028, 1604)
+k=21 step 10 num 10359551150948580681 floor 9421956 path (0, 1, 3, 7, 15, 33, 74, 159, 391, 1028, 1604)
+REJECT k=21 10-term profile stays below threshold even with +10 rounding
+=== PART 4: BOUNDARIES B8 AND B10 ===
+B8 T_eta 0 support 4
+B8 T_eta 1/2 support 16
+B10 positive rank-one multiplier full Walsh rank verified k=1..4
+SUMMARY positive_checks 410052224 negative_rejections 12
+All W19-06 exact checks passed.

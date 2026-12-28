@@ -1,0 +1,92 @@
+{
+  "paper": "Unconditional Polynomial Superlinear Approximate Sign-Rank and Improved Odd-Dimension Strict Sign-Rank of Walsh-Hadamard Matrices",
+  "problem_id": "487b3022-6767-4c0c-bab2-0f8f495890c1",
+  "claims": [
+    {
+      "id": "C1-poly-approx-sign-rank-P52",
+      "statement": "For every real C >= 10^{10} and integer K >= 10^{400} C^{52} (ln C)^5, the uniform-cell 0.01-approximate sign-rank of the 2^K x 2^K Sylvester Walsh-Hadamard matrix satisfies r_K = rk_{+-, 0.01}(H_K) > C K. Consequently, for every integer K >= 10^{30000}, r_K > 10^{-8} K^{1 + 1/52} / (ln K)^{5/52} > K^{1 + 1/53}. Intermediate progression thresholds give P = 72 (K^{1 + 1/73} for K >= 10^{40000}), P = 82 (5 * 10^{-6} K^{1 + 1/82} / (ln K)^{5/82} > K^{1 + 1/83} for K >= 10^{40000}), and P = 49000 ((1/2) K^{1 + 1/49000} > K^{1 + 1/50000} for K >= 10^{122500000}).",
+      "sources": [
+        "data/verify_w20_lane02.out.txt",
+        "data/verify_w20_lane01.out.txt",
+        "data/verify_w19_lane02.out.txt",
+        "data/verify_w19_lane01.out.txt",
+        "lean/WhSuperlinearSignRank/PolyApproxSignRank.lean",
+        "lean/WhSuperlinearSignRank/CroftonAndBarriers.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane02.out.txt": "ddb464503f118658f6e7bea9ae12e352e2d4480048c65de7033731ef7f0acdd9",
+        "data/verify_w20_lane01.out.txt": "e00259949a0d8f748205d33bf26ba70072d6ab61b933b8ef584cbd6b2d24faeb",
+        "data/verify_w19_lane02.out.txt": "0d6734f9d30e046ffe11677a5a8aa4f4d01e4d98c96a554fae716a349a08d7dc",
+        "data/verify_w19_lane01.out.txt": "19eb10c392fcffc9f98ec8d057c32a59e3d3cadff52ec8050d8735a11dca0b23"
+      }
+    },
+    {
+      "id": "C2-parametric-dvp-and-premise-p-barriers",
+      "statement": "Under the pooled variational-cumulant charge system, the optimal feasible exponent tuple is uniquely (alpha_c, alpha_u, alpha_a, P) = (6, 8, 2, 52), certified by an exact LP dual identity. A shifted de la Vallee Poussin l_1-coefficient floor (> 10^{-6} (ln M_1)^{-2}) proves an unconditional Omega(r / K^2) absolute-coefficient monomial Walsh barrier (including affine sub-Hadamard restrictions for K' > 0 under nondegenerate pairing V_0 cap W_0^perp = {0}, general position, and 2^{K'} >= r) and rules out the 49/50 comparison-floor argument for tilt lambda <= 1/(70 K). A probabilistic balanced 64-bucket family (T = 10^{12}(C + 1)^4) unconditionally refutes Premise P at every integer C >= 1 (proved analytically in Section 2 alongside the all-C parameter ledger premise_P_param_suite_all_C in Lean 4), while the concrete finite-field instantiation over GF(2^6)^2 (T = 4096, L = 9, p_ij <= 1/9 < 1/8) is formalized in Lean 4 in concrete64_unconditional_disproof_premise_P (assuming a nearby subspace U and supported test vectors v, with U = U_* instantiated in concrete64_disproof_at_bucketSubspace; the general-position perturbation and circuit-span argument are proved analytically in Section 2).",
+      "sources": [
+        "data/verify_w20_lane02.out.txt",
+        "data/verify_w20_lane01.out.txt",
+        "data/verify_w19_lane02.out.txt",
+        "data/verify_w19_lane01.out.txt",
+        "lean/WhSuperlinearSignRank/PolyApproxSignRank.lean",
+        "lean/WhSuperlinearSignRank/CroftonAndBarriers.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane02.out.txt": "ddb464503f118658f6e7bea9ae12e352e2d4480048c65de7033731ef7f0acdd9",
+        "data/verify_w20_lane01.out.txt": "e00259949a0d8f748205d33bf26ba70072d6ab61b933b8ef584cbd6b2d24faeb",
+        "data/verify_w19_lane02.out.txt": "0d6734f9d30e046ffe11677a5a8aa4f4d01e4d98c96a554fae716a349a08d7dc",
+        "data/verify_w19_lane01.out.txt": "19eb10c392fcffc9f98ec8d057c32a59e3d3cadff52ec8050d8735a11dca0b23"
+      }
+    },
+    {
+      "id": "C3-singular-value-tail-floor",
+      "statement": "For every (eta, rho)-aligned Walsh-Hadamard table T (0 <= eta < 1/100) and every integer rank threshold 0 <= R < r_K, the squared singular-value tail satisfies sum_{j > R} sigma_j(tilde T)^2 > (1/100 - eta) 2^{2K} tilde rho^2 after arbitrary positive diagonal row and column scalings (or positive entrywise rescalings).",
+      "sources": [
+        "data/verify_w20_lane04.out.txt",
+        "lean/WhSuperlinearSignRank/PolyApproxSignRank.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane04.out.txt": "e1a838f4665b049f1b2e8e292edc2d19c26abd12273be4411669973162bc70ee"
+      }
+    },
+    {
+      "id": "C4-odd-strict-sign-rank",
+      "statement": "For every odd integer k >= 1 (N = 2^k), every real strict signing X of H_k satisfies rank(X) > (40000 / 36071) sqrt(N) > 1.108924066 sqrt(N), certified via a three-angle five-shell nested affine flag linear program over 1,248 pairwise-disjoint simplex cells (38,937,600 audited endpoints, maximum scaled score 901,771,251 at (0, 3, 5, 34), strict dual slack margin 3,749 below W = 901,775,000).",
+      "sources": [
+        "data/verify_w20_lane06.out.txt",
+        "data/verify_w19_lane06.out.txt",
+        "lean/WhSuperlinearSignRank/OddStrictSignRank.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane06.out.txt": "ed43e2c4939c4cfef74a3b6aa178d1e844b48e7f73c5bbd8af8b3959daf79a86",
+        "data/verify_w19_lane06.out.txt": "22a28e5395eb5ccb408d405d5671c55a8951d8b3ed5195bfe39ca0e325bfdbe2"
+      }
+    },
+    {
+      "id": "C5-even-schur-and-w4-barrier",
+      "statement": "For every even k >= 4 (T = 2^{k/2} = sqrt(N)), matched-block Schur complements enforce the conditional rank floor r >= (3/2) T + 1 whenever b_0 = T, the block-mean pivot M is invertible, and the Schur complement S strictly signs all entries outside the matched blocks (sharp r = 3 at k = 2), and degree-2 four-cycle and cross-matching six-cycle configurations enforce S.rank >= 2. Conversely, the explicit integer PSD family W_4 = W_coupled of exact rank T + 1 satisfies diagonal strictness, all T matched blocks pointwise, all T(T - 1) four-quadrant strict averages, invertible block-mean pivot M, rank-1 zero-mean Schur complement S, and all four-cycle and six-cycle identities, while failing strict Walsh signs on T^2 / 2 entries of every unmatched block.",
+      "sources": [
+        "data/verify_w20_lane06.out.txt",
+        "data/verify_w19_lane06.out.txt",
+        "lean/WhSuperlinearSignRank/OddStrictSignRank.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane06.out.txt": "ed43e2c4939c4cfef74a3b6aa178d1e844b48e7f73c5bbd8af8b3959daf79a86",
+        "data/verify_w19_lane06.out.txt": "22a28e5395eb5ccb408d405d5671c55a8951d8b3ed5195bfe39ca0e325bfdbe2"
+      }
+    },
+    {
+      "id": "C6-finite-crofton-exclusions",
+      "statement": "Finite Crofton exclusions strictly above 2^{2759 k / 2500} hold unconditionally at k = 20 for arbitrary finite length (scaled-radical floor 4,419,298 > 4,408,939 at scale 2^{40} followed by integer division; unscaled sum of individually floored radicals 4,419,260 > 4,408,939), at k = 21 for s <= 9 summands using 62 candidate lines (59 active on the integer envelope; scaled-radical floor 9,506,245 > 9,474,380 at J_21 = 1,606, with s = 10 gap cut to 0.31 percent at 9,444,981), at k = 43 for three-summand decompositions (sum of three separate radical floors 194,195,877,357,349 at J_43 = 3,288,871 and unique minimizer (57, 14300), versus true floor of three-radical sum 194,195,877,357,350; second-smallest sum of separate radical floors equals 194,195,926,356,573 at (57, 14299) while its exact real radical sum strictly exceeds it), and at k = 44 for s = 1, 2 together with a depth-4 deterministic subdivision tree leaving 2,596 / 116,403 = 2.23 percent of original knot boxes (at polygon sum of three separate radical floors D_44 = 405,063,800,329,215 versus true floor of three-radical sum 405,063,800,329,216).",
+      "sources": [
+        "data/verify_w20_lane06.out.txt",
+        "data/verify_w19_lane06.out.txt",
+        "lean/WhSuperlinearSignRank/CroftonAndBarriers.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane06.out.txt": "ed43e2c4939c4cfef74a3b6aa178d1e844b48e7f73c5bbd8af8b3959daf79a86",
+        "data/verify_w19_lane06.out.txt": "22a28e5395eb5ccb408d405d5671c55a8951d8b3ed5195bfe39ca0e325bfdbe2"
+      }
+    }
+  ]
+}

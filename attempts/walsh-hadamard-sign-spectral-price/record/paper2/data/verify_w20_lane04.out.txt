@@ -1,0 +1,30 @@
+W20-04 exact rational verification: OK
+section1_b6_thresholds_checks=72
+section2_spectral_tail_checks=76
+section3_valuation_adaptive_checks=106
+section4_boundary_checks=13
+total_positive_checks=267
+worst_sub_endpoint_log82_margin_gt=8599/1000
+negative_controls_rejected=22
+  [01] REJECTED NC1_endpoint_alpha_1_over_82_no_log_saving
+  [02] REJECTED NC2_endpoint_alpha_coeff_too_large
+  [03] REJECTED NC3_threshold_inequality_failed_D2_alpha_1_83
+  [04] REJECTED NC4_below_monotone_region
+  [05] REJECTED NC5_spectral_tail_exceeds_budget
+  [06] REJECTED NC6_zero_entry_error_charged_and_rejected
+  [07] REJECTED NC7_exception_fraction_not_below_1_over_100
+  [08] REJECTED NC8_dropped_denominator_valuation
+  [09] REJECTED NC9_disallowed_specialization_pole_hit
+  [10] REJECTED NC10_label_collision
+  [11] REJECTED NC11_tied_cancelling_valuation_terms
+  [12] REJECTED NC12_swapped_panel_W
+  [13] REJECTED NC13_unshifted_minor_under_additive_rank_s
+  [14] REJECTED NC14_entrywise_division_not_rank_preserving
+  [15] REJECTED NC15_erasure_destroys_all_target_minors
+  [16] REJECTED NC16_b1_system_dependent_common_child
+  [17] REJECTED NC17_b2_restricted_tier_leak
+  [18] REJECTED NC18_b8_t_eta_support_expanded
+  [19] REJECTED NC19_b10_rank1_multiplier_full_rank
+  [20] REJECTED NC20_panel_to_uniform_error_exceeded
+  [21] REJECTED NC21_slow_window_db_exceeds_k_at_70000
+  [22] REJECTED NC22_nonconservative_overlap_below_10_40000

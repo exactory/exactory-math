@@ -1,0 +1,376 @@
+\section{Improved Odd-Dimension Strict Sign-Rank via Three-Angle Nested Affine Flags}
+\label{sec:odd-sign-rank}
+
+For an integer $k \ge 1$, set $N = 2^k$ and $T = \sqrt{N}$, and let $H_k \in \{-1, +1\}^{N \times N}$ denote the Sylvester Walsh--Hadamard matrix indexed by $\mathbb{F}_2^k \times \mathbb{F}_2^k$ with entries $H_k(i, j) = (-1)^{i \cdot j}$. A real matrix $X \in \mathbb{R}^{N \times N}$ is a \emph{strict signing} of $H_k$ if $H_k(i, j) X_{ij} > 0$ for all $i, j \in \mathbb{F}_2^k$, and the \emph{strict sign-rank} $\operatorname{rk}_{\pm}(H_k)$ is the minimum matrix rank over all real strict signings $X$ of $H_k$. Forster's theorem \cite{forster2002linear} establishes the baseline lower bound $\operatorname{rk}_{\pm}(H_k) \ge \sqrt{N}$ (in fact strict inequality $\operatorname{rank}(X) > \sqrt{N}$ for every strict signing), while Amano (\texttt{hexagon:2612.00218v1}, December 2026) constructs an explicit strict signing of rank $2^{\lfloor k/2 \rfloor} + 2^{\lceil k/2 \rceil} - 1$, giving $\operatorname{rk}_{\pm}(H_k) \le \frac{3}{\sqrt{2}}\sqrt{N} - 1$ when $k$ is odd and $\operatorname{rk}_{\pm}(H_k) \le 2\sqrt{N} - 1$ when $k$ is even.
+
+In this section we prove an improved explicit odd-dimension lower bound giving an unconditional constant-factor separation above Forster's $\sqrt{N}$ baseline \cite{forster2002linear} for all odd dimensions $k = 2h + 1 \ge 1$ (while Amano's odd-$k$ upper coefficient stands at $3/\sqrt{2}$). The proof combines radial isotropy \cite{forster2002linear}, an angle inequality linking complementary affine spans in $\mathbb{F}_2^k$, a three-level nested affine flag decomposition into five shells, conditional second-moment and weighted bilinear pairing inequalities for the common empirical law, and a standard linear programming dual certificate verified in exact integer arithmetic over all $38{,}937{,}600$ cell-shell endpoints.
+
+\subsection{Radial isotropy and the complementary Walsh annihilator inequality}
+\label{subsec:odd-isotropy-annihilator}
+
+We begin by recording Forster's radial-isotropic normalization \cite{forster2002linear} in the exact form needed for both the odd-dimension flag analysis and the even-dimension Schur-complement bounds of Section~\ref{sec:even-schur-crofton}.
+
+\begin{lemma}[Radial isotropy and baseline score bounds \cite{forster2002linear}]
+\label{lem:radial-isotropy}
+Let $k \ge 1$, $N = 2^k$, $T = \sqrt{N}$, and let $X \in \mathbb{R}^{N \times N}$ be any strict signing of $H_k$ with $r = \operatorname{rank}(X)$ and reciprocal rank ratio $w := T / r$. Then there exist unit vectors $u_i, v_j \in \mathbb{R}^r$ ($i, j \in \mathbb{F}_2^k$), forming row matrices $U, V \in \mathbb{R}^{N \times r}$, such that
+\begin{equation}
+  U^{\mathsf T} U = \frac{N}{r} I_r
+  \qquad\text{and}\qquad
+  x_{ij} := H_k(i, j)\langle u_i, v_j\rangle = |\langle u_i, v_j\rangle| \in (0, 1]
+  \quad\text{for all } i, j \in \mathbb{F}_2^k.
+  \label{eq:row-isotropy}
+\end{equation}
+Moreover, setting $s_i := T^{-1}\sum_{j \in \mathbb{F}_2^k} x_{ij}$, $s'_j := T^{-1}\sum_{i \in \mathbb{F}_2^k} x_{ij}$, and $z'_j := T^{-1}\sum_{i \in \mathbb{F}_2^k} x_{ij}^2$, one has $z'_j = w$ for every $j \in \mathbb{F}_2^k$, $\sum_{i \in \mathbb{F}_2^k} s_i^2 \le N$, $\sum_{j \in \mathbb{F}_2^k} (s'_j)^2 \le N$, and $r > T$.
+\end{lemma}
+
+\begin{proof}
+If $r = N$, take $u_i = e_i \in \mathbb{R}^N$ to be the standard basis and normalize each column of $X$ to unit length, which satisfies \eqref{eq:row-isotropy} directly with $U^{\mathsf T} U = I_N$. Assume $r < N$ and write $X_{ij} = \langle a_i, b_j\rangle$ with $a_i, b_j \in \mathbb{R}^r$. Because strict sign agreement $H_k(i, j)\langle a_i, b_j\rangle > 0$ is an open condition and every $r \times r$ determinant of row factors is a polynomial not identically zero on $\mathbb{R}^{N \times r}$, an arbitrarily small perturbation of the rows $a_i$ preserves all strict signs while ensuring that every $r$ vectors among $\{a_i\}_{i \in \mathbb{F}_2^k}$ are linearly independent. No column vector $b_j$ vanishes by strictness.
+
+Consider the function $F(z) = \ln\det M(z)$ on the hyperplane $\{z \in \mathbb{R}^N : \sum_i z_i = 0\}$, where $M(z) := \sum_i e^{z_i} a_i a_i^{\mathsf T}$. By the Cauchy--Binet formula,
+\[
+  \det M(z) = \sum_{\substack{I \subseteq \mathbb{F}_2^k \\ |I| = r}} \exp\!\left(\sum_{i \in I} z_i\right) \bigl(\det A_I\bigr)^2,
+\]
+where each $(\det A_I)^2 > 0$ by general position. On the unit sphere $\{z : \sum_i z_i = 0,\, \|z\|_2 = 1\}$, the average of $\sum_{i \in I} z_i$ over all $r$-subsets $I$ is zero, and equality of all $r$-subset sums would force all coordinates $z_i$ to coincide (hence vanish) by single-element exchanges. By compactness, $\max_{|I|=r} \sum_{i \in I} z_i$ attains a strictly positive minimum on the constraint unit sphere, so $F(z) \to +\infty$ as $\|z\|_2 \to \infty$ and $F$ attains a global minimum at some $z^*$. At $z^*$, the first-order stationarity condition with a Lagrange multiplier forces $e^{z^*_i} a_i^{\mathsf T} M(z^*)^{-1} a_i$ to be constant in $i$; summing over $i$ gives $\operatorname{tr}(I_r) = r$, so $e^{z^*_i} \|M(z^*)^{-1/2} a_i\|_2^2 = r/N$ for every $i$. Setting $u_i := M(z^*)^{-1/2} a_i / \|M(z^*)^{-1/2} a_i\|_2$ and $v_j := M(z^*)^{1/2} b_j / \|M(z^*)^{1/2} b_j\|_2$ preserves every strict sign and yields $\sum_i u_i u_i^{\mathsf T} = (N/r) M(z^*)^{-1/2} M(z^*) M(z^*)^{-1/2} = (N/r) I_r$, proving \eqref{eq:row-isotropy}.
+
+For every $j \in \mathbb{F}_2^k$, row isotropy and $\|v_j\|_2 = 1$ give $\sum_i x_{ij}^2 = v_j^{\mathsf T} U^{\mathsf T} U v_j = N/r$, hence $z'_j = T/r = w$. Since $H_k^{\mathsf T} H_k = N I_N$ and $\|u_i\|_2 = \|v_j\|_2 = 1$,
+\[
+  \sum_{i \in \mathbb{F}_2^k} s_i^2
+  = \frac{1}{N}\sum_{i \in \mathbb{F}_2^k} \left\langle u_i, \sum_{j \in \mathbb{F}_2^k} H_k(i, j) v_j \right\rangle^2
+  \le \frac{1}{N}\sum_{i \in \mathbb{F}_2^k} \left\|\sum_{j \in \mathbb{F}_2^k} H_k(i, j) v_j\right\|_2^2
+  = \sum_{j \in \mathbb{F}_2^k} \|v_j\|_2^2 = N,
+\]
+and exchanging rows and columns gives $\sum_j (s'_j)^2 \le N$. In particular $w = N^{-1}\sum_j z'_j \le N^{-1}\sum_i s_i \le 1$. Equality $w = 1$ would force $x_{ij}^2 = x_{ij}$ for all $(i, j)$, hence $x_{ij} = 1$ by strictness, making all $u_i$ and $v_j$ collinear with one unit vector and forcing all rows of $H_k$ to be proportional, which is impossible for $k \ge 1$. Therefore $w < 1$, i.e., $r > T$.
+\end{proof}
+
+Fix unit frames $(U, V)$ satisfying \eqref{eq:row-isotropy}, and define the pairwise angles
+\[
+  \psi_{ij} := \arccos(x_{ij}) \in [0, \pi/2) \qquad (i, j \in \mathbb{F}_2^k).
+\]
+For each row $i \in \mathbb{F}_2^k$, sort all column labels $j \in \mathbb{F}_2^k$ by nondecreasing angle $\psi_{ij}$, breaking ties deterministically by binary integer order. As $j$ advances along this sorted list, let $F_d(i) \subseteq \mathbb{F}_2^k$ ($0 \le d \le k$) denote the affine subspace spanned by the prefix at the first index where the affine dimension reaches $d$, and let $\alpha_d(i) \in [0, \pi/2)$ be the angle $\psi_{ij}$ of the label at which dimension $d$ is first attained. Note that $F_d(i)$ denotes the entire affine $d$-space in $\mathbb{F}_2^k$ (of cardinality $2^d$), including any labels in that affine space that appear later in the sorted list. Because adjoining a single vector increases affine dimension by at most $1$ and the full list spans $\mathbb{F}_2^k$, every dimension $0 \le d \le k$ occurs, with $0 \le \alpha_0(i) \le \alpha_1(i) \le \cdots \le \alpha_k(i) < \pi/2$ and nested affine subspaces $F_0(i) \subset F_1(i) \subset \cdots \subset F_k(i) = \mathbb{F}_2^k$. Transposing rows and columns defines, for each column $j \in \mathbb{F}_2^k$, the dual nested affine flag $E_0(j) \subset E_1(j) \subset \cdots \subset E_k(j) = \mathbb{F}_2^k$ and jump angles $0 \le \beta_0(j) \le \beta_1(j) \le \cdots \le \beta_k(j) < \pi/2$.
+
+For any pair $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$ and any integers $1 \le a, b \le k$, define the augmented cutoff angles
+\begin{equation}
+  A_a(i, j) := \begin{cases}
+    \alpha_{a-1}(i) & \text{if } j \notin F_{a-1}(i), \\
+    \alpha_a(i) & \text{if } j \in F_{a-1}(i),
+  \end{cases}
+  \qquad
+  B_b(i, j) := \begin{cases}
+    \beta_{b-1}(j) & \text{if } i \notin E_{b-1}(j), \\
+    \beta_b(j) & \text{if } i \in E_{b-1}(j).
+  \end{cases}
+  \label{eq:augmented-cutoffs}
+\end{equation}
+
+\begin{lemma}[Complementary Walsh annihilator angle inequality]
+\label{lem:walsh-annihilator}
+For every $k \ge 1$, every $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$, and all integers $1 \le a, b \le k$ satisfying $a + b \ge k + 1$,
+\begin{equation}
+  A_a(i, j) + B_b(i, j) + \psi_{ij} \ge \frac{\pi}{2}.
+  \label{eq:walsh-annihilator}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix an anchor pair $(i, j)$ and integers $1 \le a, b \le k$ with $a + b \ge k + 1$. Define the column prefix $Y_0$ to be the prefix of the sorted list for row $i$ up to the first attainment of dimension $a - 1$ if $j \notin F_{a-1}(i)$, or up to the first attainment of dimension $a$ if $j \in F_{a-1}(i)$. Set $Y := Y_0 \cup \{j\}$. By construction, every $y \in Y_0$ satisfies $\psi_{iy} \le A_a(i, j)$, and the affine span of $Y$ has dimension at least $a$ (if $j \notin F_{a-1}(i)$, adjoining $j$ to $Y_0$ increases the affine dimension from $a - 1$ to $a$; if $j \in F_{a-1}(i)$, $Y_0$ already has affine dimension $a$). Symmetrically, define the row prefix $X_0$ for column $j$ through dimension $b - 1$ if $i \notin E_{b-1}(j)$ and through dimension $b$ otherwise, and put $X := X_0 \cup \{i\}$, so every $x \in X_0$ satisfies $\psi_{xj} \le B_b(i, j)$ and the affine span of $X$ has dimension at least $b$.
+
+Orient the anchor unit vectors as $\tilde{u}_i := u_i$ and $\tilde{v}_j := H_k(i, j) v_j$. For every $x \in X_0$ and $y \in Y_0$, define the oriented unit vectors
+\[
+  \tilde{u}_x := H_k(i, j) H_k(x, j) u_x,
+  \qquad
+  \tilde{v}_y := H_k(i, y) v_y.
+\]
+These definitions agree with the anchor orientations whenever $x = i$ or $y = j$, since $H_k(i, j)^2 = 1$ and $H_k(i, j) v_j = \tilde{v}_j$. Moreover, for any $x \in X_0$ and $y \in Y_0$, the three pairwise angles along the chain $\tilde{u}_x \to \tilde{v}_j \to \tilde{u}_i \to \tilde{v}_y$ satisfy
+\[
+  \arccos\langle \tilde{u}_x, \tilde{v}_j\rangle = \psi_{xj} \le B_b(i, j),
+  \qquad
+  \arccos\langle \tilde{v}_j, \tilde{u}_i\rangle = \psi_{ij},
+  \qquad
+  \arccos\langle \tilde{u}_i, \tilde{v}_y\rangle = \psi_{iy} \le A_a(i, j).
+\]
+Recall the spherical triangle inequality for unit vectors $p, q, w \in \mathbb{S}^{r-1}$: resolving $p$ and $w$ along $q$ and $q^\perp$ gives $\langle p, w\rangle \ge \langle p, q\rangle\langle q, w\rangle - \sqrt{1 - \langle p, q\rangle^2}\sqrt{1 - \langle q, w\rangle^2} = \cos(\arccos\langle p, q\rangle + \arccos\langle q, w\rangle)$ by Cauchy--Schwarz, so $\arccos\langle p, w\rangle \le \arccos\langle p, q\rangle + \arccos\langle q, w\rangle$. Applying this twice along the chain shows that if $A_a(i, j) + B_b(i, j) + \psi_{ij} < \pi/2$, then $\arccos\langle \tilde{u}_x, \tilde{v}_y\rangle < \pi/2$, hence $\langle \tilde{u}_x, \tilde{v}_y\rangle > 0$ for all $x \in X_0, y \in Y_0$. Pairs involving an adjoined anchor $x = i$ or $y = j$ already satisfy $\langle \tilde{u}_x, \tilde{v}_y\rangle > 0$ by strictness.
+
+Consequently, for every $(x, y) \in X \times Y$, the strict sign of $\langle u_x, v_y\rangle$ matches $H_k(i, j) H_k(x, j) H_k(i, y)$, which implies
+\[
+  H_k(i, j) H_k(x, j) H_k(i, y) H_k(x, y) = (-1)^{(x + i) \cdot (y + j)} = 1,
+\]
+that is, $(x + i) \cdot (y + j) = 0$ in $\mathbb{F}_2$ for all $x \in X, y \in Y$. Hence the linear difference subspaces $U_X := \operatorname{span}_{\mathbb{F}_2}\{x + i : x \in X\}$ and $V_Y := \operatorname{span}_{\mathbb{F}_2}\{y + j : y \in Y\}$ are orthogonal under the nondegenerate dot product on $\mathbb{F}_2^k$. Since $\dim U_X \ge b$ and $\dim V_Y \ge a$, orthogonality gives $k \ge \dim U_X + \dim V_Y \ge a + b \ge k + 1$, a contradiction. This proves \eqref{eq:walsh-annihilator}.
+\end{proof}
+
+\subsection{Three-level nested affine flags, five shells, and conditional constraints}
+\label{subsec:odd-three-angle-flags}
+
+Specialize now to odd dimension $k = 2h + 1$ with $h \ge 2$ (so $k \ge 5$), $N = 2^k$, $T = \sqrt{N}$, and $M = 2^h = T / \sqrt{2}$. Because $h \ge 2$, the integer $M / 4 = 2^{h - 2} \ge 1$ is exact. For each row $i \in \mathbb{F}_2^k$, extract the three-level nested affine flag
+\[
+  F_{h-2}(i) \subset F_{h-1}(i) \subset F_h(i) \subset F_{h+1}(i)
+\]
+with ordered feasible angle triple $0 \le \alpha_{h-1}(i) \le \alpha_h(i) \le \alpha_{h+1}(i) < \pi/2$, and partition the column index set $\mathbb{F}_2^k$ into five disjoint shells:
+\begin{align*}
+  E(i) &:= \mathbb{F}_2^k \setminus F_{h+1}(i), &
+  M(i) &:= F_{h+1}(i) \setminus F_h(i), &
+  1(i) &:= F_h(i) \setminus F_{h-1}(i), \\
+  2a(i) &:= F_{h-1}(i) \setminus F_{h-2}(i), &
+  2b(i) &:= F_{h-2}(i).
+\end{align*}
+Because $|F_d(i)| = 2^d$, the five shell sizes are $(N - 2M,\, M,\, M/2,\, M/4,\, M/4)$, summing identically to $N$ for every row $i$. Transposing yields the identical five-shell partition $\{E(j), M(j), 1(j), 2a(j), 2b(j)\}$ of row labels for every column $j$, with ordered feasible angle triple $0 \le \beta_{h-1}(j) \le \beta_h(j) \le \beta_{h+1}(j) < \pi/2$.
+
+Any column label $j \notin F_d(i)$ cannot appear before dimension $d + 1$ is first attained, so $\psi_{ij} \ge \alpha_{d+1}(i)$ and therefore $x_{ij} = \cos\psi_{ij} \le \cos\alpha_{d+1}(i)$. Combining these direct row and column caps with Lemma~\ref{lem:walsh-annihilator} applied at the three complementary index pairs $(a, b) \in \{(h + 1, h + 1),\, (h + 2, h),\, (h, h + 2)\}$ (each satisfying $1 \le a, b \le k$ and $a + b = 2h + 2 = k + 1$) produces Table~\ref{tab:five-shell-caps}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact five-shell partition, augmented cutoff angles \eqref{eq:augmented-cutoffs}, and direct score caps for row $i$ at odd $k = 2h + 1 \ge 5$ ($M = 2^h$). The column shells $t \in \{E, M, 1, 2a, 2b\}$ satisfy the transposed table with angles $(\beta_{h-1}, \beta_h, \beta_{h+1})$.}
+\label{tab:five-shell-caps}
+\begin{tabular}{@{}llrrlll@{}}
+\toprule
+Shell $s$ & Label set & Size & $A_{h+1}(s)$ & $A_h(s)$ & $A_{h+2}(s)$ & Direct row cap \\
+\midrule
+$E$ & $\mathbb{F}_2^k \setminus F_{h+1}(i)$ & $N - 2M$ & $\alpha_h$ & $\alpha_{h-1}$ & $\alpha_{h+1}$ & $\cos\alpha_{h+1}$ \\
+$M$ & $F_{h+1}(i) \setminus F_h(i)$ & $M$ & $\alpha_h$ & $\alpha_{h-1}$ & (unused) & $\cos\alpha_{h+1}$ \\
+$1$ & $F_h(i) \setminus F_{h-1}(i)$ & $M/2$ & $\alpha_{h+1}$ & $\alpha_{h-1}$ & (unused) & $\cos\alpha_h$ \\
+$2a$ & $F_{h-1}(i) \setminus F_{h-2}(i)$ & $M/4$ & $\alpha_{h+1}$ & $\alpha_h$ & (unused) & $\cos\alpha_{h-1}$ \\
+$2b$ & $F_{h-2}(i)$ & $M/4$ & $\alpha_{h+1}$ & $\alpha_h$ & (unused) & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Writing $\sin_{\mathrm{cl}}(\theta) := \sin(\min(\theta, \pi/2))$, every pair $(i, j)$ lying in row shell $s \in \{E, M, 1, 2a, 2b\}$ and column shell $t \in \{E, M, 1, 2a, 2b\}$ obeys the exact score cap $x_{ij} \le u_{s,t}(\alpha(i), \beta(j))$, where
+\begin{equation}
+\begin{aligned}
+  u_{s,t}(\alpha, \beta) := \min\Bigl\{
+    &\mathrm{cap}_{\mathrm{row}}(s),\;
+    \mathrm{cap}_{\mathrm{col}}(t),\;
+    \sin_{\mathrm{cl}}\bigl(A_{h+1}(s) + B_{h+1}(t)\bigr), \\
+    &\mathbf{1}_{[s=E]}\sin_{\mathrm{cl}}\bigl(\alpha_{h+1} + B_h(t)\bigr),\;
+    \mathbf{1}_{[t=E]}\sin_{\mathrm{cl}}\bigl(A_h(s) + \beta_{h+1}\bigr)
+  \Bigr\},
+\end{aligned}
+  \label{eq:five-shell-cap}
+\end{equation}
+with the convention that the bracketed terms enter the minimum only when $s = E$ or $t = E$, respectively. Relative to the four-shell flag obtained by merging $2a$ and $2b$ into $F_{h-1}(i)$ (which ignores $\alpha_{h-1}$), the three-angle refinement delivers two simultaneous tightenings: first, on $(E, E)$, $(E, M)$, and $(E, 1)$, the $(h+2, h)$ cross cap tightens from $\sin_{\mathrm{cl}}(\alpha_{h+1} + \beta_h)$ down to $\sin_{\mathrm{cl}}(\alpha_{h+1} + \beta_{h-1})$ (and symmetrically to $\sin_{\mathrm{cl}}(\alpha_{h-1} + \beta_{h+1})$ on $(E, E)$, $(M, E)$, and $(1, E)$ via $(h, h+2)$); second, shell $2a$ (carrying half the mass of $F_{h-1}$) receives the nontrivial cap $\cos\alpha_{h-1}$ instead of $1$.
+
+Let the angle interval $[0, 355/226)$ (which strictly contains $[0, \pi/2)$, as verified in Subsection~\ref{subsec:odd-lp-record}) be partitioned into $G = 48$ half-open intervals $[t_m, t_{m+1})$, and let $\Sigma$ be a pairwise-disjoint collection of cells $\sigma = (g_{\mathrm{lo}}, g_{\mathrm{hi}}, i, j)$ ($0 \le g_{\mathrm{lo}} < g_{\mathrm{hi}} \le i + 1$, $0 \le i \le j \le 47$) covering all $\binom{48 + 2}{3} = \binom{50}{3} = 19{,}600$ discrete ordered triples $\{(g, i, j) : 0 \le g \le i \le j \le 47\}$. Each cell $\sigma = (g_{\mathrm{lo}}, g_{\mathrm{hi}}, i, j)$ encodes the region
+\[
+  \alpha_{h-1} \in [t_{g_{\mathrm{lo}}}, t_{g_{\mathrm{hi}}}),
+  \qquad
+  \alpha_h \in [t_i, t_{i+1}),
+  \qquad
+  \alpha_{h+1} \in [t_j, t_{j+1}).
+\]
+Every feasible triple $(\alpha_{h-1}(i), \alpha_h(i), \alpha_{h+1}(i))$ belongs to a unique cell $\sigma(i) \in \Sigma$, including all degenerate boundary triples ($\alpha_{h-1} = 0$ at $g = 0$, $\alpha_{h-1} = \alpha_h$ at $g = i$, $\alpha_h = \alpha_{h+1}$ at $i = j$, and $\alpha_{h+1}$ arbitrarily close to $\pi/2$ at $j = 47$). Under the uniform empirical law over $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$, define the row and column cell marginals $p(\sigma) := N^{-1}|\{i : \sigma(i) = \sigma\}|$ and $q(\tau) := N^{-1}|\{j : \tau(j) = \tau\}|$, together with the joint cell-shell mass
+\[
+  \mu(\sigma, s; \tau, t) := \frac{1}{N^2}\bigl|\{(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k : \sigma(i) = \sigma,\, \tau(j) = \tau,\, j \in s(i),\, i \in t(j)\}\bigr|.
+\]
+Exact projection recovers every lower-level marginal identically: merging shells $2a$ and $2b$ gives $\mu_4(\sigma, 2; \tau, t) = \mu(\sigma, 2a; \tau, t) + \mu(\sigma, 2b; \tau, t)$ with total shell count $M/4 + M/4 = M/2$; summing $p(g_{\mathrm{lo}}, g_{\mathrm{hi}}, i, j)$ over all cells sharing $(i, j)$ recovers the exact two-angle marginal $p_2(i, j)$; summing $p_2(i, j)$ over $i \le j$ recovers the one-angle marginal $p_1(j)$; and $\sum_j p_1(j) = 1$ (with identical identities on columns).
+
+The common empirical law satisfies both conditional second-moment inequalities on first-level cells and a weighted bilinear pairing inequality with arbitrary positive column weights.
+
+\begin{proposition}[Conditional expected-square nonnegativity and weighted Frobenius pairing]
+\label{prop:odd-common-law}
+Let $k \ge 1$ (in particular, any odd $k = 2h + 1 \ge 3$), $N = 2^k$, $T = \sqrt{N}$, and let $(U, V)$ be a row-isotropic unit-norm rank-$r$ realization of $H_k$ satisfying \eqref{eq:row-isotropy}.
+\begin{enumerate}
+  \item If $k = 2h + 1 \ge 5$ ($h \ge 2$), then for every first-level row cell $\sigma \in \Sigma$ with $p(\sigma) > 0$, conditioned on the event $\{i \in \sigma,\, j \in 2a(i) \cup 2b(i)\}$, define the shell-$2$ parity indicator $Z(i, j) := \mathbf{1}_{j \in 2a(i)} - \mathbf{1}_{j \in 2b(i)}$ and conditional mean $\mu_\sigma := \mathbb{E}[x_{ij} \mid i \in \sigma,\, j \in 2a(i) \cup 2b(i)]$. Then $\mathbb{E}[Z \mid i \in \sigma,\, j \in 2a(i) \cup 2b(i)] = 0$, and for every rational pair $(c_0, c_1) \in \mathbb{Q}^2$,
+  \begin{align*}
+    &\mathbb{E}\bigl[(c_0 Z + c_1(x_{ij} - \mu_\sigma))^2 \mid i \in \sigma,\, j \in 2a(i) \cup 2b(i)\bigr] \\
+    &\qquad = c_0^2 \operatorname{Var}(Z \mid \sigma, 2) + 2 c_0 c_1 \operatorname{Cov}(Z, x \mid \sigma, 2) + c_1^2 \operatorname{Var}(x \mid \sigma, 2) \ge 0.
+  \end{align*}
+  \item For every $k \ge 1$ (in particular, every odd $k \ge 3$), any nonnegative row weights $d_i \ge 0$, any positive column weights $e_j > 0$, and any real parameter $a > 0$,
+  \begin{equation}
+    \sum_{i, j \in \mathbb{F}_2^k} d_i e_j x_{ij}
+    \le T \left( \frac{1}{4a}\sum_{i \in \mathbb{F}_2^k} d_i^2 + a\sum_{j \in \mathbb{F}_2^k} e_j^2 \right).
+    \label{eq:weighted-frobenius}
+  \end{equation}
+  In particular, \eqref{eq:weighted-frobenius} applies with cell-indexed weights $d_i = d_{\sigma(i)}$ and $e_j = e_{\tau(j)}$ for both the two-angle partition (all odd $k \ge 3$) and the three-angle partition (all odd $k \ge 5$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~(1), every row $i \in \sigma$ satisfies $|2a(i)| = |2b(i)| = M/4$, so conditioned on $i \in \sigma$ and $j \in 2a(i) \cup 2b(i)$ we have $\mathbb{E}[Z \mid \sigma, 2] = (M/4 - M/4)/(M/2) = 0$. The displayed quadratic form is the conditional expectation of the square of the real random variable $Y = c_0 Z + c_1(x_{ij} - \mu_\sigma)$, hence is nonnegative.
+
+For item~(2), set $D := \operatorname{diag}(d_1, \dots, d_N)$ and $E := \operatorname{diag}(e_1, \dots, e_N)$. For any $k \ge 1$ (including $k = 3$), since $x_{ij} = H_k(i, j)(U V^{\mathsf T})_{ij}$, $\|H_k\|_{\mathrm{op}} = T$, and $\|u_i\|_2 = \|v_j\|_2 = 1$ for all $i, j \in \mathbb{F}_2^k$, the Frobenius Cauchy--Schwarz inequality gives
+\[
+  \sum_{i, j} d_i e_j x_{ij}
+  = \bigl\langle H_k,\, (D U)(E V)^{\mathsf T}\bigr\rangle
+  \le \|H_k\|_{\mathrm{op}}\, \|D U\|_F\, \|E V\|_F
+  = T \left(\sum_i d_i^2\right)^{1/2} \left(\sum_j e_j^2\right)^{1/2}.
+\]
+Applying $0 \le \bigl(\|D U\|_F / (2\sqrt{a}) - \sqrt{a}\,\|E V\|_F\bigr)^2$ yields $\|D U\|_F \|E V\|_F \le \frac{1}{4a}\|D U\|_F^2 + a\|E V\|_F^2$, proving \eqref{eq:weighted-frobenius}.
+\end{proof}
+
+\subsection{Standard primal-dual LP, directed interval arithmetic, and the odd-\texorpdfstring{$k$}{k} lower bound}
+\label{subsec:odd-lp-record}
+
+We now cast the empirical flag moments as a standard maximization linear program with inequality constraints ($\le$) and derive a finite dual certificate verified entirely in exact integer arithmetic. Fix a scale $S = 10^9$, a candidate reciprocal rank ratio $w_0 = W/S$ ($W \in \mathbb{Z}_{>0}$), a real parameter $a = A/S \in (0, w_0)$, and a rational upper bound $\mu_u = U_{\mathrm{tight}}/S > 1/\sqrt{2} = M/T$.
+
+Define the $NT$-normalized empirical moments and counts on each cell-shell pair $(\sigma, s; \tau, t) \in (\Sigma \times \{E, M, 1, 2a, 2b\})^2$:
+\begin{align*}
+  m_1(\sigma, s; \tau, t) &:= \frac{1}{NT}\sum_{\substack{i \in \sigma,\, j \in \tau \\ j \in s(i),\, i \in t(j)}} x_{ij} \ge 0, &
+  m_2(\sigma, s; \tau, t) &:= \frac{1}{NT}\sum_{\substack{i \in \sigma,\, j \in \tau \\ j \in s(i),\, i \in t(j)}} x_{ij}^2 \ge 0, \\
+  \mu_{NT}(\sigma, s; \tau, t) &:= \frac{N}{T}\,\mu(\sigma, s; \tau, t) \ge 0.
+\end{align*}
+Any row-isotropic realization $(U, V)$ with $w = T/r \ge w_0$ satisfies the following linear inequalities in standard $\le$ form:
+\begin{enumerate}
+  \item Normalization: $\sum_\sigma p(\sigma) \le 1$ and $-\sum_\tau q(\tau) \le -1$.
+  \item Row-isotropy relaxation: since $\sum_i x_{ij}^2 = N/r$ for every $j$, summing over $j \in \tau$ and dividing by $NT$ gives $\sum_{\sigma, s, t} m_2(\sigma, s; \tau, t) = w\, q(\tau) \ge w_0 q(\tau)$, so
+  \[
+    w_0 q(\tau) - \sum_{\sigma, s, t} m_2(\sigma, s; \tau, t) \le 0 \qquad (\forall \tau \in \Sigma).
+  \]
+  \item Shell marginal bounds: with exact weights $w_1 = 1/2$ and $w_{2a} = w_{2b} = 1/4$, using $M/T = 1/\sqrt{2} < \mu_u$ gives
+  \begin{align*}
+    \sum_{\tau, t} \mu_{NT}(\sigma, s; \tau, t) - \mu_u w_s\, p(\sigma) &\le 0 && (\forall \sigma \in \Sigma,\, s \in \{1, 2a, 2b\}), \\
+    \sum_{\sigma, s} \mu_{NT}(\sigma, s; \tau, t) - \mu_u w_t\, q(\tau) &\le 0 && (\forall \tau \in \Sigma,\, t \in \{1, 2a, 2b\}).
+  \end{align*}
+  \item Weighted Frobenius pairing (Proposition~\ref{prop:odd-common-law}(2) divided by $NT$):
+  \[
+    \sum_{\sigma, s, \tau, t} d_\sigma e_\tau\, m_1(\sigma, s; \tau, t)
+    - \sum_\sigma \frac{d_\sigma^2}{4a}\, p(\sigma)
+    - \sum_\tau a e_\tau^2\, q(\tau) \le 0.
+  \]
+  \item Pointwise convex score-cap inequalities: for nonnegative row fees $b_{\sigma, 1}, b_{\sigma, 2a}, b_{\sigma, 2b} \ge 0$ ($b_{\sigma, E} = b_{\sigma, M} = 0$), nonnegative column fees $c_{\tau, 1}, c_{\tau, 2a}, c_{\tau, 2b} \ge 0$ ($c_{\tau, E} = c_{\tau, M} = 0$), positive column multipliers $v_\tau > 0$, and conservative upper score caps $u_{\mathrm{cap}}(\sigma, s; \tau, t) \ge \sup_{\alpha \in \sigma,\, \beta \in \tau} u_{s,t}(\alpha, \beta)$, whenever the endpoint inequality
+  \begin{equation}
+    v_\tau\, u_{\mathrm{cap}}(\sigma, s; \tau, t)^2 - d_\sigma e_\tau\, u_{\mathrm{cap}}(\sigma, s; \tau, t) \le b_{\sigma, s} + c_{\tau, t}
+    \label{eq:endpoint-ineq}
+  \end{equation}
+  holds, convexity of the quadratic $x \mapsto v_\tau x^2 - d_\sigma e_\tau x$ together with its value $0 \le b_{\sigma, s} + c_{\tau, t}$ at $x = 0$ implies $v_\tau x_{ij}^2 - d_\sigma e_\tau x_{ij} \le b_{\sigma, s} + c_{\tau, t}$ for every $x_{ij} \in (0, u_{\mathrm{cap}}(\sigma, s; \tau, t)]$. Summing over the cell-shell pair yields
+  \[
+    v_\tau\, m_2(\sigma, s; \tau, t) - d_\sigma e_\tau\, m_1(\sigma, s; \tau, t) - (b_{\sigma, s} + c_{\tau, t})\, \mu_{NT}(\sigma, s; \tau, t) \le 0.
+  \]
+\end{enumerate}
+Note that replacing any true cap $u_{s,t}(\alpha, \beta)$ by a larger rational upper bound $u_{\mathrm{cap}} \ge u_{s,t}$ is strictly conservative: since $v_\tau > 0$ and $b_{\sigma, s} + c_{\tau, t} \ge 0$, the quantity $\max(0, v_\tau u^2 - d_\sigma e_\tau u)$ is nondecreasing for $u \ge 0$.
+
+To construct conservative integer trigonometric bounds with zero floating-point arithmetic, we apply Machin's identity $\pi / 4 = 4\arctan(1/5) - \arctan(1/239)$. Since $\arctan(1/m) = \sum_{r=0}^\infty (-1)^r / ((2r+1) m^{2r+1})$ is alternating with strictly decreasing term magnitudes for $m \ge 2$, an even number of terms strictly underestimates $\arctan(1/m)$ and an odd number strictly overestimates it. Setting
+\begin{align*}
+  \pi_{\mathrm{lo}} &:= 16 \sum_{r=0}^7 \frac{(-1)^r}{(2r+1) 5^{2r+1}} - 4 \sum_{r=0}^6 \frac{(-1)^r}{(2r+1) 239^{2r+1}}, \\
+  \pi_{\mathrm{hi}} &:= 16 \sum_{r=0}^6 \frac{(-1)^r}{(2r+1) 5^{2r+1}} - 4 \sum_{r=0}^7 \frac{(-1)^r}{(2r+1) 239^{2r+1}},
+\end{align*}
+exact rational arithmetic certifies
+\begin{equation}
+  \frac{15707963}{5000000} < \pi_{\mathrm{lo}} < \pi < \pi_{\mathrm{hi}} < \frac{355}{113} < \frac{22}{7},
+  \qquad
+  \frac{226}{355} < \frac{2}{\pi_{\mathrm{hi}}} < \frac{2}{\pi}.
+  \label{eq:machin-enclosure}
+\end{equation}
+In particular, $\pi / 2 \in (15707963/10000000,\, 355/226)$, so every grid endpoint $t_m \in [0, 355/226]$ lies inside $[0, \pi]$ (and every left endpoint $t_0, \dots, t_{G-1}$ lies inside $[0, 5/4] \subset [0, \pi/2)$). For any rational argument $t \in [0, 355/226)$ and $e \in \{0, 1\}$, we have $t^2 < 3 < (18 + e)(19 + e)$, so the odd $9$-term Taylor truncation ($r = 0, \dots, 8$) has a negative first omitted term ($r = 9$) and strictly decreasing omitted term magnitudes. Consequently, for $t \in [0, 355/226)$ in $\mathrm{cs}(t)$ and for all $t \ge 0$ in $\mathrm{sn}(t)$,
+\[
+  \mathrm{cs}(t) := \min\!\left(S,\, \left\lceil S \sum_{r=0}^8 \frac{(-1)^r t^{2r}}{(2r)!}\right\rceil\right),
+  \qquad
+  \mathrm{sn}(t) := \begin{cases}
+    S & \text{if } t \ge \frac{15707963}{10000000}, \\
+    \min\!\left(S,\, \left\lceil S \sum_{r=0}^8 \frac{(-1)^r t^{2r+1}}{(2r+1)!}\right\rceil\right) & \text{otherwise},
+  \end{cases}
+\]
+are exact integer upper bounds on $S \cos(t)$ and $S \sin_{\mathrm{cl}}(t)$, respectively (in the second branch of $\mathrm{sn}(t)$, $t < 15707963/10000000 < \pi/2$, so $\sin_{\mathrm{cl}}(t) = \sin(t)$ and $t^2 < 3 < 19 \cdot 20$). Since $\cos$ is strictly decreasing on $[0, \pi]$ (which contains every grid endpoint $t_m \in [0, 355/226] \subset [0, \pi]$ and every angle $\alpha_d, \beta_d \in [0, \pi/2)$) and $\sin_{\mathrm{cl}}$ is nondecreasing on $[0, \infty)$, evaluating $\mathrm{cs}$ at left interval endpoints and $\mathrm{sn}$ at sums of right interval endpoints produces conservative integer upper caps $U_{\mathrm{cap}}(\sigma, s; \tau, t) = S\, u_{\mathrm{cap}}(\sigma, s; \tau, t)$ across every cell-shell pair.
+
+Before proving the three-angle theorem for $k \ge 5$, we record the two-angle four-shell bound on the $44$-interval Machin grid, which requires only $M/2 = 2^{h-1} \ge 1$ ($h \ge 1$, i.e., $k \ge 3$) and therefore settles $k = 3$ cleanly.
+
+\begin{proposition}[Two-angle four-shell odd-$k$ strict sign-rank bound]
+\label{prop:odd-two-angle}
+For every odd integer $k \ge 1$ and every real strict signing $X$ of $H_k$ ($N = 2^k$),
+\[
+  \operatorname{rank}(X) > \frac{10^9}{903072680}\sqrt{N} > 1.107330586\sqrt{N}.
+\]
+\end{proposition}
+
+\begin{proof}
+For $k = 1$, strict signs force $X_{00} X_{11} < 0 < X_{01} X_{10}$, so $\det(X) < 0$ and $\operatorname{rank}(X) = 2 > (10^9/903072680)\sqrt{2}$ since $2 \cdot 903072680^2 > 10^{18}$. If $\operatorname{rank}(X) = N$ for odd $k \ge 3$, then $\sqrt{N} \ge 2\sqrt{2} > 10^9/903072680$. Assume $k = 2h + 1 \ge 3$ ($h \ge 1$) and $r = \operatorname{rank}(X) < N$, and pass to row-isotropic unit frames $(U, V)$ via Lemma~\ref{lem:radial-isotropy}.
+
+Merge shells $2a$ and $2b$ into a single class $2 = F_{h-1}(i)$ of size $M/2 \ge 1$ with trivial cap $1$, retaining the four-class partition $\{E, M, 1, 2\}$ of sizes $(N - 2M, M, M/2, M/2)$ and the ordered angle pair $(\alpha_h, \alpha_{h+1})$. Partition $[0, 355/226)$ into the $44$ intervals determined by the $45$ endpoints
+\[
+  \frac{1}{100}\bigl(0, 5, 10, 14, 18, 21, 24, 26, 28, \dots, 90, 95, 100, 110, 125\bigr)
+  \quad\text{and}\quad \frac{355}{226}
+\]
+(taking every even integer from $24$ to $90$), yielding $\binom{45}{2} = 990$ ordered cells $(i, j)$ ($0 \le i \le j \le 43$), with every grid endpoint lying inside $[0, 355/226] \subset [0, \pi]$. Set $S = 10^9$, $W_{\mathrm{2ang}} = 903072680$, $A_{\mathrm{2ang}} = 391931740$, and $U_{\mathrm{tight}} = 707106782$; exact integer arithmetic verifies $2 U_{\mathrm{tight}}^2 = 1000000002300791048 > 10^{18} = S^2$, so $\mu_u = U_{\mathrm{tight}}/S > 1/\sqrt{2} = M/T$.
+
+Using unit column weights $e_\tau = 1$ and the $990$-cell nonnegative integer column fee table $(C_M = 0, C_1, C_2)$ in the archived exact verification script, set $V_\tau = S + \lceil U_{\mathrm{tight}}(C_1(\tau) + C_2(\tau)) / (2 W_{\mathrm{2ang}}) \rceil$ for each column cell $\tau$. For each row cell $\sigma$, compute the minimal integer slope $D_\sigma \ge \lceil 2 A_{\mathrm{2ang}} U_{\mathrm{tight}} / S \rceil$ and minimal nonnegative integer row fees $B_M(\sigma), B_1(\sigma), B_2(\sigma)$ enforcing all $990 \times 990 \times 16 = 15{,}681{,}600$ scaled endpoint inequalities $U_{\mathrm{cap}}(V_\tau U_{\mathrm{cap}} - D_\sigma S) \le (C_t(\tau) + B_s(\sigma)) S^2$. Exact integer verification certifies across all $990$ row cells that
+\[
+  A_{\mathrm{2ang}} + \left\lceil\frac{D_\sigma^2}{4 A_{\mathrm{2ang}}}\right\rceil + \left\lceil\frac{U_{\mathrm{tight}}(2 B_M(\sigma) + B_1(\sigma) + B_2(\sigma))}{2 S}\right\rceil \le 903072675 < 903072680 = W_{\mathrm{2ang}},
+\]
+with maximum attained at cell $(13, 28)$ and strict slack $5$. Summing the resulting pointwise inequalities over all $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$, dividing by $NT$, applying Lemma~\ref{lem:radial-isotropy} and Proposition~\ref{prop:odd-common-law}(2) (valid for all odd $k \ge 3$) with $e_\tau = 1$, and assuming $w \ge W_{\mathrm{2ang}}/S$ yields $W_{\mathrm{2ang}}/S \le 903072675/S$, a contradiction. Thus $w < W_{\mathrm{2ang}}/S$, proving $\operatorname{rank}(X) > (10^9/903072680)\sqrt{N}$.
+\end{proof}
+
+We now lift the dual certificate to the full three-angle five-shell flag with free positive column weights $e_\tau > 0$ on a $48$-interval grid, establishing the main result of this section.
+
+\begin{theorem}[Odd-dimension strict sign-rank lower bound]
+\label{thm:odd-sign-rank}
+For every odd integer $k \ge 1$ and every real $N \times N$ matrix $X$ ($N = 2^k$) satisfying $H_k(i, j) X_{ij} > 0$ for all $i, j \in \mathbb{F}_2^k$,
+\begin{equation}
+  \operatorname{rank}(X) > \frac{10^9}{901775000}\sqrt{N} = \frac{40000}{36071}\sqrt{N} > 1.108924066\sqrt{N}.
+  \label{eq:odd-sign-rank-record}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We handle small odd sizes and full rank first. For $k = 1$, $\operatorname{rank}(X) = 2$, and exact integer squaring gives $4 \cdot 36071^2 = 5{,}204{,}468{,}164 > 3{,}200{,}000{,}000 = 2 \cdot 40000^2$, so $2 > (40000/36071)\sqrt{2}$. For $k = 3$, Proposition~\ref{prop:odd-two-angle} gives $\operatorname{rank}(X) > (10^9/903072680)\sqrt{8} > 3.132$, forcing $\operatorname{rank}(X) \ge 4$ by integrality; exact squaring verifies $16 \cdot 36071^2 = 20{,}817{,}872{,}656 > 12{,}800{,}000{,}000 = 8 \cdot 40000^2$, so $4 > (40000/36071)\sqrt{8}$. For odd $k \ge 5$ with $\operatorname{rank}(X) = N$, we have $\sqrt{N} \ge 4\sqrt{2} > 40000/36071$.
+
+Now let $k = 2h + 1 \ge 5$ ($h \ge 2$) and $r = \operatorname{rank}(X) < N$, pass to row-isotropic unit frames $(U, V)$ by Lemma~\ref{lem:radial-isotropy}, and set $w = T/r$. Suppose for contradiction that
+\[
+  w \ge w_0 := \frac{W_{\mathrm{new}}}{S} = \frac{36071}{40000},
+  \qquad W_{\mathrm{new}} := 901775000, \qquad S := 10^9.
+\]
+Set $A_{\mathrm{new}} := 398449692$ ($a := A_{\mathrm{new}}/S$) and $U_{\mathrm{tight}} := 707106782$ ($\mu_u := U_{\mathrm{tight}}/S > 1/\sqrt{2} = M/T$).
+
+Refine the $44$-interval grid of Proposition~\ref{prop:odd-two-angle} by bisecting its four intervals at indices $0, 5, 28, 29$, namely $[0, 5/100]$, $[21/100, 24/100]$, $[68/100, 70/100]$, and $[70/100, 72/100]$, adding the exact rational midpoints $1/40, 9/40, 69/100, 71/100$. This produces a strictly increasing $48$-interval grid $0 = t_0 < t_1 < \cdots < t_{48} = 355/226$, together with conservative integer trigonometric upper bounds $\mathrm{cs}(t_m)$ and $\mathrm{sn}(t_{m_1} + t_{m_2})$ computed from \eqref{eq:machin-enclosure} and $9$ odd Taylor terms.
+
+The archived exact integer verification table specifies a collection $\Sigma$ of $1{,}248$ cells $\tau = (g_{\mathrm{lo}}, g_{\mathrm{hi}}, l, m)$ ($0 \le g_{\mathrm{lo}} < g_{\mathrm{hi}} \le l + 1$, $0 \le l \le m \le 47$), each equipped with nonnegative integer column fees $C_1(\tau), C_{2a}(\tau), C_{2b}(\tau) \ge 0$ (setting $C_E(\tau) = C_M(\tau) = 0$) and a positive integer column weight $E_\tau > 0$. Direct enumeration confirms that the $1{,}248$ cells partition all $\binom{50}{3} = 19{,}600$ discrete simplex triples $(g, l, m)$ ($0 \le g \le l \le m \le 47$) uniquely with zero overlap and zero gaps. Write the unscaled rational fees and weights as $c_t(\tau) := C_t(\tau)/S \ge 0$ and $e_\tau := E_\tau/S > 0$.
+
+For each column cell $\tau \in \Sigma$, define the exact single-step integer ceiling multiplier
+\begin{equation}
+  V_\tau := \left\lceil \frac{4 S^2 (W_{\mathrm{new}} - A_{\mathrm{new}}) + 4 A_{\mathrm{new}} E_\tau^2 + U_{\mathrm{tight}} S \bigl(2 C_1(\tau) + C_{2a}(\tau) + C_{2b}(\tau)\bigr)}{4 S W_{\mathrm{new}}} \right\rceil,
+  \label{eq:v-tau-ceiling}
+\end{equation}
+and put $v_\tau := V_\tau / S > 0$. Clearing the denominator $4 S^2 W_{\mathrm{new}}$ shows that \eqref{eq:v-tau-ceiling} enforces the exact unscaled column balance
+\begin{equation}
+  w_0 v_\tau - a e_\tau^2 - \frac{\mu_u}{4}\bigl(2 c_1(\tau) + c_{2a}(\tau) + c_{2b}(\tau)\bigr) \ge w_0 - a
+  \qquad (\forall \tau \in \Sigma).
+  \label{eq:col-balance}
+\end{equation}
+For each row cell $\sigma \in \Sigma$, the verifier computes the exact minimal integer slope $D_\sigma \ge \lceil 2 A_{\mathrm{new}} U_{\mathrm{tight}} / S \rceil$ satisfying the $E$ and $M$ shell inequalities (with $B_E(\sigma) = B_M(\sigma) = 0$) and the exact minimal nonnegative integer row fees $B_1(\sigma), B_{2a}(\sigma), B_{2b}(\sigma) \ge 0$, and then audits all $1{,}248 \times 1{,}248 \times 25 = 38{,}937{,}600$ integer endpoint inequalities
+\[
+  U_{\mathrm{cap}}(\sigma, s; \tau, t)\bigl(V_\tau\, U_{\mathrm{cap}}(\sigma, s; \tau, t) - D_\sigma E_\tau\bigr)
+  \le \bigl(B_s(\sigma) + C_t(\tau)\bigr) S^2.
+\]
+Dividing by $S^3$ verifies \eqref{eq:endpoint-ineq} at $d_\sigma := D_\sigma/S$, $b_s(\sigma) := B_s(\sigma)/S$, and $u_{\mathrm{cap}} := U_{\mathrm{cap}}/S$. By convexity of $x \mapsto v_\tau x^2 - d_\sigma e_\tau x$ and nonnegativity of the fees, every pair $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$ satisfies
+\[
+  v_{\tau(j)}\, x_{ij}^2 - d_{\sigma(i)} e_{\tau(j)}\, x_{ij} \le b_{\sigma(i), s(i, j)} + c_{\tau(j), t(i, j)}.
+\]
+
+Sum this inequality over all $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$. By Lemma~\ref{lem:radial-isotropy}, $\sum_{i, j} v_{\tau(j)} x_{ij}^2 = (N/r)\sum_j v_{\tau(j)}$. By Proposition~\ref{prop:odd-common-law}(2), $\sum_{i, j} d_{\sigma(i)} e_{\tau(j)} x_{ij} \le T\bigl(\frac{1}{4a}\sum_i d_{\sigma(i)}^2 + a\sum_j e_{\tau(j)}^2\bigr)$. Using the exact five-shell cardinalities $|1(i)| = M/2$, $|2a(i)| = |2b(i)| = M/4$, $B_E = B_M = C_E = C_M = 0$, and $M/T = 1/\sqrt{2} < \mu_u$, dividing the summed inequality by $NT$ yields
+\begin{align*}
+  \frac{w}{N}\sum_{j \in \mathbb{F}_2^k} v_{\tau(j)}
+  &\le \frac{1}{N}\sum_{i \in \mathbb{F}_2^k} \left(\frac{d_{\sigma(i)}^2}{4a} + \frac{\mu_u}{4}\bigl(2 b_1(\sigma(i)) + b_{2a}(\sigma(i)) + b_{2b}(\sigma(i))\bigr)\right) \\
+  &\quad + \frac{1}{N}\sum_{j \in \mathbb{F}_2^k} \left(a e_{\tau(j)}^2 + \frac{\mu_u}{4}\bigl(2 c_1(\tau(j)) + c_{2a}(\tau(j)) + c_{2b}(\tau(j))\bigr)\right).
+\end{align*}
+Since $w \ge w_0$ and $v_{\tau(j)} > 0$, substituting $w v_{\tau(j)} \ge w_0 v_{\tau(j)}$, moving the $j$-sum to the left-hand side, and applying the column balance \eqref{eq:col-balance} gives
+\[
+  w_0 - a \le \frac{1}{N}\sum_{i \in \mathbb{F}_2^k} \left(\frac{d_{\sigma(i)}^2}{4a} + \frac{\mu_u}{4}\bigl(2 b_1(\sigma(i)) + b_{2a}(\sigma(i)) + b_{2b}(\sigma(i))\bigr)\right).
+\]
+Adding $a$ to both sides and scaling by $S$ produces
+\[
+  W_{\mathrm{new}} \le \max_{\sigma \in \Sigma} \left(
+    A_{\mathrm{new}} + \left\lceil\frac{D_\sigma^2}{4 A_{\mathrm{new}}}\right\rceil + \left\lceil\frac{U_{\mathrm{tight}}\bigl(2 B_1(\sigma) + B_{2a}(\sigma) + B_{2b}(\sigma)\bigr)}{4 S}\right\rceil
+  \right).
+\]
+Yet exact integer evaluation across all $1{,}248$ row cells certifies that this maximum equals $901771251 < 901775000 = W_{\mathrm{new}}$, attained at the tightest cell $(g_{\mathrm{lo}}, g_{\mathrm{hi}}, i, j) = (0, 3, 5, 34)$ (corresponding to $\alpha_{h-1} \in [0, 1/10)$, $\alpha_h \in [9/50, 21/100)$, $\alpha_{h+1} \in [18/25, 37/50)$), leaving a strict positive margin of $3{,}749$ units. This contradiction proves $w < W_{\mathrm{new}}/S = 36071/40000$, and hence $\operatorname{rank}(X) = T/w > (40000/36071)\sqrt{N} > 1.108924066\sqrt{N}$.
+\end{proof}
+
+Table~\ref{tab:odd-certificates} compares the two-angle four-shell and three-angle five-shell exact dual certificates.
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Comparison of exact integer dual certificates for odd-$k$ strict sign-rank ($S = 10^9$, $U_{\mathrm{tight}} = 707106782$).}
+\label{tab:odd-certificates}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Certificate & Grid / Cells & Audited endpoints & Target $W$ & Max score (worst cell) & Margin \\
+\midrule
+2-angle, 4-shell & $44$ / $990$ & $15{,}681{,}600$ & $903{,}072{,}680$ & $903{,}072{,}675$ at $(13, 28)$ & $5$ \\
+3-angle, 5-shell & $48$ / $1{,}248$ & $38{,}937{,}600$ & $901{,}775{,}000$ & $901{,}771{,}251$ at $(0, 3, 5, 34)$ & $3{,}749$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Small odd dimensions and remaining gap]
+\label{rem:odd-gap}
+For small odd dimensions $k \in \{1, 3, 5, 7\}$, integrality of $\operatorname{rank}(X) > (40000/36071)\sqrt{2^k}$ forces $\operatorname{rank}(X) \ge 2, 4, 7, 13$ respectively, which already yields $w = \sqrt{2^k}/r < 871/1000$. The three-angle certificate lowers the denominator target $W$ by $1{,}297{,}680$ units relative to Proposition~\ref{prop:odd-two-angle}, raising the uniform odd-$k$ coefficient from $1.107330586$ to $1.108924066$, while Amano's upper bound (\texttt{hexagon:2612.00218v1}, December 2026) stands at $\frac{3}{\sqrt{2}}\sqrt{N} - 1 \approx 2.12132\sqrt{N} - 1$. Incorporating finer three-angle simplex splits near $(0, 3, 5, 34)$ and the conditional second-moment inequalities of Proposition~\ref{prop:odd-common-law}(1) directly into larger dual searches may further raise the odd-$k$ constant, whereas closing the gap to $\frac{3}{\sqrt{2}}$ remains open.
+\end{remark}

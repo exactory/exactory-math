@@ -1,0 +1,25 @@
+SECTION 1 OK: enclosures verified (ln2, ln3, ln4, ln10, ln5049, pi, sqrt2, log2(10); b0-sqrt(2(1-b0^2)) > 69/100)
+SECTION 2 OK: Chebyshev l1/Pell bounds, c_1..c_11 exact integrals, telescoping tail, rank-floor constants, and K=4 Parseval (376/121) verified
+SECTION 3 OK: weighted deletion (best_mask=3 + singleton), rotated U_1 absorption, exact independent cell variance (1777/1200), and disjoint CS gain verified
+SECTION 4 OK: 5-line contraction, tightness witness (B=9), exact order-e^2 extraction, 3-child refinement, and potential balance (116<121, 33/16) verified
+SECTION 5 OK: 7-point cluster localization, binary KL bounds (s_tr>1/17, max_atom<2e-6), non-diagonal rank-2 singular split & interior-threshold shift verified
+MARGINS_LOC: s_tr_slack_over_1_17 > 83/27200, step5_slack_below_1_2 = 20953/125000
+SECTION 6 OK: 6-row ledger, real-C & integer-C Theorem 1 budgets (g=ceil(10^8 k_max)), M^8 J^4 < 10^-48, chained inversion (5/10^6 > K^(1+1/83) at 10^40000), & Row 4 verified
+MARGINS: union_slack=1947/49000 (>0), row4_slack=649/24500 (>0), inv_exp_slack=1820, inv_coeff_exp_slack=10
+SECTION 7 OK: Vandermonde witness r_t(i)=prod(3i-3j-1) verified (binary=[2, 0, 0, 0], r_t changes=[0, 1, 2, 3], det_V4=12, exact reproduction & annihilation)
+SECTION 8 OK: DLVP mode identity (-8 a_m sin(m pi/2) sin(m delta)), band sums N_0=4..16, l1 floor, tilt floor > 1/(70 K), & nondegenerate K=4->3 affine H_3 (rank=8) + X_sub (rank=5) verified
+SECTION 9 OK: boundaries B5 (Walsh vs non-Walsh), B8 (T_eta supp 4 & 16), B10 (ranks 1 & 4), and B11 (single zero-free W) verified
+SECTION 10 OK: 12 negative controls passed valid fixture and rejected mutation:
+  REJECTED [NC01_mutate_centering_sign_in_cubic_expansion] -> CUBIC_EXPANSION_SIGN_MISMATCH
+  REJECTED [NC02_share_cell_draw_spoil_variance_cancellation] -> CELL_VARIANCE_CANCELLATION_BROKEN
+  REJECTED [NC03_impose_sphere_identity_on_unequal_radii] -> UNEQUAL_RADII_SPHERE_IDENTITY_FAILED
+  REJECTED [NC04_duplicate_vandermonde_node] -> SINGULAR_VANDERMONDE_NODE
+  REJECTED [NC05_raise_u_to_K_over_C12] -> UNCENTERED_U_BUDGET_EXCEEDED
+  REJECTED [NC06_coarse_chained_coefficient_1e_6] -> INVERSION_CHAIN_FAILED
+  REJECTED [NC07_unabsorbed_U1_spike] -> H_QUADRATIC_SPIKE_EXCEEDED
+  REJECTED [NC08_wrong_dlvp_kernel_shift_sign] -> DLVP_KERNEL_IDENTITY_MISMATCH
+  REJECTED [NC09_low_variational_tilt_collapse] -> VARIATIONAL_POINT_MASS_COLLAPSE
+  REJECTED [NC10_swap_signing_W_uncharged_B11] -> B11_SIGNING_DRIFT_UNCHARGED
+  REJECTED [NC11_break_walsh_orthogonality_B5] -> B5_NONWALSH_ORTHOGONALITY_BROKEN
+  REJECTED [NC12_degenerate_affine_coset_subhadamard_B5] -> B5_NONWALSH_ORTHOGONALITY_BROKEN
+VERIFICATION COMPLETE: positive_checks=90, negative_controls_rejected=12

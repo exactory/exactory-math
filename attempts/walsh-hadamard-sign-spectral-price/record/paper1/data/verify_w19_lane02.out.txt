@@ -1,0 +1,19 @@
+SECTION 1 PASS: rational enclosures verified (ln2, ln4, ln10, ln(50/49), pi, b0 margin)
+SECTION 2 PASS: 6-row ledger verified (P = 682,350 -> 82 with (ln C)^5); Theorem 1 (K >= 10^400 C^82 (ln C)^5), chained (1.2) (5*10^-6 > K^(1+1/83) at 10^40000), & Row 4 exact
+SECTION 3 PASS: U_1 absorption, independent-cell variance (1883/1800), and weighted deletion verified
+SECTION 4 PASS: 5-line contraction, tightness witness, exact order-e^2 & refinement, potential 116<121, singular split
+SECTION 5 PASS: ball localization, rescaled non-unit norms, S^1 atom identity, binary KL bound
+SECTION 6 PASS: W18-09 circuit fix verified (binary=[2, 0, 0, 0], p_t changes=[0, 1, 2, 3]); K=4 Parseval exact (2248/625)
+SECTION 7 PASS: Milestone 3 barriers verified (Chebyshev c_1..c_9, exact K_{N_0} coeff -8, N_0=4,8,16, tilt floor, K=4->3 affine rank=4)
+SECTION 8 PASS: Boundaries B8 (T_eta supports 4 & 16, peaks 4, 25/4, 15/4) and B10 (ranks 1 & 4) verified
+SECTION 9 PASS: 9 negative controls passed valid fixture and rejected mutated input:
+  REJECTED [NC1_reject_u_K_over_C12] -> STAGE2_CS_VIOLATED
+  REJECTED [NC2_reject_omitted_sqrt_on_J] -> LEMMA5_MISSING_SQRT_ON_J
+  REJECTED [NC3_reject_nonunit_sphere_atom_identity] -> NONUNIT_SPHERE_IDENTITY_FAIL
+  REJECTED [NC4_reject_decreasing_r_alone] -> DECREASING_R_SUBSTITUTION_ERROR
+  REJECTED [NC5_reject_unabsorbed_U1_spike] -> UNABSORBED_U1_SPIKE
+  REJECTED [NC6_reject_correlated_cell_variance] -> CORRELATED_CELL_VARIANCE_EXCEEDED
+  REJECTED [NC7_reject_extra_sign_change_cofactors] -> NONCONSTANT_CIRCUIT_SIGNS
+  REJECTED [NC8_reject_low_tilt_point_mass_collapse] -> POINT_MASS_COLLAPSE
+  REJECTED [NC9_reject_coarse_chained_coeff] -> CHAINED_COROLLARY_INCONSISTENT
+ALL VERIFICATIONS PASSED: positive_checks=63, negative_controls_rejected=9

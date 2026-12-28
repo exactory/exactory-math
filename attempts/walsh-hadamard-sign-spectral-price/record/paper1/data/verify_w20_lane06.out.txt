@@ -1,0 +1,54 @@
+=== PART 1: ODD-k 3-ANGLE FLAG LP & STRICT RECORD W = 901775000/10^9 ===
+W19-06 reproduce: W 903072680 max (903072675, 13, 28) margin 5 endpoints 15681600
+W20-06 3-angle record: W 901775000 A 398449692 max (901771251, 0, 3, 5, 34) margin 3749 endpoints 38937600
+REJECT: mutated 5-shell marginal rejected
+REJECT: mutated 3-angle-to-2-angle marginal projection rejected
+REJECT: mutated conditional covariance violating E[Y^2|sigma,2]>=0 rejected
+REJECT: flipped dual inequality in standard <= LP rejected
+REJECT: odd 3-angle target 901770000 misses strict dual test at worst cell (0,3,5,34)
+REJECT: inward floor rounding of column multiplier V rejected
+REJECT: even alternating Taylor truncation underestimates cosine upper bound
+Part 1 verified: W20-06 strict odd sign-rank > 1.108924066 sqrt(N)
+=== PART 2: EVEN-k COUPLED SCHUR RANK-1 CYCLES BEYOND W1-W3 ===
+REJECT: overlapping coset pairs rejected
+REJECT: W2 mutated to y=0 rejected
+Pivot transition formula verified at T=4 (delta!=0 and delta=0) and T=5
+Coupled Schur cycle exclusions verified at T 4 deg2_triples 24 odd_6cycles 2048
+Coupled Schur cycle exclusions verified at T 8 deg2_triples 336 odd_6cycles 4096
+W4 (W_coupled) T 4 rank 5 detM 21168 unmatched_non_walsh 8 of 16
+REJECT: forced inconsistent 6-cycle (Pi_6 = -1) rejected
+REJECT: non-rectangular zeroed Schur corner rejected
+W4 (W_coupled) T 8 rank 9 detM 115235094528 unmatched_non_walsh 32 of 64
+=== PART 3A: GENERALIZED THEOREM 3B (t0 = 10, 11, 12, 14) ===
+Gen Thm 3B verified: t0 10 alpha 26/25 K2 5383/5000 L2 25867/10000 rate 243/250
+Gen Thm 3B verified: t0 11 alpha 26/25 K2 5333/5000 L2 25599/10000 rate 1217/1250
+Gen Thm 3B verified: t0 11 alpha 21/20 K2 5333/5000 L2 25599/10000 rate 4889/5000
+Gen Thm 3B verified: t0 12 alpha 26/25 K2 1323/1250 L2 25377/10000 rate 9739/10000
+Gen Thm 3B verified: t0 12 alpha 53/50 K2 1323/1250 L2 25377/10000 rate 393/400
+Gen Thm 3B verified: t0 14 alpha 53/50 K2 5229/5000 L2 5007/2000 rate 9837/10000
+Gen Thm 3B verified: t0 14 alpha 27/25 K2 5229/5000 L2 5007/2000 rate 4949/5000
+=== PART 3B: CROFTON AT k = 21 (W19-06 REPRODUCE & W20-06 UPGRADE) ===
+W19-06 k=21 reproduce: J 1604 s9 9480389 s10 9421956
+W20-06 k=21 upgraded: lines 62 J 1606 arb_floor 9211976 s9_floor 9506245 s9_margin 31865 s10_floor 9444981 s10_gap 29399
+W20-06 k=21 s10 path: (0, 1, 3, 7, 15, 32, 73, 161, 391, 1028, 1606)
+REJECT: W20-06 k=21 10-term primal witness stays below threshold even with +10 rounding
+=== PART 3C: k = 43 UPGRADE & k = 44 DETERMINISTIC SUBDIVISION TREE ===
+k=43: W19 D 194070245827803 W20 D 194195877357349 gain 125631529546 J 3288871 inner (57, 14300)
+W19-06 k=44 reproduce: s1 36028801313931008 s2 1095622918683440 D44 404841323782762 surviving 2639 of 116403
+W20-06 k=44 upgraded: knots 713 D44 405063800329215 gain 222476546453 inner (61, 16020)
+k=44 tree: orig_deleted 43 of 2639 1.63% surviving_orig 2596 of 2639 (of 116403: 2.23%) partially_del 223
+k=44 tree leaves: bernstein_del 84 concave_del 2253 unresolved 17040 internal_splits 5620
+k=44 tree area (denom=2639-box area): del_bern 0.09% del_conc 8.75% del_total 8.84% unresolved 91.16%
+REJECT: omitted shared face in k=44 box split rejected
+REJECT: reversed lower endpoint in near-equality k=44 straddling box rejected
+REJECT: upper vertex substituted for lower bound in near-equality k=44 box rejected
+REJECT: nonconvex interior knot mutation rejected
+REJECT: dropped final zero tail rejected
+REJECT: invalid radical interval upper mutation rejected
+REJECT: k=44 extremal surviving witness stays below threshold even with +3 rounding
+=== PART 4: BOUNDARIES B8 AND B10 ===
+B8 T_eta 0 support 4
+B8 T_eta 1/2 support 16
+B10 positive rank-one multiplier full Walsh rank verified k=1..4
+SUMMARY positive_checks 3011781 negative_rejections 19
+All W20-06 exact checks passed.

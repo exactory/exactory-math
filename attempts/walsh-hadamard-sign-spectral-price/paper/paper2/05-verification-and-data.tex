@@ -1,0 +1,72 @@
+\section{Formal Verification, Computational Certificates, and Data Availability}
+\label{sec:verification}
+
+We archive the machine-checked Lean~4 library \texttt{WhPlanarPriceAmanoBreak} together with eight standalone standard-library Python exact-arithmetic verification scripts so that the algebraic, analytic, trigonometric, matrix-QR, and finite computational steps of Sections~\ref{sec:amano-break}--\ref{sec:structural-escape} are independently auditable. Because formalization, exact arithmetic, and analytic proof play distinct roles across our results, Table~\ref{tab:lean-p2} gives a theorem-by-theorem coverage summary stating explicitly which components are proved unconditionally in Lean~4, which Lean theorems are conditional transfers packaging analytic or spectral-price hypotheses, and which results rely on the analytic arguments in Sections~\ref{sec:amano-break}--\ref{sec:structural-escape} and the Python verifiers in Table~\ref{tab:python-p2}.
+
+\subsection{Lean~4 formalization inventory and honest scope}
+
+The Lean~4 library \nolinkurl{WhPlanarPriceAmanoBreak} ($7{,}249$ lines across three proof modules plus the $3$-line root import file, Lean~\texttt{v4.35.0}, Mathlib~\texttt{v4.35.0}) compiles under \texttt{lake build} with zero errors, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom global \texttt{axiom} declarations. External inputs from the Euclidean spectral-price framework (OpenAI ETG, ATG; \cite{strassen1986asymptotic,zhou2026asymptotic,feng2026arithmetic}) together with analytic sub-lemmas proved in Sections~\ref{sec:amano-break}--\ref{sec:structural-escape} are packaged explicitly as Lean structures (\nolinkurl{U28ConstructiveWitness} and \nolinkurl{CosineSevenFoldingWitness}), so \texttt{\#print axioms} confirms that every formalized theorem depends strictly on Lean's three kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.52\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} @{}}
+\toprule
+Manuscript result & Lean~4 formalization (status and declarations) & Assumed inputs / Python audit \\
+\midrule
+Theorem~\ref{thm:amano-break} (Amano break) &
+  \emph{Uncond. / cond.} (\texttt{AmanoBreakUpperBound.lean}, 1,541L): log enclosures, \nolinkurl{betaSlope_28_p0_lt}, \nolinkurl{betaSlope_28_p0_breaks_amano}, \nolinkurl{K28_mul_transpose}, \nolinkurl{K28_four_spin_quartic_identity}, \nolinkurl{expSpan_lt_eCap_mul_Q_pow}, \nolinkurl{exists_block_decomp}, \nolinkurl{remainder_const_lt_17} unconditional; \nolinkurl{all_size_amano_break_upper_bound} conditional on \nolinkurl{U28ConstructiveWitness}. &
+  \nolinkurl{U28ConstructiveWitness} packages bin-pressure, tag-dimension, shift-list, small-$k$, and Prop.~\ref{prop:4d-contraction} (proved in Sec.~\ref{sec:amano-break}); \texttt{verify\_w19\_lane07.py}, \texttt{verify\_w20\_lane07.py}. \\[2.5pt]
+Theorem~\ref{thm:universal-det-entropy}, Corollary~\ref{cor:orth-frame-obstruction} ($> 2.31507$) &
+  \emph{Uncond. / cond.} (\texttt{UniversalDetEntropyObstruction.lean}, 3,734L): \nolinkurl{klBin2_ge_quartic}, \nolinkurl{scalarPressure_universal_lb}, \nolinkurl{betaDetEntropy_gt_231507}, Gram--Schmidt QR (\nolinkurl{exists_qr_of_det_ne_zero}), finite-$b$ chain rule (\nolinkurl{triangular_revelation_lb}, \nolinkurl{universal_det_entropy_finite_lb}), orthogonal-frame norms $< 1$ and minor dets (\nolinkurl{B_frame_col_norm_sq_lt_one}, \nolinkurl{B_frame_submatrix_abs_det}, \nolinkurl{orthogonal_frame_finite_lb}), $U = 25$ shear norms and minor dets (\nolinkurl{B25_unit_shear_col_norm_sq_lt_one}, \nolinkurl{B25_shear_minor_det}, \nolinkurl{u25_unit_shear_finite_lb}) unconditional; \nolinkurl{universal_det_entropy_asymptotic_obstruction}, \nolinkurl{orthogonal_frame_beta_gt_231507}, \nolinkurl{u25_unit_shear_beta_gt_231507} take explicit finite-inequality (\texttt{hfin}) and limit (\texttt{hp\_lim}) hypotheses. &
+  Complementary-minor implication (Thm.~\ref{thm:universal-det-entropy}(1)) and general $\liminf$ passage remain analytic in Sec.~\ref{sec:amano-break}; \texttt{verify\_w20\_lane07.py}. \\[2.5pt]
+Theorems~\ref{thm:c6-right-shear}--\ref{thm:correlated-support} ($s_{\mathrm{sh}} = 6$, $T^*$) &
+  \emph{Uncond. / cond.} (\texttt{UniversalDetEntropyObstruction.lean}): \nolinkurl{B25_shear6_escapes_H1} ($m \ge 2$), difference-operator energy floor (\nolinkurl{B25_diff_operator_identity}, \nolinkurl{B25_shear6_energy_lb}, \nolinkurl{B25_shear6_openAngleCost_lb}), \nolinkurl{Tstar_four_eq_three}, \nolinkurl{Tstar_five_eq_three} unconditional; \nolinkurl{betaDetEntropy_c6_shear_gt_24603} ($> 2.4603$) assumes the limiting floor $p \ge \frac{13}{49} \cdot \frac{\pi^2}{16\ln 2}$. &
+  Limiting $\liminf$ passage to $p \ge a_0$ (Thm.~\ref{thm:c6-right-shear}(2)) and correlated-support tables ($m = 61..68$, $M = 2..61$) in Sec.~\ref{sec:amano-break}; \texttt{verify\_w19\_lane07.py}, \texttt{verify\_w20\_lane07.py} ($s_{\mathrm{sh}} = 6$ norm intervals at $m = 10$). \\[2.5pt]
+Theorem~\ref{thm:cosine-seven} ($\cos(2\pi/7)$) &
+  \emph{Uncond. / cond.} (\texttt{CosineSevenAndStructural.lean}, 1,971L): minimal cubic \nolinkurl{cubicSeven_lambdaSeven_eq_zero}, $16$-digit enclosure \nolinkurl{lambdaSeven_enclosure_16}, \nolinkurl{lambdaSeven_gt_cGold} unconditional; \nolinkurl{cosineSeven_unrestricted_lower_bound} and \nolinkurl{sigma2_lower_bound_of_pointwise_witness} assume \nolinkurl{CosineSevenFoldingWitness}. &
+  \nolinkurl{CosineSevenFoldingWitness} packages \texttt{h\_mult\_lb}, success factor, and \texttt{h\_batch\_transfer}, proved self-containedly in Sec.~\ref{sec:cosine-seven} via Forster balancing~\cite{forster2002linear}, Bonami $2q$-th moments, and self-bounding concentration (replacing~\cite{demailly2000subadditivity,shiroshita2026effective}); \texttt{verify\_w19\_lane03.py}. \\[2.5pt]
+Theorems~\ref{thm:deg1-reduction}, \ref{thm:trace-inertia} ($Z'_1$, $H_p$) &
+  \emph{Unconditional} (\texttt{CosineSevenAndStructural.lean}): \nolinkurl{deg1_single_slice_recovery}, \nolinkurl{traceForm_sylvester_pos_inertia}, \nolinkurl{traceForm_sylvester_neg_inertia}, \nolinkurl{single_sign_flip_shifts_inertia}. &
+  Cube-root generic ranks and paid $[0,2]\times[0,1]$ contractions in Sec.~\ref{sec:structural-escape}; \texttt{verify\_w20\_lane03.py}. \\[2.5pt]
+Theorem~\ref{thm:b6-quantified} (Slow-window transfer) &
+  \emph{Uncond. / cond.} (\texttt{CosineSevenAndStructural.lean}): \nolinkurl{slowWindow_db_le_K} ($k \ge 73984$) unconditional; \nolinkurl{b6_effective_threshold_82} is a scalar inequality assuming a logarithmic lower threshold on $\ln K$; \nolinkurl{b6_monotone_threshold_transfer_52} is a scalar transfer assuming $1 < K_0$, monotonicity-region, and initial strict numerical comparison hypotheses; \nolinkurl{b6_closing_forces_root_divergence} combines an assumed $r_K$ lower bound and compatible extraction together. &
+  Effective closing threshold $K_{\mathrm{eff}}(D, \alpha)$ requires assumed $r_K$ lower bound and compatible extraction; \texttt{verify\_w19\_lane04.py}, \texttt{verify\_w20\_lane04.py}. \\[2.5pt]
+Theorem~\ref{thm:low-rank-escape} (Escape, $d_{Z_0}^2$) &
+  \emph{Uncond. / cond.} (\texttt{CosineSevenAndStructural.lean}): \nolinkurl{low_rank_escape_abs_sub_le} ($+s$, abstract additive-group lemma assuming subadditivity, negation invariance, and a bound on every summand), \nolinkurl{low_rank_escape_drift_lt_two_pow_neg_26} (scalar decay $E(8192) = -9849/344 < -28$ for $+s$ and $\cos(2\pi/7)$ $-51$), \nolinkurl{translated_minor_escapes_at_rank_s_add_one}, \nolinkurl{untranslated_all_ones_minor_escapes_at_rank_s_add_one} unconditional; \nolinkurl{dZ0_sq_gt_x_div_133} assumes both branch inequalities. &
+  Spectral wire realizations ($+s$ and $+\sqrt{s}$) and unconditional all-$m \ge 2^{8192}$ drift $< 2^{-1194} < 2^{-26}$ (via $+\sqrt{s}$ and the all-$m$ golden-ratio bound of~\cite{shiroshita2026effective}) are proved analytically in Sec.~\ref{sec:structural-escape}, alongside covers and cusp; \texttt{verify\_w19\_lane05.py}, \texttt{verify\_w20\_lane05.py}. \\
+\bottomrule
+\end{tabular}
+\caption{Theorem-by-theorem verification coverage for \texttt{WhPlanarPriceAmanoBreak} (Lean~\texttt{v4.35.0}, Mathlib~\texttt{v4.35.0}, $7{,}249$ lines total including the $3$-line root import file).}
+\label{tab:lean-p2}
+\end{table}
+
+\subsection{Deterministic exact-arithmetic Python verification}
+
+All eight standalone verification scripts under \texttt{scripts/} use only Python's standard library with exact arbitrary-precision integer and \texttt{fractions.Fraction} arithmetic (zero floating-point operations in any decision or certificate inequality). Every script was executed independently under both Python~3.9.6 and Python~3.12.8 (\texttt{-B}), producing exit code~$0$ and byte-identical stdout logs archived in \texttt{data/}. For exact scope accounting, note that in \texttt{verify\_w20\_lane07.py} the displayed $s_{\mathrm{sh}} = 6$ column-norm ($> 1$) and row-$\ell_1$ ($< 2$) intervals are evaluated at $m = 10$ (matching Theorem~\ref{thm:c6-right-shear}(1), whereas the stdout block summary prints \texttt{(all m)} alongside the all-$m$ difference-operator floor $\beta(x_{25}, a_0) > 2.4603$), and in \texttt{verify\_w20\_lane05.py} the scalar decay $E(8192) = -9849/344 < -28$ certifies the $+s$ and $\cos(2\pi/7)$ ($-51$) drift route alongside the analytic $+\sqrt{s}$ golden-ratio all-$m$ bound of Theorem~\ref{thm:low-rank-escape}(1).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.53\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} @{}}
+\toprule
+Script & Scope audited (exact \texttt{int}/\texttt{Fraction}) & Output SHA-256 \\
+\midrule
+\texttt{verify\_w19\_lane07.py} & $U = 28$ all-$k$ upper bound ($+17$), $K K^\top = U I_d$, $m = 61..68$, $T^*$ & \texttt{3d7fc8c8adeb6970} \\
+\texttt{verify\_w20\_lane07.py} & Universal $> 2.31507$ obstruction, $U = 25$ shear, $s_{\mathrm{sh}} = 6$ ($m = 10$ norms, all-$m$ floor), $U = 28$ & \texttt{32412542117a787e} \\
+\texttt{verify\_w19\_lane03.py} & $\cos(2\pi/7)$ unrestricted bound, $-51$ remainder, degree-$1$ blocks & \texttt{27bc6567b17c766f} \\
+\texttt{verify\_w20\_lane03.py} & Trace-form inertia $H_p$, cube-root generic ranks, paid $[0,2]\times[0,1]$ & \texttt{072689a9e34c0209} \\
+\texttt{verify\_w19\_lane04.py} & Sealed $\mathcal{E}^\#_{m,j}$, Laurent obstruction, packing--hitting ($587{,}035$ checks) & \texttt{53263947d3268472} \\
+\texttt{verify\_w20\_lane04.py} & Conditional slow-window transfer thresholds, matched-pole valuation & \texttt{e1a838f4665b049f} \\
+\texttt{verify\_w19\_lane05.py} & Overlapping column covers, equivariant stationarity, singular cusp & \texttt{4a2fc29500d63651} \\
+\texttt{verify\_w20\_lane05.py} & Low-rank escape ($+s$, $-51$ scalar decay $E(8192) = -9849/344$), $(s+1)/(s+2)$, $d_{Z_0}^2 > x/133$ & \texttt{c088d93b6b444a42} \\
+\bottomrule
+\end{tabular}
+\caption{Standalone pure-Python exact-arithmetic verifiers archived in \texttt{scripts/} with deterministic stdout SHA-256 prefixes in \texttt{data/} (verified byte-identically on Python~3.9.6 and Python~3.12.8).}
+\label{tab:python-p2}
+\end{table}
+
+\subsection{Data, code, and formalization availability}
+
+All LaTeX sources (including \nolinkurl{unsrtnat-arxiv.bst}), the complete Lean~4 project (\texttt{lean/}, including \texttt{lakefile.toml}, \texttt{lean-toolchain}, and \texttt{lake-manifest.json}), all eight standalone standard-library Python verifiers (\texttt{scripts/}), their deterministic verification logs (\texttt{data/}), the claim-to-evidence ledger (\texttt{evidence/claims.json}), the archival proof notes (\texttt{docs/}), and a full SHA-256 checksum manifest (\texttt{SHA256SUMS.txt}) are archived in the Zenodo repository accompanying this preprint (linked to Exactory Math Problem \nolinkurl{487b3022-6767-4c0c-bab2-0f8f495890c1}). The Lean~4 library and standalone Python verification suite are also archived publicly on GitHub at commit \nolinkurl{7c7ec550971dd0e57d4c39ede06daec231ac3b2b} (\url{https://github.com/exactory/exactory-math/tree/7c7ec550971dd0e57d4c39ede06daec231ac3b2b/attempts/walsh-hadamard-sign-spectral-price/lean/wh-planar-price-amano-break}). To reproduce the Lean~4 build locally, extract \texttt{sources.zip} (or check out the pinned GitHub commit), enter the Lean project directory, and run \texttt{lake exe cache get \&\& lake build}.

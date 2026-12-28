@@ -1,0 +1,24 @@
+SECTION 2 [constants_and_decay]: OK (checks=27; lambda_lo=3117449009/5000000000, delta_lo=117449009/10000000000 > 1/86, E(8192)=-9849/344 < -28, drift<1/67108864)
+SECTION 3 [escape_and_sharp_cutoff]: OK (checks=184; t_star_H2=1/55, t_star_Xsing=1/43, H4_block_rank=1)
+SECTION 4 [covers_and_stability]: OK (checks=3096; margin_144=4194107/3221226240, margin_133=277981/8925481040, branch2_hist=3075/8385)
+SECTION 5 [second_variation]: OK (checks=99; Q_X0=5/16, Q_Schur=5021/30208, Q_Pi0_L0=69/256, Q_zc_Schur=175/3776, d2_cusp=1/2)
+REJECT [NC1 nongeneric_pair]: poly_vanished_idx_0
+REJECT [NC2 sign_crossing_step]: sign_crossed:sign_violation_at_1_1
+REJECT [NC3 root_hitting_step]: poly_vanished_idx_0
+REJECT [NC4 translated_minor_cutoff]: poly_vanished_idx_0
+REJECT [NC5 cusp_zariski_tangents]: cusp_equation_violated; cusp_sign_domain_violated
+REJECT [NC6 cusp_two_sided_stationarity]: nonzero_first_variation (ip=1/4)
+REJECT [NC7 escaped_gauge_balance]: row_sum_mismatch_1
+REJECT [NC8 overtight_cover_132]: branch2_failed (margin=-65717/2952790720)
+REJECT [NC9 B10_mult_as_additive]: additive_rank_exceeds_budget (rank=8)
+REJECT [NC10 B1_common_child_swap]: no_common_child
+REJECT [NC11 B2_transitive_tiers]: 4/4 blocked (forbidden_tier_Tier(c1)_at_ATG)
+REJECT [NC12 B5_positive_not_walsh]: sign_violation_at_1_1
+REJECT [NC13 B11_slope_jump]: slope_jump_exceeds_tolerance (diff=1/10)
+REJECT [NC14 B12_panel_dual_conflict]: panel_b_violated_0
+REJECT [NC15 overbudget_rank_exponent]: exceeds_or_equals_lambda_over_2
+REJECT [NC16 B4_unit_square_folding]: folding_subadditivity_violated (lhs=4 > rhs=2)
+REJECT [NC17 untranslated_H4_minor_cutoff]: minor_vanished
+REJECT [NC18 B6_no_rank_collapse]: additive_rank_exceeds_budget (rank=8)
+NEGATIVE CONTROLS: OK (18/18 mutated fixtures rejected at intended predicates)
+ALL W20-05 EXACT CHECKS VERIFIED (exact_positive_checks=3406, negative_controls_rejected=18/18, floats_used=0)

@@ -1,0 +1,61 @@
+W20-07 EXACT PURE-STDLIB VERIFICATION REPORT (REV 3, ZERO FLOATS)
+====================================================================
+[1] Constants & U=28 Slope:
+    pi       = [3.141592653589, 3.141592653590]
+    ln(2)    = [0.693147180559, 0.693147180560]
+    Q_28     = [5.474178435810, 5.474178435811]
+    x_28     = [2.452642461422, 2.452642461423]
+    beta_28  = [2.315141644339, 2.315141644340] < 2315141645/10^9 : OK
+    logcoef  = [3.035533905932, 3.035533905933]
+[2] K_28 Recurrence, Kernels, Poisson, Signed Phase & Spans:
+    m=1 signed phase & shift average (256 pairs) : OK
+    m=2 nontrivial mu(s) = [0.944518109062, 0.944518109063] | shift avg = [0.944518109062, 0.944518109063] : OK
+    L1_stat  = [0.352529596192, 0.352529596193]
+    a_cap    = [0.276876097392, 0.276876097393] < 28/100 : OK
+    e_cap    = [0.309895419052, 0.309895419053] < 31/100 : OK
+    R_1..R_6 = [1, 9, 38, 278, 1147, 8339] : OK
+[3] Exact P_10 Angle Polynomial Upper Bound on [0, a_cap]:
+    c9       = 71/11340 > 0
+    margin/u^9 >= [0.0043160786, 0.0043160787] > 0 : OK
+[4] Stationary 4-State Edge Laws & All-m Finite Pressure:
+    Law 1 p  = [0.029887029592, 0.029887029593] < 2988703/10^8 : OK
+    Law 2 EY = [0.029879032432, 0.029879032433]
+    Law 2 p  = [0.029887020647, 0.029887020648] < 29887021/10^9 : OK
+    Law 2 dob(P^2) = [0.008282023750, 0.008282023751] < 1/100 : OK
+    m=1..6 max excess <= [-0.1156843268, -0.1156843267] < 0 : OK
+    m>=7 uniform excess = [-0.0404760235, -0.0404760234] < 0 : OK
+[5] Repaired Period-12 Variance-Entropy Binning & Common Shift Lists:
+    mL=3 min L0/m*gap = [5.9730736816, 5.9730736817] > 8 ln 2 : OK
+    mL=4 min L0/m*gap = [6.9180671125, 6.9180671126] > 8 ln 2 : OK
+    Var(Y)/m bound    = [1.2581263648, 1.2581263649] < 2 : OK
+    Var(ceil 2Y)/m    = [7.5258301036, 7.5258301037] < 9 : OK
+[6] 4D Radial Rank-M_1 Signing Matrix & Uniform All-Size < 17:
+    Radial + coset/shift matrix entries checked = 48 + 256 : OK
+    Single-hub padding max rem (1<=k<=21) <= [0.0990719180, 0.0990719181] < 17 : OK
+    All-m rem (k>=22, worst Delta=21) <= [16.2961213765, 16.2961213766] < 17 : OK
+[7] Section 7.3 Broad Universal Obstruction beta(x, p) > 231507/100000:
+    a'               = [0.896095335562, 0.896095335563]
+    h_0              = [0.000103972077, 0.000103972078]
+    d>=1/2 deriv hi  = [-0.059005609705, -0.059005609704] < 0 : OK
+    d>=1/2 margin    = [0.013780706989, 0.013780706990] > 1/100000 : OK
+    d<=1/2 const mgn = [0.034220037122, 0.034220037123] > 1/100000 : OK
+    d_*^2            = [0.033058196813, 0.033058196814]
+    d<=1/2 quad mgn  = [0.000013261695, 0.000013261696] > 13/10^6 > 1/100000 : OK
+    Gram d_i^2       = ['13/25', '166/325', '49/166'] : OK
+    Comp minor (det B=0): max|minor| = 1 , sum|A_minors| = 3 : OK
+    Correlated Q (det branch): E||Rs||^2 = 131/100 >= 431/500 : OK
+    Orthogonal frame sequences (all d, U >= 1): 121 < 125 | O(2) U=1 m=4 (u_0!=I_2) maxCol^2 = [0.5835921350, 0.5835921351] < 1 : OK
+[8] Section 7.4 Non-Alternating U=25 Alternating-(6,5) Shear Witness:
+    superdiagonal    = [6, 5, 6, 5, 6, 5, 6, 5, 6]
+    m=10 max col^2   = [0.0756044628, 0.0756044629] <= 1 : OK
+    univ col norm    = [0.3997248016, 0.3997248017] < 1 : OK
+    univ row L1      = [0.5689011157, 0.5689011158] < 2 : OK
+[9] Section 7.4 Outside Search Beyond Alternating K K^T = U I_d:
+    P=2 (5,6) m=10   : x = [2.4992945249, 2.4992945250] | maxCol^2 = [0.0385528903, 0.0385528904] < 1, L1 = [0.2625839412, 0.2625839413] < 2 (finite witness)
+    P=3 (5,5,6) m=12 : x = [2.4583639278, 2.4583639279] | maxCol^2 = [0.0385006182, 0.0385006183] < 1, L1 = [0.2674408512, 0.2674408513] < 2 (finite witness)
+    2x2 tri(5,6) m=8 : maxCol^2 = [0.0385528903, 0.0385528904] < 1, L1 = [0.3190600682, 0.3190600683] < 2 (finite witness)
+    2x2 sym(5,5) m=8 : maxCol^2 = [0.0442256422, 0.0442256423] < 1, L1 = [0.3909482130, 0.3909482131] < 2 (finite witness)
+    U=25 c=6 (all m) : maxCol^2 = [1.4236812878, 1.4236812879] > 1 (escapes H1), L1 = [1.3998800473, 1.3998800474] < 2, beta_lb = [2.4603535883, 2.4603535884] > 24/10 : OK
+[10] Non-Hardcoded Negative Controls Rejected: 5 / 5 : OK
+====================================================================
+ALL W20-07 REV 3 EXACT CHECKS OK.

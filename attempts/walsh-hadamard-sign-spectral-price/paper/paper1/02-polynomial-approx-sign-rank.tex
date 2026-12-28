@@ -1,0 +1,787 @@
+\section{Unconditional Polynomial Superlinear Approximate Sign-Rank}
+\label{sec:poly-approx}
+
+In this section we prove our main unconditional polynomial superlinear lower bound on the approximate sign-rank $r_K = \operatorname{rk}_{\pm, 0.01}(H_K)$ of the $N \times N$ Sylvester Walsh--Hadamard matrix $H_K(x, y) = (-1)^{\langle x, y \rangle}$ ($N = 2^K$), together with four companion results delimiting its scope and proof barriers.
+
+\begin{theorem}[Unconditional polynomial superlinear approximate sign-rank]
+\label{thm:poly-approx-main}
+Let $K \ge 1$ be an integer, $N = 2^K$, and $r_K = \operatorname{rk}_{\pm, 0.01}(H_K)$ be the minimum real rank of a matrix $X \in \mathbb{R}^{N \times N}$ satisfying $H_K(x, y) X(x, y) \le 0$ on at most $N^2 / 100$ entries.
+\begin{enumerate}
+  \item For every real number $C \ge 10^{10}$ and every integer $K \ge 10^{400} C^{52} (\ln C)^5$,
+  \begin{equation}
+  \label{eq:poly-approx-CK}
+    r_K \;>\; C K.
+  \end{equation}
+  \item Consequently, for every integer $K \ge 10^{30000}$,
+  \begin{equation}
+  \label{eq:poly-approx-explicit}
+    r_K \;>\; 10^{-8} \frac{K^{1 + 1/52}}{(\ln K)^{5/52}} \;>\; K^{1 + 1/53}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:poly-approx-main} establishes the first unconditional superlinear power $(\log_2 N)^{1 + 1/53}$ of $\log_2 N$ in the uniform-cell $0.01$-approximate sign-rank model for $H_K$ (equivalently, polynomial superlinear in bit-length $K$, improving on the linear $\Omega(K) = \Omega(\log_2 N)$ polylogarithmic bound of \cite{shiroshita2026approximate}), breaking the $\Theta(K/\varepsilon)$ scalar second-moment relaxation barrier established in \cite{shiroshita2026approximate} and transferring directly to the stronger distributional approximate sign-rank model of Chornomaz, Moran, and Waknine \cite{chornomaz2025reductions} and Bindua, Hatami, Karimi, and Robere \cite{bindua2026lower} under compatible strict-sign conventions, while Problem~1.11 of \cite{bindua2026lower} (a polynomial $N^{\Omega(1)} = 2^{\Omega(K)}$ lower bound in side length $N$) remains open. Subsections~\ref{subsec:base-frame} through~\ref{subsec:proof-main} give a complete self-contained proof of Theorem~\ref{thm:poly-approx-main}. Subsections~\ref{subsec:parametric-barrier} through~\ref{subsec:tail-floor} prove the matching parametric barrier of the joint-optimization charge system (Theorem~\ref{thm:parametric-barrier}) alongside the eight-row pooled exponent ledger, the unconditional refutation of the universal circuit-availability premise (Proposition~\ref{prop:premise-p-disproof}), the shifted de la Vall\'ee Poussin monomial Walsh barrier (Theorem~\ref{thm:dvp-barrier}), and the unconditional quantitative singular-value tail floor under arbitrary positive scalings (Theorem~\ref{thm:tail-floor}).
+
+\subsection{Variational laws, isotropic frame, and weighted deviations}
+\label{subsec:base-frame}
+
+\begin{lemma}[Base frame, R\'enyi variational laws, and exact deviation split]
+\label{lem:base-frame}
+Fix any real number $C \ge 10^{10}$ and any integer $K \ge K_0 := 10^{400} C^{52} (\ln C)^5$. Assume for contradiction that a real $N \times N$ matrix $X$ ($N = 2^K$) of integer rank $r$ with $1 \le r \le C K$ satisfies $\operatorname{err}_{\pm}(H_K, X) \le N^2 / 100$. Put $b_0 = 49 / 50$, $\eta = K^{-1/2}$, $\lambda = 1 / K$, $L_0 = \lambda(1 + \eta)$, $w = L_0 / \eta = K^{-1/2} + K^{-1} \le 2 K^{-1/2}$, $M = 10 C$, $\eta_0 = K^{-1/4}$, $k_{\max} = 4100 M^2 = 410{,}000 C^2$, and $e_{\mathrm{dev}} := w / (1 - w) + \eta_0(1 + M)$. Then there exist:
+\begin{itemize}
+  \item a zero-free sign matrix $W \in \{-1, +1\}^{N \times N}$ with agreement matrix $S = H_K \odot W$ satisfying $\mathbb{E}_{\mathrm{unif}}[S] \ge b_0$;
+  \item probability laws $p, q$ on $\mathbb{F}_2^K$ with mean agreement $A := \mathbb{E}_{pq}[S] \in [b_0, 1]$, marginals $m_x := \mathbb{E}_q[S_{xy}] / A$ and $n_y := \mathbb{E}_p[S_{xy}] / A$ on $\operatorname{supp}(p), \operatorname{supp}(q)$ obeying $1 - w \le m_x, n_y \le 1 / b_0$, tilted laws $\alpha_x = p_x m_x$ and $\beta_y = q_y n_y$, and tilt constant $M_0 := 1 + (1/b_0 - 1)/w \le K$;
+  \item unit vectors $c_x, d_y \in \mathbb{R}^r$ ($x, y \in \mathbb{F}_2^K$) such that every $r$ rows $c_x$ and every $r$ columns $d_y$ are linearly independent, $W_{xy} = \operatorname{sgn}(c_x^\top d_y)$ strictly everywhere, and $r \mathbb{E}_\alpha[c_x c_x^\top] = I_r$;
+  \item symmetric trace-zero recovery matrices $B_y := I_r - \frac{r}{A n_y} \mathbb{E}_p[S_{xy} c_x c_x^\top]$ ($y \in \operatorname{supp}(q)$), a bad-frequency set $D_{\mathrm{bad}} \subseteq \mathbb{F}_2^K$ containing $0$, and a good-singles set $Y := \{y \in \operatorname{supp}(q) : y \notin D_{\mathrm{bad}},\ |n_y - 1| \le \eta_0,\ \|B_y\|_F \le M\}$;
+\end{itemize}
+such that the following properties hold simultaneously, where $d\mu_v(x) := r (c_x^\top v)^2 dp(x)$ for $v \in \mathbb{R}^r$ and $d\mu_F(x) := r \|P_F c_x\|^2 dp(x)$ for any subspace $F \subseteq \mathbb{R}^r$:
+\begin{enumerate}
+  \item \emph{Mass, isotropy, and rank bounds:} $\ln(N \max p \max q) \le -K / 2$, $\max p, \max q \le e^{-K/2}$,
+  \begin{equation}
+  \label{eq:mu-v-bounds}
+    b_0 \|v\|^2 \;\le\; \mu_v(\mathrm{all}) \;\le\; \frac{\|v\|^2}{1 - w}, \qquad \frac{K}{2} \;\le\; r \;\le\; C K,
+  \end{equation}
+  and $d\mu_v \le \|v\|^2 d\mu_F$ pointwise for every $v \in F$, with $\mu_F(\mathrm{all}) \le (\dim F)/(1 - w) \le 2 \dim F$.
+  \item \emph{Good singles and Walsh tails:} $q(Y) > 1/2$, $q(z + D_{\mathrm{bad}}) \le e^{-2K/5}$ for every $z \in \mathbb{F}_2^K$, every $z \notin D_{\mathrm{bad}}$ satisfies $\|\mathbb{E}_p[H_K(x, z) c_x^{\otimes j}]\|_F \le e^{-K/100}$ for $j = 0, 1, 2$, and for every $y \in Y$ and every unit vector $w_0 \in \mathbb{R}^r$,
+  \begin{equation}
+  \label{eq:walsh-good-single}
+    r \bigl|\mathbb{E}_p\bigl[H_K(x, y) (c_x^\top w_0)|c_x^\top w_0|\bigr]\bigr| \;\le\; \frac{5 \cdot 10^6 C}{K}.
+  \end{equation}
+  \item \emph{Weighted deviations and monochromatic row inequality:} for any nonempty $Q \subseteq \operatorname{supp}(q)$ with $\rho = q(Q) > 0$, $s_Q(x) := \mathbb{E}_{q|Q}[S_{xy}]$, $B_Q := \mathbb{E}_{q|Q}[B_y]$, and any unit $v \in \mathbb{R}^r$,
+  \begin{equation}
+  \label{eq:dev-plus}
+    \int (s_Q - A)_+ \, d\mu_v \;\le\; D_+(\rho) \;:=\; \frac{2\lambda \ln M_0 / \eta + \lambda \ln(r/\rho)}{1 - w} + \frac{\lambda}{e},
+  \end{equation}
+  and if $Q \subseteq Y$, then
+  \begin{equation}
+  \label{eq:dev-minus}
+    \int (A - s_Q)_+ \, d\mu_v \;\le\; D_+(\rho) + A v^\top B_Q v + A e_{\mathrm{dev}}.
+  \end{equation}
+  Moreover, for any $g$ sampled labels in $Q$ with empirical agreement mean $\widehat{s}_Q$, Walsh mean $\overline{H}_Q$, and monochromatic event $E_Q$ that all $g$ sampled signs $W_{xy}$ coincide, we have $|\widehat{s}_Q| = |\overline{H}_Q|$ on $E_Q$, hence pointwise on $E_Q$,
+  \begin{equation}
+  \label{eq:mono-row}
+    A \;\le\; (A - s_Q)_+ + |\widehat{s}_Q - s_Q| + |\overline{H}_Q|.
+  \end{equation}
+  \item \emph{Exact $D_+$ decomposition and uniform tail bounds:} for every nonempty $Q \subseteq Y$,
+  \begin{equation}
+  \label{eq:Dplus-decomp}
+    D_+(q(Q)) \;=\; D_+(q(Y)) + \frac{\ln(q(Y) / q(Q))}{K(1 - w)},
+  \end{equation}
+  and
+  \begin{equation}
+  \label{eq:Dplus-edev-bounds}
+    D_+(q(Y)) \;\le\; \frac{1}{10^{100} C^{24} k_{\max}}, \qquad e_{\mathrm{dev}} \;\le\; \frac{1}{10^{90} C^{10} k_{\max}} \;<\; \frac{1}{10^5 k_{\max}}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $C \ge 10^{10}$ and $\ln 10 > 23/10$, we have $\ln C \ge 10 \ln 10 > 23$, $(\ln C)^5 > 23^5 = 6{,}436{,}343$, and $K \ge K_0 > 6 \cdot 10^{926} > 10^{926}$. Because $C < K^{1/52}$, we have $r \le C K < K^2 < 2^K = N$.
+
+\emph{Step 1: Zero-free perturbation and general position.} Factor $X = U V^\top$ with $U, V \in \mathbb{R}^{N \times r}$. Every strict agreement $H_K(x, y) (U_x^\top V_y) > 0$ persists on a sufficiently small open neighborhood of $(U, V)$ in $\mathbb{R}^{N \times r} \times \mathbb{R}^{N \times r}$. Because $N > r$, each inner product $U_x^\top V_y$ and each $r \times r$ minor of $U$ or $V$ is a nonzero polynomial in the entries of $(U, V)$ (witnessed individually by placing an $r \times r$ identity block on any chosen $r$ rows or columns). The product of all $N^2 + 2\binom{N}{r}$ factors is a nonzero polynomial, so its zero locus has empty interior. Choosing perturbed $(U, V)$ inside the strict-agreement neighborhood outside this zero locus yields strictly nonzero scores $U_x^\top V_y$ with every $r$ rows of $U$ and every $r$ rows of $V$ linearly independent. Put $W_{xy} = \operatorname{sgn}(U_x^\top V_y) \in \{-1, +1\}$ and $S = H_K \odot W$; then $\mathbb{E}_{\mathrm{unif}}[S] \ge 1 - 2/100 = b_0$. This single zero-free matrix $W$ remains fixed throughout the proof.
+
+\emph{Step 2: R\'enyi-tilted variational laws.} For probability laws $p$ and $q$ on $\mathbb{F}_2^K$, write $P_0(p) := \sum_x p_x (N p_x)^\eta$, $P_0(q) := \sum_y q_y (N q_y)^\eta$, and $A := \mathbb{E}_{pq}[S]$. Maximize $A / (P_0(p) P_0(q))^{\lambda / \eta}$ over the compact product of simplices. By Jensen's inequality on $t \mapsto t^{1+\eta}$, $P_0(p), P_0(q) \ge 1$. Comparing with uniform laws yields $b_0 \le A \le 1$ and $\ln(P_0(p) P_0(q)) \le (\eta / \lambda) \ln(1 / b_0) = K^{1/2} \ln(50/49)$.
+
+On $\operatorname{supp}(p)$ and $\operatorname{supp}(q)$, define $\pi_x = p_x (N p_x)^\eta / P_0(p)$, $\rho_y = q_y (N q_y)^\eta / P_0(q)$, $m_x = \mathbb{E}_q[S_{xy}] / A$, $n_y = \mathbb{E}_p[S_{xy}] / A$, $\alpha_x = p_x m_x$, and $\beta_y = q_y n_y$. Since $w / (1 + \eta) = \lambda / \eta$, the positive degree-$1$ homogeneous functional
+\[
+  F(z) \;:=\; \Bigl(\sum_x z_x\Bigr)^{1 - w} \Bigl(N^\eta \sum_x z_x^{1 + \eta}\Bigr)^{w / (1 + \eta)}
+\]
+satisfies $F(p) = P_0(p)^{\lambda / \eta}$ on probability laws, so the unnormalized ratio $\bigl(\sum_{x, y} u_x v_y S_{xy}\bigr) / (F(u) F(v))$ is positive homogeneous of degree~$0$ in each nonnegative nonzero vector $u, v$ and is maximized at $(p, q)$. For arbitrary $f$ on $\operatorname{supp}(p)$ and $g$ on $\operatorname{supp}(q)$, put $p(t)_x := p_x(1 + t f_x)$ and $q(s)_y := q_y(1 + s g_y)$ (which need not sum to~$1$). Expanding
+\[
+  \ln\frac{F(p(t))}{F(p)} \;=\; (1 - w) \ln(1 + t \mathbb{E}_p[f]) + \frac{w}{1 + \eta} \ln \mathbb{E}_\pi[(1 + t f)^{1 + \eta}]
+\]
+through order $t^2$ and using $w \eta = L_0$ gives
+\[
+  \left.\frac{d}{dt}\frac{F(p(t))}{F(p)}\right|_{t=0} = (1 - w)\mathbb{E}_p[f] + w \mathbb{E}_\pi[f], \qquad
+  \left.\frac{d^2}{dt^2}\frac{F(p(t))}{F(p)}\right|_{t=0} = L_0 \operatorname{Var}_\pi(f) - w(1 - w)(\mathbb{E}_\pi[f] - \mathbb{E}_p[f])^2.
+\]
+The function $\mathcal{H}(t, s) := \frac{F(p(t))}{F(p)} \frac{F(q(s))}{F(q)} - \frac{1}{A}\sum_{x, y} p(t)_x q(s)_y S_{xy}$ has a local minimum at $(0, 0)$. First-order stationarity yields $m_x = 1 - w + w \pi_x / p_x$ and $n_y = 1 - w + w \rho_y / q_y$. Hence $1 - w \le m_x, n_y \le 1 / b_0$, $\mathbb{E}_p|m_x - 1| \le 2 w$, $\mathbb{E}_q|n_y - 1| \le 2 w$, and $\alpha, \beta$ are strictly positive probability laws on $\operatorname{supp}(p), \operatorname{supp}(q)$. Positive semidefiniteness of the $2 \times 2$ Hessian of $\mathcal{H}$ at $(0, 0)$ (whose diagonal entries are at most $L_0 \mathbb{E}_\pi[f^2]$ and $L_0 \mathbb{E}_\rho[g^2]$ and whose off-diagonal entry is $\mathbb{E}_{pq}[(m_x n_y - S_{xy}/A) f_x g_y]$) yields
+\begin{equation}
+\label{eq:D0-contraction}
+  \bigl|\mathbb{E}_{pq}\bigl[(m_x n_y - S_{xy} / A) f_x g_y\bigr]\bigr| \;\le\; L_0 \sqrt{\mathbb{E}_\pi[f^2] \mathbb{E}_\rho[g^2]}.
+\end{equation}
+Equivalently, the matrix $D_0(x, y) := \frac{p_x q_y}{\sqrt{\pi_x \rho_y}} (m_x n_y - S_{xy} / A)$ on $\operatorname{supp}(p) \times \operatorname{supp}(q)$ obeys $\|D_0\|_{\mathrm{op}} \le L_0$.
+
+From $m_x, n_y \le 1 / b_0$, we obtain $\pi_x / p_x \le M_0$ and $\rho_y / q_y \le M_0$, where $M_0 := 1 + (1/b_0 - 1)/w \le K$. Multiplying at maximizing atoms gives $(N \max p)^\eta (N \max q)^\eta \le M_0^2 P_0(p) P_0(q)$, so
+\[
+  \ln(N \max p \max q) \;\le\; -K\bigl(\ln 2 - \ln(50/49)\bigr) + 2 K^{1/2} \ln K \;\le\; -\frac{K}{2},
+\]
+using $\ln 2 > 2/3$, $\ln(50/49) < 1/49$ (hence $\ln 2 - \ln(50/49) > 6/10$), and $\ln K \le K^{1/10}$ for $K \ge 10^{100}$ (since $K^{1/10} / \ln K$ increases for $\ln K > 10$ and $10^{10} > 100 \ln 10$), which yields $2 K^{1/2} \ln K \le 2 K^{3/5} < K/10$. Since $\max p, \max q \ge 1/N$, both $\max p \le e^{-K/2}$ and $\max q \le e^{-K/2}$.
+
+\emph{Step 3: Weighted Forster balancing and recovery matrices.} Since $\max \alpha \le \max p / b_0 < 1 / K^2 < 1/r$, we prove a weighted extension of Forster's radial-isotropic balancing \cite{forster2002linear} by minimizing $\Phi_{\mathrm{iso}}(G) := \sum_x \alpha_x \ln(U_x^\top G U_x)$ over symmetric positive definite $G \in \mathbb{R}^{r \times r}$ with $\det G = 1$. To verify coercivity, let $G_n \succ 0$ ($\det G_n = 1$) have eigenvalues $e^{\ell_1^{(n)}} \ge \dots \ge e^{\ell_r^{(n)}}$ ($\sum_i \ell_i^{(n)} = 0$) with $\ell_1^{(n)} - \ell_r^{(n)} \to +\infty$, and pass to a subsequence whose orthonormal eigenbasis converges to $(e_1, \dots, e_r)$. For each row $x$, let $j_x \in \{1, \dots, r\}$ be the least index with $e_{j_x}^\top U_x \ne 0$. Then $\ln(U_x^\top G_n U_x) \ge \ell_{j_x}^{(n)} - O(1)$ uniformly over $x \in \mathbb{F}_2^K$, and summation by parts yields
+\[
+  \Phi_{\mathrm{iso}}(G_n) \;\ge\; \sum_{i=1}^{r-1} \bigl(\ell_i^{(n)} - \ell_{i+1}^{(n)}\bigr)\bigl(\Pr_\alpha(j_x \le i) - i / r\bigr) - O(1).
+\]
+Every row with $j_x > i$ lies in the $(r - i)$-dimensional subspace $\operatorname{span}(e_{i+1}, \dots, e_r)$, which contains at most $r - i$ rows by general position of $U$. Thus $\Pr_\alpha(j_x > i) \le (r - i) \max \alpha < (r - i) / r$, so each bracket $\Pr_\alpha(j_x \le i) - i/r$ is bounded below by a positive constant $c_0 > 0$, forcing $\Phi_{\mathrm{iso}}(G_n) \ge c_0 (\ell_1^{(n)} - \ell_r^{(n)}) - O(1) \to +\infty$. A global minimizer $G_*$ therefore exists. Varying along $G_*^{1/2} \exp(t R) G_*^{1/2}$ for traceless symmetric $R$ yields unit vectors $c_x = G_*^{1/2} U_x / \|G_*^{1/2} U_x\|$ and $d_y = G_*^{-1/2} V_y / \|G_*^{-1/2} V_y\|$ with $W_{xy} = \operatorname{sgn}(c_x^\top d_y)$ strictly, $r \mathbb{E}_\alpha[c_x c_x^\top] = I_r$, and general position preserved on both sides.
+
+Since $1 - w \le m_x \le 1/b_0$ and $r \mathbb{E}_\alpha[(c_x^\top v)^2] = \|v\|^2$, the bounds on $\mu_v(\mathrm{all})$ in \eqref{eq:mu-v-bounds} follow immediately, as do $d\mu_v \le \|v\|^2 d\mu_F$ for $v \in F$ and $\mu_F(\mathrm{all}) \le (\dim F)/(1 - w) \le 2 \dim F$. Define $B_y := I_r - \frac{r}{A n_y} \mathbb{E}_p[S_{xy} c_x c_x^\top]$; then $B_y$ is symmetric and $\operatorname{tr}(B_y) = r - \frac{r}{A n_y}\mathbb{E}_p[S_{xy} \|c_x\|^2] = 0$. Contracting $D_0^\top$ with the matrix $\widetilde{U}$ having rows $\sqrt{\pi_x} \operatorname{vec}(c_x c_x^\top)$ (which satisfies $\|\widetilde{U}\|_F^2 = \sum_x \pi_x \|c_x\|^4 = 1$) gives $(D_0^\top \widetilde{U})_y = \frac{\beta_y}{r \sqrt{\rho_y}} \operatorname{vec}(B_y)$, hence $\sum_y (\beta_y^2 / \rho_y) \|B_y\|_F^2 \le (r L_0)^2$. By Cauchy--Schwarz, $\mathbb{E}_\beta[\|B_y\|_F] \le r L_0 \le C(1 + K^{-1/2})$.
+
+\emph{Step 4: Chebyshev approximation of $t|t|$, rank floor, and good singles.} Let $g(t) = t |t|$ on $[-1, 1]$. For $t = \cos\theta$, $g(\cos\theta)$ is even and satisfies $g(\cos(\pi - \theta)) = -g(\cos\theta)$, so all even Chebyshev coefficients vanish. For every odd integer $j \ge 1$,
+\begin{align}
+  c_j &\;=\; \frac{4}{\pi} \int_0^{\pi/2} \cos^2(\theta) \cos(j \theta) \, d\theta
+      \;=\; \frac{4}{\pi} \int_0^{\pi/2} \Bigl(\frac{1}{2}\cos(j\theta) + \frac{1}{4}\cos((j-2)\theta) + \frac{1}{4}\cos((j+2)\theta)\Bigr) d\theta \nonumber \\
+      &\;=\; -\frac{8}{\pi} \frac{\sin(j \pi / 2)}{j(j^2 - 4)}. \label{eq:cheb-coeffs}
+\end{align}
+For odd $j \ge 3$, the exact telescoping identity $\frac{8}{j(j^2 - 4)} = \bigl(\frac{1}{j-2} - \frac{1}{j}\bigr) - \bigl(\frac{1}{j} - \frac{1}{j+2}\bigr)$ gives $\sum_{j \ge 1, \text{ odd}} |c_j| = \frac{8}{3\pi} + \frac{2}{3\pi} = \frac{10}{3\pi} < 1 + \sqrt{2} =: \rho_0 < 3$. Let $d_{\mathrm{ch}}$ be the largest odd integer at most $K / 1000$ (so $d_{\mathrm{ch}} \ge K / 2000$). Truncating the Chebyshev expansion at degree $d_{\mathrm{ch}}$ gives a polynomial $p_{d_{\mathrm{ch}}}(t) = \sum_{j \le d_{\mathrm{ch}}, \text{ odd}} c_j T_j(t)$ with uniform error on $[-1, 1]$ at most
+\[
+  \sum_{j \ge d_{\mathrm{ch}} + 2, \text{ odd}} |c_j| \;=\; \frac{2}{\pi d_{\mathrm{ch}}(d_{\mathrm{ch}} + 2)} \;\le\; \frac{8 \cdot 10^6}{\pi K^2} \;<\; \frac{4 \cdot 10^6}{K^2}.
+\]
+By $T_{j+1}(t) = 2 t T_j(t) - T_{j-1}(t)$ and $2\rho_0 + 1 = \rho_0^2$, induction bounds the sum of absolute monomial coefficients of $T_j$ by $\rho_0^j$, so the monomial $\ell_1$-norm of $p_{d_{\mathrm{ch}}}$ is at most $\frac{10}{3\pi}\rho_0^{d_{\mathrm{ch}}} < \rho_0^{d_{\mathrm{ch}}+1}$.
+
+For every $j \ge 0$ and score $t_{xy} = c_x^\top d_y$, let $U^{(j)}, V^{(j)} \in \mathbb{R}^{N \times r^j}$ have rows $p_x c_x^{\otimes j}$ and $q_y d_y^{\otimes j}$. Using exact Walsh orthogonality $H_K^\top H_K = N I_N$ and Cauchy--Schwarz gives
+\[
+  \bigl|\mathbb{E}_{pq}[H_K t^j]\bigr| \;=\; \bigl|\langle U^{(j)}, H_K V^{(j)} \rangle_F\bigr| \;\le\; \|U^{(j)}\|_F \|H_K V^{(j)}\|_F \;\le\; \sqrt{N \max p \max q} \;\le\; e^{-K/4}.
+\]
+Because $S_{xy} t_{xy}^2 = H_K(x, y) g(t_{xy})$ and $(d_{\mathrm{ch}} + 1)\ln 3 < K/500$, we obtain $|\mathbb{E}_{pq}[S t^2]| \le \rho_0^{d_{\mathrm{ch}}+1} e^{-K/4} + 4 \cdot 10^6 / K^2 \le 5 \cdot 10^6 / K^2$. Contracting $D_0$ with $\sqrt{\pi_x} c_x c_x^\top$ and $\sqrt{\rho_y} d_y d_y^\top$ yields $\frac{1}{r} - \frac{1}{A}\mathbb{E}_{pq}[S t^2] \le L_0$, hence $\frac{1}{r} \le L_0 + \frac{5 \cdot 10^6}{b_0 K^2} \le \frac{2}{K}$, establishing the rank floor $r \ge K / 2$ in \eqref{eq:mu-v-bounds}.
+
+Call a frequency $z \in \mathbb{F}_2^K$ good if $\|\mathbb{E}_p[H_K(x, z) c_x^{\otimes j}]\|_F \le e^{-K/100}$ for every $0 \le j \le d_{\mathrm{ch}}$ (with $c_x^{\otimes 0} = 1$), and let $D_{\mathrm{bad}}$ be the complement (so $0 \in D_{\mathrm{bad}}$). By Walsh Parseval at each degree $j$, $\sum_z \|\mathbb{E}_p[H_K(x, z) c_x^{\otimes j}]\|_F^2 = N \sum_x p_x^2 \le N \max p$, so $|D_{\mathrm{bad}}| \le (d_{\mathrm{ch}} + 1) e^{K/50} N \max p$. Hence for every translate $z \in \mathbb{F}_2^K$,
+\[
+  q(z + D_{\mathrm{bad}}) \;\le\; |D_{\mathrm{bad}}| \max q \;\le\; (d_{\mathrm{ch}} + 1) e^{K/50} N \max p \max q \;\le\; e^{-2K/5}.
+\]
+The $q$-mass excluded from $Y$ is at most $e^{-2K/5} + 2w/\eta_0 + \frac{r L_0}{(1 - w) M} < e^{-2K/5} + 4 K^{-1/4} + \frac{1 + K^{-1/2}}{10(1 - 2 K^{-1/2})} < 1/2$, so $q(Y) > 1/2$. For every $y \in Y$ and unit $w_0 \in \mathbb{R}^r$, contracting $\mathbb{E}_p[H_K(x, y) c_x^{\otimes j}]$ with $w_0^{\otimes j}$ gives $|\mathbb{E}_p[H_K(x, y)(c_x^\top w_0)^j]| \le e^{-K/100}$ for $0 \le j \le d_{\mathrm{ch}}$, so $r |\mathbb{E}_p[H_K(x, y) g(c_x^\top w_0)]| \le r(\rho_0^{d_{\mathrm{ch}}+1} e^{-K/100} + 4 \cdot 10^6 / K^2) \le 5 \cdot 10^6 C / K$, proving \eqref{eq:walsh-good-single}.
+
+\emph{Step 5: Weighted deviations and uniform tail bounds.} For any probability law $p' \le D p$ and $q' = q|_Q$ ($\rho = q(Q) > 0$), averaging the tilt bounds gives $P_0(p') / P_0(p) \le D^\eta M_0$ and $P_0(q') / P_0(q) \le \rho^{-\eta} M_0$. By variational optimality of $(p, q)$, $A' := \mathbb{E}_{p' q'}[S] \le A e^{\alpha_0}$ with $\alpha_0 := 2\lambda (\ln M_0)/\eta + \lambda \ln(D/\rho) \ge 0$. If $A' > 0$, then $A' - A \le A'(1 - e^{-\alpha_0}) \le \alpha_0$; if $A' \le 0$, $A' - A \le 0 \le \alpha_0$. Set $z = \mu_v(\{s_Q > A\})$. If $z = 0$, \eqref{eq:dev-plus} holds trivially; otherwise apply this bound to $p' = \mu_v|_{\{s_Q > A\}} / z$ (density $D \le r/z$), multiply by $z \le 1/(1 - w)$, and use $z \ln(1/z) \le 1/e$ to obtain \eqref{eq:dev-plus}. When $Q \subseteq Y$,
+\[
+  \int s_Q \, d\mu_v \;=\; A \mathbb{E}_{q|Q}\bigl[n_y(1 - v^\top B_y v)\bigr] \;\ge\; A(1 - v^\top B_Q v) - A \eta_0 (1 + M).
+\]
+Subtracting this from $A \mu_v(\mathrm{all}) \le A + A w/(1 - w)$ and adding \eqref{eq:dev-plus} yields \eqref{eq:dev-minus}. On $E_Q$, $S_{xy} = H_K(x, y) W_{xy}$ has constant $W$-sign across all $g$ test labels, so $|\widehat{s}_Q| = |\overline{H}_Q|$ and \eqref{eq:mono-row} follows by the triangle inequality.
+
+Writing $\ln(r / q(Q)) = \ln(r / q(Y)) + \ln(q(Y) / q(Q))$ gives \eqref{eq:Dplus-decomp} identically. Finally, since $q(Y) > 1/2$, $r \le C K < K^2 / 2$, $M_0 \le K$, and $1/(1 - w) < 2$, we have $D_+(q(Y)) < 5 K^{-1/2} \ln K$. Because $K^{-1/2} \ln K$ is strictly decreasing for $K \ge 8$, $10^{400} = (10^{10})^{40} \le C^{40}$, and $(\ln C)^5 < C^5$, we have $K_0 < C^{97}$ and $\ln K_0 < 97 \ln C$. Therefore
+\[
+  k_{\max} D_+(q(Y)) \;<\; (410{,}000 C^2) \frac{5 \cdot 97 \ln C}{10^{200} C^{26} (\ln C)^{5/2}} \;<\; \frac{2 \cdot 10^8}{10^{200} C^{24}} \;<\; \frac{1}{10^{100} C^{24}}.
+\]
+Similarly, $\eta_0 = K^{-1/4} \le K_0^{-1/4} < 10^{-100} C^{-13}$, $w/(1 - w) < 4 K_0^{-1/2} < 4 \cdot 10^{-200} C^{-26}$, and $1 + M \le 11 C$, so
+\[
+  k_{\max} e_{\mathrm{dev}} \;<\; (410{,}000 C^2)(12 C) 10^{-100} C^{-13} \;=\; 4.92 \cdot 10^{-94} C^{-10} \;<\; \frac{1}{10^{90} C^{10}},
+\]
+proving \eqref{eq:Dplus-edev-bounds} and Lemma~\ref{lem:base-frame}.
+\end{proof}
+
+\subsection{Generalized weighted atom deletion and single joint optimization}
+\label{subsec:joint-opt}
+
+\begin{lemma}[Weighted atom deletion with a linear term]
+\label{lem:atom-deletion}
+Let $q$ be a strictly positive probability law on a finite nonempty set $Y$, let $\mathcal{H}$ be a real inner product space, let $Z_y \in \mathcal{H}$ and $\ell_y \in \mathbb{R}$ for each $y \in Y$, and let $c > 0$. For each nonempty $Q \subseteq Y$, write $Z_Q := \mathbb{E}_{q|Q}[Z_y]$ and $\ell_Q := \mathbb{E}_{q|Q}[\ell_y]$. Let $T \subseteq Y$ be a nonempty maximizer of
+\[
+  \Psi(Q) \;:=\; \|Z_Q\|_{\mathcal{H}}^2 + \ell_Q - c \ln\frac{q(Y)}{q(Q)}.
+\]
+Then for every nonempty subset $Q \subseteq T$, setting $z := Z_Q - Z_T$,
+\begin{equation}
+\label{eq:atom-del-first}
+  2 \langle Z_T, z \rangle_{\mathcal{H}} + (\ell_Q - \ell_T) + \|z\|_{\mathcal{H}}^2 \;\le\; c \ln\frac{q(T)}{q(Q)},
+\end{equation}
+and
+\begin{equation}
+\label{eq:atom-del-second}
+  \|z\|_{\mathcal{H}}^2 \;\le\; c \Bigl(1 + \ln\frac{q(T)}{q(Q)}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Expanding $\Psi(Q) \le \Psi(T)$ via $\|Z_Q\|_{\mathcal{H}}^2 - \|Z_T\|_{\mathcal{H}}^2 = 2\langle Z_T, z \rangle_{\mathcal{H}} + \|z\|_{\mathcal{H}}^2$ and $\ln(q(Y)/q(Q)) - \ln(q(Y)/q(T)) = \ln(q(T)/q(Q))$ immediately gives \eqref{eq:atom-del-first}.
+
+Fix any atom $y \in T$ with relative mass $\alpha = q(y) / q(T) \in (0, 1]$. If $\alpha = 1$ (singleton $T = \{y\}$), then $Z_y = Z_T$ and $\ell_y = \ell_T$, so $2\langle Z_T, Z_y - Z_T \rangle_{\mathcal{H}} + (\ell_y - \ell_T) = 0 \ge -c$. If $0 < \alpha < 1$, then $T' := T \setminus \{y\}$ is nonempty with $q(T') = (1 - \alpha) q(T) > 0$, $Z_{T'} - Z_T = -\frac{\alpha}{1 - \alpha}(Z_y - Z_T)$, and $\ell_{T'} - \ell_T = -\frac{\alpha}{1 - \alpha}(\ell_y - \ell_T)$. Applying \eqref{eq:atom-del-first} to $Q = T'$ and dropping $\|Z_{T'} - Z_T\|_{\mathcal{H}}^2 \ge 0$ yields
+\[
+  -\frac{\alpha}{1 - \alpha}\bigl(2\langle Z_T, Z_y - Z_T \rangle_{\mathcal{H}} + (\ell_y - \ell_T)\bigr) \;\le\; c \ln\frac{1}{1 - \alpha}.
+\]
+Multiplying by $-\frac{1 - \alpha}{\alpha} < 0$, setting $x := \frac{\alpha}{1 - \alpha} > 0$ so that $\frac{1}{1 - \alpha} = 1 + x$, and applying $\ln(1 + x) \le x$ yields
+\[
+  2\langle Z_T, Z_y - Z_T \rangle_{\mathcal{H}} + (\ell_y - \ell_T) \;\ge\; -c \frac{\ln(1 + x)}{x} \;\ge\; -c.
+\]
+Averaging this inequality over $y \in Q$ under $q|_Q$ gives $2\langle Z_T, z \rangle_{\mathcal{H}} + (\ell_Q - \ell_T) \ge -c$. Subtracting from \eqref{eq:atom-del-first} cancels both $2\langle Z_T, z \rangle_{\mathcal{H}}$ and $\ell_Q - \ell_T$ identically, proving \eqref{eq:atom-del-second}.
+\end{proof}
+
+\begin{lemma}[Single joint optimization over $(Q, P)$ and deterministic cell sum]
+\label{lem:joint-opt}
+Under the hypotheses and notation of Lemma~\ref{lem:base-frame}, define the deterministic parameters
+\begin{gather*}
+  \tau := \frac{1}{200 k_{\max}} = \frac{1}{8.2 \cdot 10^7 C^2}, \qquad
+  D := \Bigl\lceil \frac{100 M^2}{\tau^2} \Bigr\rceil, \qquad
+  d := \min(D, r), \\
+  a := 10^{33} C^2, \qquad
+  c_2 := \frac{10^{44} C^6}{K}, \qquad
+  u := \frac{K}{2 \cdot 10^{55} C^8}, \qquad
+  g := \lceil 10^8 k_{\max} \rceil, \qquad
+  \varepsilon := \frac{1}{10^{18} C^4}.
+\end{gather*}
+For each nonempty $Q \subseteq Y$, define the symmetric positive semidefinite matrix $E_Q := r \mathbb{E}_p[(s_Q(x) - A)^2 c_x c_x^\top] \in \operatorname{Sym}_r$, and let $\operatorname{Gr}(d, r) := \{P \in \operatorname{Sym}_r : P^2 = P,\ \operatorname{tr}(P) = d\}$. Consider the joint maximization problem
+\begin{equation}
+\label{eq:joint-phi}
+  \max_{Q \subseteq Y \text{ nonempty},\; P \in \operatorname{Gr}(d, r)}
+  \Phi(Q, P) \;:=\; a \|B_Q\|_F^2 + \operatorname{tr}\bigl(P(B_Q + E_Q)\bigr) - c_2 \ln\frac{q(Y)}{q(Q)}.
+\end{equation}
+Then \eqref{eq:joint-phi} attains its maximum at some pair $(T, P)$. Put $L := \ln(q(Y) / q(T)) \ge 0$, $F := \operatorname{range}(P)$ ($\dim F = d$), $B_F := P B_T P$, let $U_0 \subseteq F$ be the span of eigenvectors of $B_F$ inside $F$ with eigenvalue strictly greater than $1/64$, and set $t := \dim U_0$, $k := t + 1$. Then:
+\begin{enumerate}
+  \item For every nonempty $Q \subseteq Y$ and every $P' \in \operatorname{Gr}(d, r)$,
+  \begin{equation}
+  \label{eq:trace-EQ}
+    \operatorname{tr}(P' E_Q) \;=\; \int (s_Q - A)^2 \, d\mu_{\operatorname{range}(P')} \;\le\; 4 d D_+(q(Q)) + 2 A \operatorname{tr}(P' B_Q) + 2 d e_{\mathrm{dev}},
+  \end{equation}
+  and consequently $\operatorname{tr}(P'(B_Q + E_Q)) \le 4 d D_+(q(Q)) + 3 M \sqrt{d} + 2 d e_{\mathrm{dev}}$.
+  \item The entropy loss $L$ obeys the non-circular bound
+  \begin{equation}
+  \label{eq:L-noncircular}
+    \Bigl(c_2 - \frac{4 D}{K(1 - w)}\Bigr) L \;\le\; a M^2 + 4 M \sqrt{D} + 4 D D_+(q(Y)) + 2 D e_{\mathrm{dev}},
+  \end{equation}
+  yielding $L \le K / (2000 k_{\max})$ and $D_+(q(T)) \le 1 / (1500 k_{\max})$.
+  \item If $d = r$, then $F^\perp = \{0\}$. If $d < r$ (so $d = D$), then every unit vector $h \in F^\perp$ satisfies
+  \begin{equation}
+  \label{eq:complement-rayleigh}
+    h^\top B_T h \;\le\; h^\top(B_T + E_T) h \;\le\; \frac{\operatorname{tr}(P(B_T + E_T))}{D} \;\le\; \frac{3 M}{\sqrt{D}} + 4 D_+(q(T)) + 2 e_{\mathrm{dev}} \;<\; \tau.
+  \end{equation}
+  \item We have $t < 4096 M^2$ and $1 \le k < k_{\max} < K/2 \le r$. Moreover, for any unit $v \in \mathbb{R}^r$ with $\|P_{U_0} v\| \le \delta_U := 1 / (1000 M^2)$ and $f = P v$,
+  \begin{equation}
+  \label{eq:compression-f}
+    f^\top B_T f \;=\; f^\top B_F f \;\le\; \frac{1}{64} + M \delta_U^2 \;<\; \frac{1}{60}.
+  \end{equation}
+  \item For every nonempty subset $Q \subseteq T$,
+  \begin{equation}
+  \label{eq:fixed-P-deletion}
+    a \|B_Q - B_T\|_F^2 + \int |s_Q - s_T|^2 \, d\mu_F \;\le\; c_2 \Bigl(1 + \ln\frac{q(T)}{q(Q)}\Bigr).
+  \end{equation}
+  \item We have $u > 10^{700}$, $p_{\mathrm{loc}} := u / (4 \ln(1/\varepsilon)) > K / (10^{57} C^8 \ln C) > 10^{700}$, and for any $k$ nonempty subsets $Q_1, \dots, Q_k \subseteq T$ obeying $\ln(q(T)/q(Q_i)) \le 4 u$,
+  \begin{equation}
+  \label{eq:det-sum}
+    c_2 (1 + 4 u) \;\le\; \frac{1}{80{,}000 k_{\max}}, \qquad \frac{k_{\max}^2 c_2 (1 + 4 u)}{a} \;<\; 10^{-6}, \qquad \Bigl\|\sum_{i=1}^k (B_{Q_i} - B_T)\Bigr\|_F \;<\; \frac{1}{1000}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Note first that $100 M^2 / \tau^2 = 4 \cdot 10^6 M^2 k_{\max}^2 = 6.724 \cdot 10^{19} C^6$, so $6.724 \cdot 10^{19} C^6 \le D < 10^{20} C^6$, $\sqrt{D} \ge 10 M / \tau$, and $\sqrt{D} < 10^{10} C^3$. Since $Y$ is finite and nonempty and $\operatorname{Gr}(d, r)$ is closed and bounded ($\|P'\|_F^2 = d$), hence compact, $\Phi(Q, P)$ attains its maximum at some pair $(T, P)$.
+
+\emph{Proof of (1).} Choose an orthonormal basis $\{e_1, \dots, e_d\}$ of $\operatorname{range}(P')$. Then $\operatorname{tr}(P' E_Q) = \sum_{j=1}^d e_j^\top E_Q e_j = \int (s_Q - A)^2 \, d\mu_{\operatorname{range}(P')}$. Since $|s_Q(x) - A| \le 2$ pointwise, $(s_Q - A)^2 \le 2(s_Q - A)_+ + 2(A - s_Q)_+$. Adding \eqref{eq:dev-plus} and \eqref{eq:dev-minus} at $v = e_j$, multiplying by $2$, using $A \le 1$ on $e_{\mathrm{dev}}$, and summing over $j = 1, \dots, d$ yields \eqref{eq:trace-EQ}. Adding $\operatorname{tr}(P' B_Q)$ gives $\operatorname{tr}(P'(B_Q + E_Q)) \le 4 d D_+(q(Q)) + (1 + 2 A)\operatorname{tr}(P' B_Q) + 2 d e_{\mathrm{dev}}$. Since $1 + 2 A \le 3$, $\|P'\|_F = \sqrt{d}$, and $\|B_Q\|_F \le M$ by convexity on $Q \subseteq Y$, Frobenius Cauchy--Schwarz gives $(1 + 2 A)\operatorname{tr}(P' B_Q) \le 3 M \sqrt{d}$ without assuming any sign on $\operatorname{tr}(P' B_Q)$.
+
+\emph{Proof of (2).} Comparing $(T, P)$ against the feasible pair $(Y, P)$ via $\Phi(T, P) \ge \Phi(Y, P)$ gives
+\[
+  c_2 L \;\le\; a(\|B_T\|_F^2 - \|B_Y\|_F^2) + \operatorname{tr}(P(B_T + E_T)) - \operatorname{tr}(P(B_Y + E_Y)).
+\]
+Since $a\|B_Y\|_F^2 \ge 0$ and $E_Y \succeq 0$ gives $\operatorname{tr}(P E_Y) \ge 0$, we have $-\operatorname{tr}(P(B_Y + E_Y)) \le -\operatorname{tr}(P B_Y) \le M\sqrt{d}$. Combining $\|B_T\|_F \le M$, item~(1) at $Q = T$, $d \le D$, and \eqref{eq:Dplus-decomp} yields
+\[
+  c_2 L \;\le\; a M^2 + 4 M \sqrt{D} + 4 D D_+(q(Y)) + \frac{4 D}{K(1 - w)} L + 2 D e_{\mathrm{dev}}.
+\]
+Rearranging gives \eqref{eq:L-noncircular}. Now check the coefficients directly: $\frac{4 D}{K(1 - w)} < \frac{8 \cdot 10^{20} C^6}{K} = 8 \cdot 10^{-24} c_2 < \frac{c_2}{100}$, so the left coefficient exceeds $\frac{99}{100} c_2$. On the right, $a M^2 = 10^{35} C^4$, $4 M \sqrt{D} < 4 \cdot 10^{11} C^4$, and by \eqref{eq:Dplus-edev-bounds}, $4 D D_+(q(Y)) + 2 D e_{\mathrm{dev}} < 6 \cdot 10^{20} C^6 / (10^{90} C^{10} k_{\max}) < 1$, so the right side is strictly less than $\frac{101}{100} a M^2$. Dividing gives
+\[
+  L \;\le\; \frac{101}{99} \frac{a M^2}{c_2} \;=\; \frac{101}{99} \cdot 10^{-9} \frac{K}{C^2} \;\le\; \frac{100}{82} \cdot 10^{-9} \frac{K}{C^2} \;=\; \frac{K}{2000 k_{\max}},
+\]
+since $101 \cdot 82 = 8282 < 9900 = 99 \cdot 100$. By \eqref{eq:Dplus-decomp}, \eqref{eq:Dplus-edev-bounds}, and $1/(1 - w) < 100/99$, it follows that $D_+(q(T)) < 1/(1500 k_{\max})$.
+
+\emph{Proof of (3).} Holding $T$ fixed, $P$ maximizes $\operatorname{tr}(P' S_T)$ over $P' \in \operatorname{Gr}(d, r)$, where $S_T := B_T + E_T \in \operatorname{Sym}_r$. Let $\lambda_1 \ge \dots \ge \lambda_r$ be the eigenvalues of $S_T$ with orthonormal eigenbasis $\{u_1, \dots, u_r\}$. For any $P' \in \operatorname{Gr}(d, r)$, setting $w_j = u_j^\top P' u_j \in [0, 1]$ with $\sum_{j=1}^r w_j = d$ gives $\sum_{j=1}^d (1 - w_j) = \sum_{j=d+1}^r w_j$ and
+\[
+  \operatorname{tr}(P' S_T) \;=\; \sum_{j=1}^d \lambda_j - \sum_{j=1}^d (1 - w_j)(\lambda_j - \lambda_d) - \sum_{j=d+1}^r w_j(\lambda_d - \lambda_j) \;\le\; \sum_{j=1}^d \lambda_j,
+\]
+with equality attained on $\operatorname{span}(u_1, \dots, u_d)$. Hence the maximizer $P$ forces $w_j = 1$ whenever $\lambda_j > \lambda_d$ and $w_j = 0$ whenever $\lambda_j < \lambda_d$. Even if $\lambda_d$ has multiplicity greater than~$1$, both $F$ and $F^\perp$ are $S_T$-invariant, and every unit $h \in F^\perp$ satisfies $h^\top S_T h \le \lambda_d \le \frac{1}{d}\sum_{j=1}^d \lambda_j = \operatorname{tr}(P S_T) / d$. If $d < r$, then $d = D$, $E_T \succeq 0$ gives $h^\top B_T h \le h^\top S_T h$, and item~(1), $M / \sqrt{D} \le \tau / 10 = 1 / (2000 k_{\max})$, item~(2), and \eqref{eq:Dplus-edev-bounds} yield
+\[
+  \frac{\operatorname{tr}(P(B_T + E_T))}{D} \;\le\; \Bigl(\frac{3}{2000} + \frac{4}{1500} + \frac{2}{10^5}\Bigr)\frac{1}{k_{\max}} \;=\; \frac{157}{37{,}500 k_{\max}} \;<\; \frac{1}{200 k_{\max}} \;=\; \tau,
+\]
+proving \eqref{eq:complement-rayleigh}.
+
+\emph{Proof of (4).} Because $B_F = P B_T P$ is the $(F, F)$ compression block of $B_T$, $\|B_F\|_F^2 \le \|B_T\|_F^2 \le M^2$ without assuming that $P$ and $B_T$ commute. If $t = 0$, then $t < 4096 M^2$ holds trivially since $M = 10 C > 0$; if $t \ge 1$, then $U_0 \subseteq F$ is spanned by $t$ orthonormal eigenvectors of $B_F$ with eigenvalues strictly greater than $1/64$, so $t / 64^2 < \|B_F\|_F^2 \le M^2$ and hence $t < 4096 M^2$. In both cases, $1 \le k = t + 1 < k_{\max} < K/2 \le r$. For any unit $v \in \mathbb{R}^r$ with $\|P_{U_0} v\| \le \delta_U$, decompose $f = P v = f_1 + f_2$ orthogonally inside $F$ with $f_1 = P_{U_0} f = P_{U_0} v$ and $f_2 = (P - P_{U_0}) f \in F \cap U_0^\perp$. Since $U_0$ is $B_F$-invariant, $f_1^\top B_F f_2 = 0$, and $\|B_F\|_{\mathrm{op}} \le M$ yields
+\[
+  f^\top B_T f \;=\; f^\top B_F f \;=\; f_1^\top B_F f_1 + f_2^\top B_F f_2 \;\le\; M \delta_U^2 + \frac{1}{64}\|f_2\|^2 \;\le\; \frac{1}{64} + \frac{1}{10^6 M^3} \;<\; \frac{1}{60}.
+\]
+
+\emph{Proof of (5).} Hold the maximizing projection $P$ fixed and consider the Hilbert space $\mathcal{H} = \operatorname{Sym}_r \oplus L^2(\mu_F)$ with squared norm $\|(X, \phi)\|_{\mathcal{H}}^2 := a\|X\|_F^2 + \|\phi\|_{L^2(\mu_F)}^2$. Put $Z_y := (B_y, S_{\cdot, y} - A) \in \mathcal{H}$ and $\ell_y := \operatorname{tr}(P B_y) \in \mathbb{R}$. By linearity of expectation and \eqref{eq:trace-EQ}, $\Psi(Q) := \|Z_Q\|_{\mathcal{H}}^2 + \ell_Q - c_2 \ln(q(Y)/q(Q)) = \Phi(Q, P)$ for every nonempty $Q \subseteq Y$. Since $(Q, P)$ is feasible in \eqref{eq:joint-phi} for every nonempty $Q \subseteq Y$, $T$ maximizes $\Psi(Q)$. Applying Lemma~\ref{lem:atom-deletion} with $c = c_2$ and noting $Z_Q - Z_T = (B_Q - B_T, s_Q - s_T)$ gives \eqref{eq:fixed-P-deletion}.
+
+\emph{Proof of (6).} For $C \ge 10^{10}$ and $K \ge K_0$, $u \ge \frac{1}{2} 10^{345} C^{44} (\ln C)^5 > 10^{791} > 10^{700}$, and since $1/\varepsilon = 10^{18} C^4 \le C^6$, we have $4\ln C < \ln(1/\varepsilon) \le 6\ln C$, giving $p_{\mathrm{loc}} \ge u / (24 \ln C) > K / (10^{57} C^8 \ln C) > 10^{788} > 10^{700}$. Thus $1 + 4 u < 5 u$, so
+\[
+  k_{\max} c_2 (1 + 4 u) \;<\; (4.1 \cdot 10^5 C^2) \frac{10^{44} C^6}{K} \frac{5 K}{2 \cdot 10^{55} C^8} \;=\; \frac{41}{4 \cdot 10^6} \;<\; \frac{1}{80{,}000},
+\]
+and $k_{\max}^2 c_2 (1 + 4u) / a \le k_{\max} / (80{,}000 a) = \frac{41}{8} \cdot 10^{-33} < 10^{-6}$. For any $k$ nonempty subsets $Q_1, \dots, Q_k \subseteq T$ with $\ln(q(T)/q(Q_i)) \le 4u$, \eqref{eq:fixed-P-deletion} gives $\|B_{Q_i} - B_T\|_F \le \sqrt{c_2(1 + 4u)/a}$, so the triangle inequality yields $\|\sum_{i=1}^k (B_{Q_i} - B_T)\|_F \le k \sqrt{c_2(1 + 4u)/a} < 1/1000$.
+\end{proof}
+
+\subsection{Single-circuit union bound and conditioning schedule}
+\label{subsec:union-bound}
+
+\begin{lemma}[Deterministic-sum single-circuit union bound]
+\label{lem:union-bound}
+Under the hypotheses and notation of Lemma~\ref{lem:joint-opt}, follow the sequential schedule $Y \to (T, P) \to U_0 \to (k, U) \to (P_1, \dots, P_k)$:
+\begin{enumerate}
+  \item Choose a deterministic $t$-dimensional subspace $U \subseteq \mathbb{R}^r$ with $\|P_U - P_{U_0}\|_{\mathrm{op}} \le \delta_U = 1 / (1000 M^2)$ such that every $t$ columns $d_y$ project linearly independently onto $U$ (if $t = 0$, put $U = \{0\}$).
+  \item Partition $T$ deterministically into $n = k$ disjoint pools $P_1, \dots, P_k$ by ordering $T$ arbitrarily and cutting at the first element whose cumulative relative $q$-mass reaches $i / k$ ($1 \le i \le k - 1$, or $P_1 = T$ if $k = 1$). Then every pool $P_i$ is nonempty and satisfies $|q(P_i)/q(T) - 1/k| < e^{-K/3}$ and $q(P_i)/q(T) > 1 / (2k)$.
+  \item Suppose each pool $P_i$ ($1 \le i \le k$) supplies a nonempty cell $Q_i \subseteq P_i$ with $\ln(q(P_i)/q(Q_i)) \le 3 u$, a representative $d_i = d_{y_i}$ ($y_i \in Q_i$), and $g = \lceil 10^8 k_{\max} \rceil$ test labels from $Q_i$. Let $v \in U^\perp$ be the unit cofactor circuit of $(d_1, \dots, d_k)$ orthogonal to $U$: for $k = 1$, $v = -d_1$; for $k \ge 2$, $v = q_{[k]} / \|q_{[k]}\|$ where $q_{[k]} = \sum_{j=1}^k (-1)^j \det(z_{[k] \setminus \{j\}}) d_j$ with $z_j \in \mathbb{R}^t$ the coordinates of $P_U d_j$ in a fixed orthonormal basis of $U$. Assume the empirical bounds
+  \begin{equation}
+  \label{eq:emp-hyp}
+    \sum_{i=1}^k \int |\widehat{s}_i - s_i|^2 \, d\mu_v \;\le\; \frac{200 k}{g}, \qquad
+    \sum_{i=1}^k \int \overline{H}_i^2 \, d\mu_v \;\le\; \frac{3 k}{g}.
+  \end{equation}
+\end{enumerate}
+Then, writing $E_i$ for the row event that all $g$ test signs $W$ in pool $i$ coincide,
+\begin{equation}
+\label{eq:union-conclusion}
+  \mu_v\Bigl(\bigcup_{i=1}^k E_i\Bigr) \;<\; \frac{70}{1000} \;<\; \frac{1}{8}, \qquad \int_{\bigcap_{i=1}^k E_i^c} d\mu_v \;>\; \frac{4}{5}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For item~(1), when $t \ge 1$, the product of all $t \times t$ projected minors $\det(Z D_S)$ over $t$-subsets $S \subseteq \mathbb{F}_2^K$ is a nonzero polynomial in the basis matrix $Z \in \mathbb{R}^{t \times r}$ (by general position of $\{d_y\}$), and $P_{\operatorname{rowspan}(Z)} = Z^\top (Z Z^\top)^{-1} Z$ varies continuously near an orthonormal basis of $U_0$, yielding $U$ with $\|P_U - P_{U_0}\|_{\mathrm{op}} \le \delta_U$. For item~(2), Lemma~\ref{lem:base-frame} and Lemma~\ref{lem:joint-opt}(2) give $\ln(1/q(T)) = \ln(1/q(Y)) + L < \ln 2 + K/(2000 k_{\max}) < K/6$, so every atom in $T$ has relative mass $q(y)/q(T) \le e^{-K/2 + K/6} = e^{-K/3} < 1/(2 k_{\max})$, guaranteeing the claimed pool mass bounds.
+
+For item~(3), every cell $Q_i$ satisfies
+\begin{equation}
+\label{eq:cell-entropy-loss}
+  \ln\frac{q(T)}{q(Q_i)} \;=\; \ln\frac{q(T)}{q(P_i)} + \ln\frac{q(P_i)}{q(Q_i)} \;\le\; \ln(2k) + 3 u \;\le\; 4 u,
+\end{equation}
+since $2k < 2 k_{\max} = 820{,}000 C^2 < C^3$ implies $\ln(2k) < 3\ln C < u$. Hence \eqref{eq:fixed-P-deletion} and \eqref{eq:det-sum} apply to $(Q_1, \dots, Q_k)$.
+
+Partition $\bigcup_{i=1}^k E_i$ into pairwise disjoint sets $D_1, \dots, D_k$ by assigning each row $x$ to the smallest $i$ with $x \in E_i$. On $D_i$, \eqref{eq:mono-row} gives $A \le (A - s_i)_+ + |\widehat{s}_i - s_i| + |\overline{H}_i|$. Integrate over $D_i$ against $d\mu_v$ and sum over $i = 1, \dots, k$:
+
+\emph{Empirical terms.} By disjointness of $D_1, \dots, D_k$, $\mu_v(\mathrm{all}) \le 1/(1 - w) \le 2$, $g \ge 10^8 k_{\max}$, and \eqref{eq:emp-hyp}, Cauchy--Schwarz over $(i, x)$ gives
+\[
+  \sum_{i=1}^k \int_{D_i} \bigl(|\widehat{s}_i - s_i| + |\overline{H}_i|\bigr) \, d\mu_v \;\le\; \sqrt{2 \cdot \frac{200 k}{g}} + \sqrt{2 \cdot \frac{3 k}{g}} \;<\; \frac{3}{1000}.
+\]
+Dividing by $A \ge b_0 = 49/50$ contributes at most $3 / (1000 b_0) = 3 / 980$.
+
+\emph{Splitting $v = f + h$.} Put $f := P v \in F$ and $h := (I - P) v \in F^\perp$, so $\|f\|^2 \le 1$, $\|h\|^2 \le 1$, and pointwise $d\mu_v \le 2(d\mu_f + d\mu_h)$. Whenever $f \ne 0$, scaling \eqref{eq:dev-minus} for $f / \|f\|$ by $\|f\|^2 \le 1$ preserves $f^\top B_Q f$ exactly and upper-bounds the nonnegative $D_+$ and $e_{\mathrm{dev}}$ terms by dropping $\|f\|^2$ (and identically for $h \ne 0$; zero vectors contribute $0$).
+
+\emph{Charge on $f$.} On $D_i$, write $(A - s_i)_+ \le (A - s_T)_+ + |s_i - s_T|$. Because $D_1, \dots, D_k$ are disjoint, $(A - s_T)_+$ is integrated once over $\bigcup_i D_i$. Since $v \in U^\perp$, $\|P_{U_0} v\| = \|(P_{U_0} - P_U) v\| \le \delta_U$, so \eqref{eq:dev-minus}, Lemma~\ref{lem:joint-opt}(2) and~(4), and \eqref{eq:Dplus-edev-bounds} yield
+\[
+  \frac{1}{A} \int_{\bigcup D_i} (A - s_T)_+ \, d\mu_f \;\le\; f^\top B_T f + \frac{D_+(q(T))}{A} + e_{\mathrm{dev}} \;<\; \frac{1}{64} + \frac{1}{10^6 M^3} + \frac{1}{1500 k_{\max} b_0} + \frac{1}{10^5 k_{\max}} \;<\; \frac{1}{50}.
+\]
+For the $k$ differences $|s_i - s_T|$, disjointness of $D_i$, $\mu_f(\mathrm{all}) \le 2$, pointwise $d\mu_f \le d\mu_F$, \eqref{eq:fixed-P-deletion}, and \eqref{eq:det-sum} yield
+\[
+  \sum_{i=1}^k \int_{D_i} |s_i - s_T| \, d\mu_f \;\le\; \sqrt{2 \sum_{i=1}^k \int |s_i - s_T|^2 \, d\mu_F} \;\le\; \sqrt{\frac{2 k}{80{,}000 k_{\max}}} \;\le\; \frac{1}{200}.
+\]
+Dividing by $A \ge b_0$ bounds the total $f$-charge by $\frac{1}{50} + \frac{1}{200 b_0} = \frac{1}{50} + \frac{1}{196}$.
+
+\emph{Charge on $h$.} If $d = r$, then $h = 0$ and the $h$-charge is $0$. Otherwise $d = D < r$, and summing \eqref{eq:dev-minus} over $Q_1, \dots, Q_k$ yields
+\[
+  \frac{1}{A}\sum_{i=1}^k \int_{D_i} (A - s_i)_+ \, d\mu_h \;\le\; \sum_{i=1}^k h^\top B_{Q_i} h + \frac{1}{A}\sum_{i=1}^k D_+(q(Q_i)) + k e_{\mathrm{dev}}.
+\]
+Write $\sum_{i=1}^k h^\top B_{Q_i} h = k h^\top B_T h + h^\top \bigl(\sum_{i=1}^k (B_{Q_i} - B_T)\bigr) h$. By \eqref{eq:complement-rayleigh} and the deterministic bound \eqref{eq:det-sum}, this sum is strictly less than $k / (200 k_{\max}) + 1/1000 \le 6 / 1000$. By \eqref{eq:Dplus-decomp}, \eqref{eq:cell-entropy-loss}, Lemma~\ref{lem:joint-opt}(2), and $4 k_{\max} u / (K(1 - w)) < 8 k_{\max} u / K = 1.64 \cdot 10^{-49} C^{-6} < 10^{-100}$, we obtain $A^{-1} \sum_{i=1}^k D_+(q(Q_i)) \le (1/1500 + 10^{-100})/b_0 < 1/1000$. Finally, $k e_{\mathrm{dev}} < 10^{-5} < 1/1000$ by \eqref{eq:Dplus-edev-bounds}. Thus the total $h$-charge is strictly less than $8 / 1000$.
+
+Combining all charges gives
+\[
+  \mu_v\Bigl(\bigcup_{i=1}^k E_i\Bigr) \;<\; \frac{3}{980} + 2\Bigl(\frac{1}{50} + \frac{1}{196} + \frac{8}{1000}\Bigr) \;=\; \frac{6788}{98{,}000} \;<\; \frac{70}{1000} \;<\; \frac{1}{8}.
+\]
+Since $\mu_v(\mathrm{all}) \ge b_0 = 49/50$ by \eqref{eq:mu-v-bounds}, $\int_{\bigcap E_i^c} d\mu_v > 49/50 - 1/8 = 342/400 > 4/5$.
+\end{proof}
+
+\subsection{Pointwise third-moment contraction and posterior regularization}
+\label{subsec:posterior-reg}
+
+\begin{lemma}[Infinitesimal posterior regularization with third-moment contraction]
+\label{lem:posterior-reg}
+Let $\nu_0$ be a probability law on a finite set $\Omega \subseteq B(0, R_0) \subseteq \mathbb{R}^r$ ($R_0 > 0$), and let $B > 0$. Then there exists a single probability law $\nu$ supported on $\Omega$ whose mean $m = \mathbb{E}_\nu[X]$, centered variable $Z = X - m$, covariance $\Sigma = \mathbb{E}_\nu[Z Z^\top]$, and fourth cumulant tensor
+\[
+  (K_4)_{ijkl} \;:=\; \mathbb{E}_\nu[Z_i Z_j Z_k Z_l] - \Sigma_{ij}\Sigma_{kl} - \Sigma_{ik}\Sigma_{jl} - \Sigma_{il}\Sigma_{jk}
+\]
+satisfy simultaneously
+\begin{equation}
+\label{eq:posterior-reg}
+  D(\nu \| \nu_0) \;\le\; \frac{33}{16} \frac{R_0^2}{B}, \qquad
+  \|\Sigma\|_{\mathrm{op}} \;\le\; \frac{B}{2} \;\le\; B, \qquad
+  \|K_4\|_F^2 \;\le\; 116 B^{5/2} R_0^3.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Without loss of generality assume $\nu_0(x) > 0$ for all $x \in \Omega$, and define the admissible set
+\[
+  \mathrm{Adm} \;:=\; \bigl\{\mu \in \Delta(\Omega) : \|\mathbb{E}_\sigma[X] - \mathbb{E}_\mu[X]\|^2 \le B D(\sigma \| \mu) \text{ for all } \sigma \in \Delta(\Omega)\bigr\},
+\]
+where $D(\sigma \| \mu) = \sum_{x \in \Omega} \sigma_x \ln(\sigma_x / \mu_x)$ (with the convention $D(\sigma \| \mu) = +\infty$ if $\operatorname{supp}(\sigma) \not\subseteq \operatorname{supp}(\mu)$). Because $\Omega$ is finite, for every fixed $\sigma \in \Delta(\Omega)$ the map $\mu \mapsto D(\sigma \| \mu)$ is continuous as a function $\Delta(\Omega) \to [0, +\infty]$: it is finite and continuous on $\{\mu \in \Delta(\Omega) : \operatorname{supp}(\sigma) \subseteq \operatorname{supp}(\mu)\}$ and tends to $+\infty$ whenever $\mu_x \to 0^+$ for some $x \in \operatorname{supp}(\sigma)$ (where it equals $+\infty$ and the inequality holds trivially). Equivalently, if $\mu_n \in \mathrm{Adm}$ converges to $\mu \in \Delta(\Omega)$, then for every $\sigma \in \Delta(\Omega)$ either $\operatorname{supp}(\sigma) \not\subseteq \operatorname{supp}(\mu)$ (so $D(\sigma \| \mu) = +\infty$) or $\operatorname{supp}(\sigma) \subseteq \operatorname{supp}(\mu_n)$ for all sufficiently large $n$ and the finite inequality passes to the limit. Thus every superlevel set $\{\mu \in \Delta(\Omega) : B D(\sigma \| \mu) \ge \|\mathbb{E}_\sigma[X] - \mathbb{E}_\mu[X]\|^2\}$ is closed, so their intersection $\mathrm{Adm}$ is closed and compact in $\Delta(\Omega)$.
+
+\emph{Step 1: Sub-Gaussian moments and refinement split.} Fix $\mu \in \mathrm{Adm}$, a unit vector $u \in \mathbb{R}^r$, and $t \in \mathbb{R}$. Set $\psi(t) := \ln \mathbb{E}_\mu[e^{t u^\top Z}]$ ($Z = X - m_\mu$) and let $\sigma_t$ be the exponential tilt $d\sigma_t / d\mu = e^{t u^\top Z - \psi(t)}$. Then $\psi'(t) = u^\top(\mathbb{E}_{\sigma_t}[X] - m_\mu)$ and $D(\sigma_t \| \mu) = t\psi'(t) - \psi(t)$, so admissibility yields $\psi'(t)^2 \le B(t\psi'(t) - \psi(t))$. Completing the square gives
+\[
+  \Bigl(\psi'(t) - \frac{B t}{2}\Bigr)^2 \;\le\; \frac{B^2 t^2}{4} - B\psi(t),
+\]
+forcing $\psi(t) \le B t^2 / 4$ for all $t \in \mathbb{R}$. Expanding at $t = 0$ gives $u^\top \Sigma u \le B/2$, so $\|\Sigma\|_{\mathrm{op}} \le B/2$. Optimizing Markov's inequality at $t = 2x/B$ yields $\Pr_\mu(|u^\top Z| \ge x) \le 2 e^{-x^2/B}$, hence $\mathbb{E}_\mu[(u^\top Z)^4] = \int_0^\infty 4 x^3 \Pr_\mu(|u^\top Z| \ge x)\,dx \le 4 B^2$, and by Cauchy--Schwarz $\mathbb{E}_\mu[|u^\top Z|^3] \le \sqrt{(B/2)(4 B^2)} < 2 B^{3/2}$. Setting $T_3(\mu) := \mathbb{E}_\mu[Z^{\otimes 3}]$ and taking an independent copy $Z'$, conditioning on $Z$ (using $\|Z\| \le 2 R_0$ and $\mathbb{E}[\|Z\|^2] \le R_0^2$) gives
+\[
+  \|T_3(\mu)\|_F^2 \;=\; \mathbb{E}_{Z, Z'}[(Z^\top Z')^3] \;\le\; 2 B^{3/2} \mathbb{E}[\|Z\|^3] \;\le\; 4 B^{3/2} R_0^3.
+\]
+
+For any law $\mu' \in \Delta(\Omega)$, every child $\mu_i$ appearing with positive weight $w_i > 0$ in a finite mixture $\mu' = \sum_i w_i \mu_i$ lies in the compact subsimplex $\Delta(\operatorname{supp}(\mu'))$, on which $\mu \mapsto \|m_\mu\|^2 - B D(\mu \| \mu')$ is finite and continuous. Maximize $\sum_i w_i(\|m_{\mu_i}\|^2 - B D(\mu_i \| \mu'))$ over finite mixtures $\mu' = \sum_i w_i \mu_i$ in $\Delta(\operatorname{supp}(\mu'))$. By compactness of the graph of this continuous function over $\Delta(\operatorname{supp}(\mu'))$ and Carath\'eodory's theorem in $\mathbb{R}^{|\operatorname{supp}(\mu')|+1}$, the convex hull of the graph is compact, so a maximizer exists. Splitting $\mu_i = \varepsilon_0 \sigma + (1 - \varepsilon_0)\widetilde{\mu}$ ($\varepsilon_0 \to 0^+$) for any $\sigma \in \Delta(\operatorname{supp}(\mu_i))$ changes the objective by $w_i[\varepsilon_0 (\|m_\sigma - m_{\mu_i}\|^2 - B D(\sigma \| \mu_i)) + O(\varepsilon_0^2)] \le 0$, so every positive child $\mu_i$ lies in $\mathrm{Adm}$ (with $D(\sigma \| \mu_i) = +\infty$ whenever $\operatorname{supp}(\sigma) \not\subseteq \operatorname{supp}(\mu_i)$). Comparing with the trivial mixture $\mu'$ gives $\mathbb{E}[D(\mu_i \| \mu')] \le \mathbb{E}[\|m_{\mu_i} - m_{\mu'}\|^2] / B$.
+
+\emph{Step 2: Five-line pointwise third-moment contraction.} Let $\mu'$ be any probability law supported on $B(0, R_0)$ with mean $m'$, centered variable $Z' = X - m'$, covariance $\Sigma'$, and third moment $T_3'$. For any $d \in \mathbb{R}^r$, define the symmetric matrix $(T_3'[d])_{ij} := \mathbb{E}_{\mu'}[Z'_i Z'_j (d^\top Z')]$. Letting $Z'_1, Z'_2$ be independent copies of $Z'$,
+\begin{align}
+  \|T_3'[d]\|_F^2 &\;=\; \mathbb{E}\bigl[(Z_1'^\top Z_2')^2 (d^\top Z'_1)(d^\top Z'_2)\bigr]
+  \;\le\; \mathbb{E}\bigl[(Z_1'^\top Z_2')^2 (d^\top Z'_1)^2\bigr] \nonumber \\
+  &\;=\; \mathbb{E}\bigl[(Z_1'^\top \Sigma' Z'_1)(d^\top Z'_1)^2\bigr]
+  \;\le\; \|\Sigma'\|_{\mathrm{op}} (4 R_0^2) \mathbb{E}\bigl[(d^\top Z'_1)^2\bigr]
+  \;\le\; 4 R_0^2 \|\Sigma'\|_{\mathrm{op}}^2 \|d\|^2. \label{eq:five-line-contraction}
+\end{align}
+Here the first inequality uses $2(d^\top Z'_1)(d^\top Z'_2) \le (d^\top Z'_1)^2 + (d^\top Z'_2)^2$ and symmetry, the second equality integrates $Z'_2$ first, and the next inequality uses $\|Z'_1\| \le 2 R_0$. (The scaling $B^2 R_0^2 \|d\|^2$ in \eqref{eq:five-line-contraction} is tight up to a constant: for any integer $d_{\mathrm{mod}} \ge 2$, ambient dimension $r \ge d_{\mathrm{mod}} + 1$, and squared radius $R_0^2 := 2 B d_{\mathrm{mod}}$, taking $Z_0 = \sqrt{B}\, s$ with uniform $s \in \{-1, +1\}$, $d_{\mathrm{mod}}$ coordinates $Z_j = \sqrt{(1 + s/2)B}\, g_j$ ($1 \le j \le d_{\mathrm{mod}}$) that are conditionally independent given $s$ with i.i.d.\ uniform $g_j \in \{-1, +1\}$ independent of $s$, and $Z_j = 0$ for $j > d_{\mathrm{mod}}$ gives $\|Z\|^2 \le (\frac{3}{2} d_{\mathrm{mod}} + 1) B \le R_0^2$, $\|\Sigma\|_{\mathrm{op}} = B$, and $\|T_3[e_0]\|_F^2 = \frac{1}{4} B^3 d_{\mathrm{mod}} = \frac{1}{8} B^2 R_0^2$.)
+
+If $d\mu'/d\mu \le 2$ for some $\mu \in \mathrm{Adm}$, then for every unit $u \in \mathbb{R}^r$, $u^\top \Sigma' u \le 2 \mathbb{E}_\mu[(u^\top Z)^2] \le B$ (so $\|\Sigma'\|_{\mathrm{op}} \le B \le 2 B$ and $\|T_3'[d]\|_F \le 4 B R_0 \|d\|$ by \eqref{eq:five-line-contraction}), and $\|m' - m\|^2 \le B D(\mu' \| \mu) \le B \ln 2 < B$, so $|a - b|^3 \le 4(|a|^3 + |b|^3)$ gives $\mathbb{E}_{\mu'}[|u^\top Z'|^3] \le 4(2 \cdot 2 B^{3/2} + B^{3/2}) = 20 B^{3/2} < 28 B^{3/2}$.
+
+\emph{Step 3: Potential non-decrease under refinement.} Put $P_0 := 6 B^{1/2} R_0$, $Q_0 := 320 B^{3/2} R_0$, and $D_* := \frac{1}{2} B Q_0 = 160 B^{5/2} R_0$, and define on $\Delta(\Omega)$ the continuous potential
+\[
+  \mathcal{F}(\mu) \;:=\; \|T_3(\mu)\|_F^2 + P_0 \|\Sigma(\mu)\|_F^2 + Q_0 \|m(\mu)\|^2 - D_* D(\mu \| \nu_0).
+\]
+Given any $\mu'$ with $d\mu' / d\mu \le 2$ ($\mu \in \mathrm{Adm}$), apply Step~1 to split $\mu' = \sum_i w_i \mu_i''$ with $\mu_i'' \in \mathrm{Adm}$, mean shift $d_i := m(\mu_i'') - m'$ ($\mathbb{E}[d_i] = 0$, $\|d_i\| \le 2 R_0$), and covariance shift $\Delta_i := \Sigma(\mu_i'') - \Sigma'$ ($\mathbb{E}[\Delta_i] = -\mathbb{E}[d_i d_i^\top]$). Expanding $(Z')^{\otimes 3} = (Z_i'' + d_i)^{\otimes 3}$ yields the exact centered-moment refinement identity
+\[
+  \mathbb{E}\bigl[T_3(\mu_i'') - T_3'\bigr] \;=\; -\mathbb{E}\bigl[\operatorname{Sym}_3(d_i \otimes \Delta_i)\bigr] - \mathbb{E}\bigl[d_i^{\otimes 3}\bigr],
+\]
+where $\operatorname{Sym}_3(a \otimes M)_{ijk} := a_i M_{jk} + a_j M_{ik} + a_k M_{ij}$. Now bound each component of $\mathbb{E}[\mathcal{F}(\mu_i'')] - \mathcal{F}(\mu')$:
+\begin{itemize}
+  \item Mean and divergence: $\mathbb{E}[D(\mu_i'' \| \nu_0)] - D(\mu' \| \nu_0) = \mathbb{E}[D(\mu_i'' \| \mu')] \le \mathbb{E}[\|d_i\|^2] / B$ and $D_* = \frac{1}{2} B Q_0$ yield a net gain at least $\frac{Q_0}{2}\mathbb{E}[\|d_i\|^2] = 160 B^{3/2} R_0 \mathbb{E}[\|d_i\|^2]$.
+  \item Covariance: using $\|\Sigma'\|_{\mathrm{op}} \le 2 B$, we obtain
+  \[
+    P_0\bigl(\mathbb{E}[\|\Sigma_i''\|_F^2] - \|\Sigma'\|_F^2\bigr)
+      \;=\; P_0\bigl(\mathbb{E}[\|\Delta_i\|_F^2] - 2\mathbb{E}[d_i^\top \Sigma' d_i]\bigr)
+      \;\ge\; P_0\mathbb{E}[\|\Delta_i\|_F^2] - 24 B^{3/2} R_0 \mathbb{E}[\|d_i\|^2].
+  \]
+  \item Third moment: $\mathbb{E}[\|T_3(\mu_i'')\|_F^2] - \|T_3'\|_F^2 \ge 2\langle T_3', \mathbb{E}[T_3(\mu_i'') - T_3'] \rangle_F = -6\mathbb{E}[\langle T_3'[d_i], \Delta_i \rangle_F] - 2\mathbb{E}[\langle T_3', d_i^{\otimes 3} \rangle_F]$. By \eqref{eq:five-line-contraction} and AM--GM,
+  \[
+    6\bigl|\langle T_3'[d_i], \Delta_i \rangle_F\bigr| \;\le\; P_0 \|\Delta_i\|_F^2 + \frac{9}{P_0}\|T_3'[d_i]\|_F^2 \;\le\; P_0 \|\Delta_i\|_F^2 + 24 B^{3/2} R_0 \|d_i\|^2,
+  \]
+  cancelling $P_0 \mathbb{E}[\|\Delta_i\|_F^2]$ identically. Meanwhile,
+  \[
+    2\bigl|\mathbb{E}\bigl[\mathbb{E}_{\mu'}[(d_i^\top Z')^3]\bigr]\bigr|
+      \;\le\; 2(2 R_0)(28 B^{3/2})\mathbb{E}[\|d_i\|^2]
+      \;=\; 112 B^{3/2} R_0 \mathbb{E}[\|d_i\|^2].
+  \]
+\end{itemize}
+Summing gives $\mathbb{E}[\mathcal{F}(\mu_i'')] - \mathcal{F}(\mu') \ge (160 - 24 - 24 - 112) B^{3/2} R_0 \mathbb{E}[\|d_i\|^2] = 0$.
+
+\emph{Step 4: Infinitesimal Rademacher variation.} Maximize $\sum_j \lambda_j \mathcal{F}(\mu_j)$ over finite mixtures $\nu_0 = \sum_j \lambda_j \mu_j$ with $\mu_j \in \mathrm{Adm}$ (attained by compactness of $\mathrm{Adm}$ and Carath\'eodory's theorem). Testing the Step~1 refinement $\nu_0 = \sum_i w_i \mu_i$ gives $\mathbb{E}[Q_0 \|m_{\mu_i}\|^2 - D_* D(\mu_i \| \nu_0)] \ge Q_0 \|m_{\nu_0}\|^2 + \frac{Q_0}{2}\mathbb{E}[\|m_{\mu_i} - m_{\nu_0}\|^2] \ge 0$, so the maximum is nonnegative and some positive component $\nu = \mu_{j_*}$ satisfies $\mathcal{F}(\nu) \ge 0$. Since $\nu \in \mathrm{Adm}$, $\|T_3(\nu)\|_F^2 \le 4 B^{3/2} R_0^3$, $\|\Sigma(\nu)\|_F^2 \le \|\Sigma(\nu)\|_{\mathrm{op}} \operatorname{tr}(\Sigma(\nu)) \le B R_0^2$, and $\|m(\nu)\|^2 \le R_0^2$, so $\mathcal{F}(\nu) \ge 0$ yields $D_* D(\nu \| \nu_0) \le (4 + 6 + 320) B^{3/2} R_0^3 = 330 B^{3/2} R_0^3$, hence $D(\nu \| \nu_0) \le \frac{330}{160} R_0^2 / B = \frac{33}{16} R_0^2 / B$.
+
+For this same child $\nu$, let $g \in \{-1, +1\}^r$ be uniform Rademacher and, for $0 < e < 1 / (4 r R_0)$, define $d\nu'_g := (1 + e g^\top Z)\,d\nu$ (since $|g^\top Z| \le 2\sqrt{r} R_0 \le 2 r R_0$, the density lies in $(1/2, 3/2)$). Refining each $\nu'_g$ by Step~3 preserves the barycenter $\nu_0$ and does not decrease expected $\mathcal{F}$, so optimality of the mixture forces $\mathbb{E}_g[\mathcal{F}(\nu'_g)] \le \mathcal{F}(\nu)$. Putting $v_g := \Sigma g$, direct centering yields the exact identities
+\begin{align*}
+  m(\nu'_g) &\;=\; m + e v_g, \qquad
+  \Sigma(\nu'_g) \;=\; \Sigma + e T_3[g] - e^2 v_g v_g^\top, \\
+  T_3(\nu'_g) &\;=\; T_3 + e K_4[g] - e^2 \operatorname{Sym}_3(v_g \otimes T_3[g]) + 2 e^3 v_g^{\otimes 3}.
+\end{align*}
+Averaging over $g$ ($\mathbb{E}_g[g_a g_b] = \delta_{ab}$, odd powers of $e$ vanish by $g \leftrightarrow -g$), dividing $\mathbb{E}_g[\mathcal{F}(\nu'_g)] - \mathcal{F}(\nu) \le 0$ by $e^2$, and letting $e \to 0^+$ (using $\mathbb{E}_g[D(\nu'_g \| \nu)] / e^2 \to \frac{1}{2}\operatorname{tr}(\Sigma)$ from $(1 + t)\ln(1 + t) = t + t^2/2 + O(t^3)$) gives
+\[
+  \|K_4\|_F^2 - 6\operatorname{tr}(A_3^\top \Sigma A_3) + P_0\bigl(\|T_3\|_F^2 - 2\operatorname{tr}(\Sigma^3)\bigr) + Q_0 \|\Sigma\|_F^2 - \frac{D_*}{2}\operatorname{tr}(\Sigma) \;\le\; 0,
+\]
+where $A_3$ is the $r \times r^2$ matricization of $T_3$ (satisfying $\operatorname{tr}(A_3^\top \Sigma A_3) \le \|\Sigma\|_{\mathrm{op}}\|T_3\|_F^2 \le B \|T_3\|_F^2$). Dropping the nonnegative terms $P_0 \|T_3\|_F^2$ and $Q_0 \|\Sigma\|_F^2$ and using $\operatorname{tr}(\Sigma^3) \le B^2 R_0^2$ yields
+\[
+  \|K_4\|_F^2 \;\le\; 6 B(4 B^{3/2} R_0^3) + 2(6 B^{1/2} R_0)(B^2 R_0^2) + \frac{160 B^{5/2} R_0}{2} R_0^2 \;=\; 116 B^{5/2} R_0^3. \qedhere
+\]
+\end{proof}
+
+\subsection{Minimum-enclosing-ball localization and the residual cover lemma}
+\label{subsec:residual-cover}
+
+\begin{lemma}[Residual cover via enclosing-ball localization]
+\label{lem:residual-cover}
+Under the hypotheses and parameters of Lemma~\ref{lem:joint-opt}, put $b' := g + 1$ and $s := k b' < 10^{20} C^4$. Let $V \subseteq \mathbb{R}^r$ be any subspace of dimension $d_V \le 2 k_{\max}$. Suppose $S_{\mathrm{sep}} \subseteq Y$ is a set of labels such that $d_y \notin V$ for all $y \in S_{\mathrm{sep}}$, $y + y' \notin D_{\mathrm{bad}}$ for all distinct $y, y' \in S_{\mathrm{sep}}$, and the normalized residuals $v_y := P_{V^\perp} d_y / \|P_{V^\perp} d_y\|$ satisfy $\|v_y - v_{y'}\| > 2\varepsilon$ for all distinct $y, y' \in S_{\mathrm{sep}}$. Then
+\begin{equation}
+\label{eq:residual-cover}
+  |S_{\mathrm{sep}}| \;<\; \lceil e^u \rceil, \qquad \text{and in particular} \qquad |S_{\mathrm{sep}}| \;\le\; e^u.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that $|S_{\mathrm{sep}}| \ge \lceil e^u \rceil$, and pass to a subset $S_0 \subseteq S_{\mathrm{sep}}$ of exact size $|S_0| = \lceil e^u \rceil$, so $u \le \ln |S_0| \le u + 1$.
+
+\emph{Step 1: Clipped offset profile class with interior-threshold directional shift.} For each $y \in S_0$, write $d_y = \sigma_y(v_y + z_y)$ with $\sigma_y = \|P_{V^\perp} d_y\| > 0$ and $z_y \in V$, and set $b_y(x) := [c_x^\top z_y]_{[-2, 2]}$ (clipped to $[-2, 2]$). Because $|c_x^\top v_y| \le 1$, we have $W_{xy} = \operatorname{sgn}(c_x^\top v_y + b_y(x))$ strictly for every $(x, y)$. Partition $[-2, 2]$ into $L_{\mathrm{bin}} \le 4 r K^{10}$ bins via $L_{\mathrm{bin}} - 1$ strictly interior thresholds $-2 = t_0 < t_1 < \dots < t_{L_{\mathrm{bin}}-1} < t_{L_{\mathrm{bin}}} = 2$ of spacing at most $\delta_{\mathrm{mesh}} := K^{-10} / r$: bin~$1$ is $[-2, t_1)$, bin~$\ell$ ($2 \le \ell \le L_{\mathrm{bin}} - 1$) is $[t_{\ell-1}, t_\ell)$, and bin~$L_{\mathrm{bin}}$ is $[t_{L_{\mathrm{bin}}-1}, 2]$.
+
+Draw $m_s := 4 r K^{21}$ independent rows from $p$. Any pair in $S_0$ whose bin indices differ on $p$-mass above $\delta_{\mathrm{exc}} := K^{-20} / r$ is missed with probability less than $e^{-4K}$. Since $(|S_0|^2 / 2) e^{-4K} \le 2^{2K} e^{-4K} < 1$, fix a sample $(x_1, \dots, x_{m_s})$ distinguishing all such pairs. Choose $\eta_{\mathrm{shift}} > 0$ strictly below
+\[
+  \min\bigl(\{\delta_{\mathrm{mesh}}\} \cup \{t_\ell - b_y(x_a) : 1 \le a \le m_s,\ y \in S_0,\ 1 \le \ell \le L_{\mathrm{bin}} - 1,\ b_y(x_a) < t_\ell\}\bigr).
+\]
+For every $(a, y)$ and every interior threshold $t_\ell \in (-2, 2)$, if $b_y(x_a) < t_\ell$ then $c_{x_a}^\top z_y \le b_y(x_a) < t_\ell - \eta_{\mathrm{shift}}$ strictly (including unclipped coordinates $c_{x_a}^\top z_y \le -2$), while if $b_y(x_a) \ge t_\ell$ then $c_{x_a}^\top z_y \ge t_\ell > t_\ell - \eta_{\mathrm{shift}}$ strictly (including $c_{x_a}^\top z_y \ge 2$). Thus every $z_y$ ($y \in S_0$) lies strictly inside an open chamber of the $s_0 := m_s (L_{\mathrm{bin}} - 1) \le 16 r^2 K^{31} < K^{36}$ shifted interior affine hyperplanes $c_{x_a}^\top z = t_\ell - \eta_{\mathrm{shift}}$ in $V \cong \mathbb{R}^{d_V}$, and its open chamber determines the exact bin index of $b_y(x_a)$ for all $a$. By the affine hyperplane region bound $\sum_{j=0}^{d_V} \binom{s_0}{j} \le (1 + s_0)^{d_V} \le K^{36(2 k_{\max} + 1)}$ (including $d_V = 0$, where there is $1$ class), and since $u / \ln K$ increases with $K \ge K_0$ while $\ln K_0 < 97 \ln C$ gives $36(2 k_{\max} + 1) \ln K_0 < 4 \cdot 10^9 C^2 \ln C < u / 4$, a largest profile class $S_1 \subseteq S_0$ satisfies $\ln |S_1| \ge 3 u / 4$. Fix a representative $b_*(x)$ in $S_1$; for every $y \in S_1$, outside an exception set $D_y$ of $p$-mass at most $\delta_{\mathrm{exc}}$, we have $|b_y(x) - b_*(x)| \le \delta_{\mathrm{mesh}}$.
+
+\emph{Step 2: Minimum-enclosing-ball localization.} For each nonempty $A \subseteq S_1$, let $R(A) := \inf\{r' \ge 0 : \exists x \in \mathbb{R}^r \text{ with } \|v_y - x\| \le r' \ \forall y \in A\}$ be its minimum enclosing ball radius. Since $A \subseteq B(0, 1)$, compactness attains the infimum, $R(A) \le 1$, and whenever $|A| \ge 2$, separation gives $2 R(A) > 2\varepsilon$, hence $R(A) > \varepsilon$. Set $D(A) := \max(\varepsilon, R(A)) \in [\varepsilon, 1]$ and $p_{\mathrm{loc}} := u / (4 \ln(1/\varepsilon)) > 10^{700}$ (Lemma~\ref{lem:joint-opt}(6)).
+
+Let $A_* \subseteq S_1$ maximize $|A| / D(A)^{p_{\mathrm{loc}}}$, with $D_{\mathrm{ball}} := D(A_*)$ and enclosing ball $B(x_*, D_{\mathrm{ball}}) \supseteq A_*$. Comparing $A_*$ with $S_1$ ($D(S_1) \le 1$) gives $|A_*| \ge |S_1| \varepsilon^{p_{\mathrm{loc}}}$, so $\ln |A_*| \ge 3u/4 - u/4 = u/2$ (in particular $|A_*| \ge 2$ and $D_{\mathrm{ball}} = R(A_*) > \varepsilon$). For any closed ball $B(w, D_{\mathrm{ball}} / 4) \subseteq \mathbb{R}^r$, put $A' := A_* \cap B(w, D_{\mathrm{ball}} / 4)$. If $|A'| = 0$, $|A'|/|A_*| = 0$; if $|A'| = 1$, $|A'|/|A_*| \le e^{-u/2} < 4^{-p_{\mathrm{loc}}}$ (since $p_{\mathrm{loc}} \ln 4 = \frac{u \ln 4}{4 \ln(1/\varepsilon)} < \frac{u}{184} < \frac{u}{2}$); if $|A'| \ge 2$, then $D(A') = R(A') \le D_{\mathrm{ball}} / 4$, so optimality yields $|A'| / |A_*| \le (D(A')/D_{\mathrm{ball}})^{p_{\mathrm{loc}}} \le 4^{-p_{\mathrm{loc}}}$. Thus under the uniform law $\nu_0$ on $A_*$, every ball $B(w, D_{\mathrm{ball}} / 4)$ satisfies $\nu_0(B(w, D_{\mathrm{ball}} / 4)) \le 4^{-p_{\mathrm{loc}}}$, and every singleton $\{y\}$ satisfies $\nu_0(\{y\}) \le e^{-u/2}$.
+
+\emph{Step 3: Rescaling into the unit ball and binary relative entropy.} For each $y \in A_*$, put $\widetilde{v}_y := (v_y - x_*) / D_{\mathrm{ball}}$ (so $\|\widetilde{v}_y\| \le 1$, not necessarily of unit norm) and $X_y := \sqrt{r}\,\widetilde{v}_y$ ($\|X_y\| \le \sqrt{r} =: R_0$). Apply Lemma~\ref{lem:posterior-reg} to $\nu_0$ with $B := 10^6 r / p_{\mathrm{loc}}$ to obtain a single law $\nu$ on $A_*$ with $m_v := \mathbb{E}_\nu[\widetilde{v}_y]$, $u_y := \widetilde{v}_y - m_v$ ($\|u_y\| \le 2$), $G := \mathbb{E}_\nu[u_y u_y^\top] = \Sigma / r$, $s_{\mathrm{tr}} := \operatorname{tr}(G) = \mathbb{E}_\nu[\|u_y\|^2] \le 1$,
+\[
+  D(\nu \| \nu_0) \;\le\; \frac{33}{16} \cdot 10^{-6} p_{\mathrm{loc}}, \qquad
+  \|\Sigma\|_{\mathrm{op}} \;\le\; B, \qquad
+  \|K_4\|_F \;\le\; 11 B^{5/4} r^{3/4} \quad (116 < 121).
+\]
+Set $E_{\mathrm{in}} := \{y \in A_* : \|u_y\| \le 1/4\} = \{y \in A_* : v_y \in B(x_* + D_{\mathrm{ball}} m_v, D_{\mathrm{ball}} / 4)\}$, $q_0 := \nu_0(E_{\mathrm{in}}) \le 4^{-p_{\mathrm{loc}}}$, and $q_1 := \nu(E_{\mathrm{in}})$. By convexity of $t \ln t$ (data processing on $\{E_{\mathrm{in}}, E_{\mathrm{in}}^c\}$), $q_1 \ln(q_1/q_0) + (1 - q_1)\ln((1 - q_1)/(1 - q_0)) \le D(\nu \| \nu_0)$. Since binary entropy is at most $\ln 2$ and $(1 - q_1)\ln(1/(1 - q_0)) \ge 0$,
+\[
+  q_1 \;\le\; \frac{D(\nu \| \nu_0) + \ln 2}{p_{\mathrm{loc}} \ln 4} \;<\; \frac{1}{100}, \qquad
+  s_{\mathrm{tr}} \;>\; \frac{99}{100}\Bigl(\frac{1}{4}\Bigr)^2 \;=\; \frac{99}{1600} \;>\; \frac{1}{17}.
+\]
+Applying the same binary relative entropy inequality to any singleton $\{y\}$ ($\nu_0(\{y\}) \le e^{-u/2}$) avoids any unit-sphere identity and yields (using $2\ln(1/\varepsilon) > 8\ln C > 184$ and $u > 10^{700}$)
+\begin{equation}
+\label{eq:max-nu}
+  \max_{y \in A_*} \nu_y \;\le\; \frac{D(\nu \| \nu_0) + \ln 2}{u / 2} \;\le\; \frac{(33/16)\cdot 10^{-6}}{184} + \frac{2\ln 2}{u} \;<\; 2 \cdot 10^{-6}.
+\end{equation}
+
+\emph{Step 4: Singular covariance split and signed lower bound.} Put $a_y(x) := c_x^\top u_y$ and $I(\phi) := r \mathbb{E}_p[\phi]$. On $\operatorname{Sym}_r$ (of dimension $r(r + 1)/2 \le r^2$) with Frobenius inner product, $Q_y := u_y u_y^\top - G$ has covariance operator $\Gamma = \Gamma_0 + K_{\mathrm{op}}$, where $\langle R, \Gamma_0 R \rangle_F = 2\operatorname{tr}(R G R G)$ and $(K_{\mathrm{op}} R)_{ij} = \sum_{k,l} ((K_4)_{ijkl} / r^2) R_{kl}$. Setting $J_0 := |K_{\mathrm{op}}|$ and $J := \operatorname{tr}(J_0)$, Cauchy--Schwarz in $\operatorname{Sym}_r$ gives
+\begin{equation}
+\label{eq:J-bound}
+  J \;\le\; r \|K_{\mathrm{op}}\|_{\mathrm{HS}} \;=\; \frac{\|K_4\|_F}{r} \;\le\; 11 B^{5/4} r^{-1/4} \;=\; 11 \cdot 10^{15/2} r p_{\mathrm{loc}}^{-5/4}.
+\end{equation}
+The net exponent of $r$ in \eqref{eq:J-bound} is $+1 > 0$, so $r \le C K$ is the worst case on $[K/2, C K]$. Raising $M \sqrt{J}$ to the $8$-th power and substituting $p_{\mathrm{loc}} > K / (10^{57} C^8 \ln C)$ gives
+\begin{align}
+  M^8 J^4 &\;\le\; 10^8 C^8 \cdot 11^4 \cdot 10^{30} \cdot (C K)^4 \cdot \frac{(10^{57} C^8 \ln C)^5}{K^5} \nonumber \\
+          &\;=\; \frac{11^4 \cdot 10^{323} C^{52} (\ln C)^5}{K} \;\le\; 14641 \cdot 10^{-77} \;<\; 10^{-48}, \label{eq:M8J4}
+\end{align}
+so $M \sqrt{J} < 10^{-6}$. Also $\|G\|_F \le \sqrt{(B/r) s_{\mathrm{tr}}} \le \sqrt{B/r}$ yields $M \sqrt{B/r} = 10^4 C / \sqrt{p_{\mathrm{loc}}} < 10^{-100}$.
+
+Set $L_{\mathrm{op}} := \Gamma_0 + J_0 \succeq \Gamma \succeq 0$. Every positive-mass $Q_y$ lies in $\ker(L_{\mathrm{op}})^\perp = \operatorname{range}(L_{\mathrm{op}})$. Using the Moore--Penrose inverse $L_{\mathrm{op}}^+$, decompose $Q_y = Q_y^0 + Q_y^1$ with $Q_y^0 := \Gamma_0 L_{\mathrm{op}}^+ Q_y$ and $Q_y^1 := J_0 L_{\mathrm{op}}^+ Q_y$. Both are centered, and $\operatorname{Cov}(Q^0) = \Gamma_0 L_{\mathrm{op}}^+ \Gamma L_{\mathrm{op}}^+ \Gamma_0 \preceq \Gamma_0 L_{\mathrm{op}}^+ \Gamma_0 \preceq \Gamma_0$ (since $A_0 := (L_{\mathrm{op}}^+)^{1/2} \Gamma_0^{1/2}$ satisfies $A_0 A_0^\top \preceq I$, hence $A_0^\top A_0 \preceq I$), while $\operatorname{Cov}(Q^1) \preceq J_0$, giving $\mathbb{E}_\nu[\|Q_y^1\|_F^2] \le J$.
+
+Now expand $\mathbb{E}_\nu[I((S_y / n_y) a_y^2)] = A \mathbb{E}_\nu[\langle I_r - B_y, G + Q_y^0 + Q_y^1 \rangle_F]$:
+\begin{itemize}
+  \item The $G$ term is at least $A s_{\mathrm{tr}} - M \sqrt{B / r}$.
+  \item The $Q^1$ term loses at most $A M \sqrt{J} < 10^{-6}$ ($\langle I_r, Q_y^1 \rangle_F$ averages to $0$).
+  \item With $V_x := r c_x^\top G c_x$ and $R_{xy} := r c_x^\top Q_y^0 c_x$, we have $\mathbb{E}_\nu[R_{xy}] = 0$ and $\mathbb{E}_\nu[R_{xy}^2] \le 2 V_x^2$. Subtracting $A$ from $S_y / n_y$ and applying Cauchy--Schwarz in $\nu$ and $p$ bounds the $Q^0$ loss by $\sqrt{2 \mathbb{E}_p[V_x] \mathbb{E}_p[V_x \mathbb{E}_\nu[(S_y/n_y - A)^2]]}$, where $\mathbb{E}_p[V_x] \le s_{\mathrm{tr}} / (1 - w)$ and $\mathbb{E}_p[V_x \mathbb{E}_\nu[(S_y/n_y - A)^2]] \le ((1 - \eta_0)^{-2} + A^2) s_{\mathrm{tr}}/(1 - w) - 2 A(A s_{\mathrm{tr}} - M\sqrt{B/r}) \le (1 - A^2 + 10^{-10}) s_{\mathrm{tr}}$.
+  \item Replacing $S_y / n_y$ by $S_y$ costs at most $\frac{\eta_0}{1 - \eta_0} \frac{s_{\mathrm{tr}}}{1 - w} < 10^{-10} s_{\mathrm{tr}}$.
+\end{itemize}
+Since $(b_0 - 2/3)^2 = 2209/22500 > 1782/22500 = 2(1 - b_0^2)$ and $s_{\mathrm{tr}} > 1/17$, we obtain
+\begin{equation}
+\label{eq:signed-lb}
+  \mathbb{E}_\nu\bigl[I(S_y a_y^2)\bigr] \;>\; \frac{2}{3} s_{\mathrm{tr}}.
+\end{equation}
+
+\emph{Step 5: Recentered offset, sign replacement, and contradiction.} Substituting $v_y = x_* + D_{\mathrm{ball}} m_v + D_{\mathrm{ball}} u_y$ into $W_{xy} = \operatorname{sgn}(c_x^\top v_y + b_y(x))$ and dividing by $D_{\mathrm{ball}} > 0$ gives $W_{xy} = \operatorname{sgn}(a_y(x) + \widetilde{b}_y(x))$ strictly, where $\widetilde{b}_y(x) := (c_x^\top (x_* + D_{\mathrm{ball}} m_v) + b_y(x)) / D_{\mathrm{ball}}$ and $d_*(x) := (c_x^\top (x_* + D_{\mathrm{ball}} m_v) + b_*(x)) / D_{\mathrm{ball}}$. Outside $D_y$, $|\widetilde{b}_y(x) - d_*(x)| \le e_{\mathrm{mesh}} := \delta_{\mathrm{mesh}} / D_{\mathrm{ball}} \le 10^{18} C^4 K^{-10} / r$. Put $M_x := \mathbb{E}_\nu[a_y(x)^2] = c_x^\top G c_x \le 4$, $g_x := \mathbb{E}_\nu[H_{xy} a_y(x)]$, $H_x^0 := \mathbb{E}_\nu[H_{xy}]$, and $e_x := \nu(\{y : S_{xy} = -1\} \cup \{y : x \in D_y\})$.
+
+For each $y \in A_*$, $I(M_x S_y) = r \mathbb{E}_p[S_{xy} c_x^\top G c_x] = A n_y(s_{\mathrm{tr}} - \langle B_y, G \rangle_F) \ge A(1 - \eta_0)(s_{\mathrm{tr}} - M\sqrt{B/r})$. Averaging over $y \sim \nu$ and using $\mathbf{1}_{S_{xy} = -1} = (1 - S_{xy})/2$, $I(M_x) \le s_{\mathrm{tr}}/(1 - w)$, and $M_x \le 4$ yields
+\[
+  I(M_x e_x) \;\le\; \frac{1/(1 - w) - A(1 - \eta_0)}{2} s_{\mathrm{tr}} + \frac{M\sqrt{B/r}}{2} + 4 r \delta_{\mathrm{exc}} \;\le\; \frac{101}{10{,}000} s_{\mathrm{tr}}.
+\]
+Expanding squares and separating diagonal $y = y'$ (bounded via \eqref{eq:max-nu}) from off-diagonal $y \ne y'$ (bounded via $y + y' \notin D_{\mathrm{bad}}$ at degree~$2$) gives $I(g_x^2) \le (\max_y \nu_y / (1 - w) + r e^{-K/100}) s_{\mathrm{tr}} \le 3 \cdot 10^{-6} s_{\mathrm{tr}}$ and $I(M_x (H_x^0)^2) \le 3 \cdot 10^{-6} s_{\mathrm{tr}}$.
+
+Now replace $W_{xy}$ by $\operatorname{sgn}(a_y(x))$ row by row (at cost at most $2 a_y(x)^2$ whenever they disagree):
+\begin{itemize}
+  \item If $e_x > 1/8$, the cost is at most $2 M_x \le 16 e_x M_x$.
+  \item If $e_x \le 1/8$ and $|H_x^0| > 1/4$, the cost is at most $2 M_x \le 32 M_x (H_x^0)^2$.
+  \item If $e_x \le 1/8$ and $|H_x^0| \le 1/4$: when $|d_*(x)| > e_{\mathrm{mesh}}$, let $\sigma = -\operatorname{sgn}(d_*(x))$. The set $G_\sigma := \{y : H_{xy} = \sigma,\ S_{xy} = +1,\ x \notin D_y\}$ has $\nu(G_\sigma) \ge (1 - 1/4)/2 - 1/8 = 1/4$, and every $y \in G_\sigma$ obeys $\sigma a_y(x) > |d_*(x)| - e_{\mathrm{mesh}}$. Using $\mathbf{1}_{H_{xy} = \sigma} = (1 + \sigma H_{xy})/2$, $\mathbb{E}_\nu[a_y(x)] = 0$, and Cauchy--Schwarz on the deleted errors yields $\frac{1}{4}(|d_*(x)| - e_{\mathrm{mesh}}) \le |g_x|/2 + \sqrt{e_x M_x}$, hence $|d_*(x)| \le e_{\mathrm{mesh}} + 2|g_x| + 4\sqrt{e_x M_x}$ (which holds trivially when $|d_*(x)| \le e_{\mathrm{mesh}}$). On $x \in D_y$, replacement costs at most $8 \mathbb{E}_\nu[\mathbf{1}_{x \in D_y}]$; on $x \notin D_y$, sign disagreement requires $|a_y(x)| \le |d_*(x)| + e_{\mathrm{mesh}}$, costing at most $2(4\sqrt{e_x M_x} + 2(e_{\mathrm{mesh}} + |g_x|))^2 \le 32 \cdot \frac{101}{100} e_x M_x + 1616(e_{\mathrm{mesh}}^2 + g_x^2)$.
+\end{itemize}
+After sign replacement, $a_y(x) |a_y(x)| = \|u_y\|^2 (c_x^\top w_y)|c_x^\top w_y|$ ($w_y = u_y / \|u_y\|$, zero if $u_y = 0$), so \eqref{eq:walsh-good-single} gives $|\mathbb{E}_\nu[I(H_{xy} a_y |a_y|)]| \le (5 \cdot 10^6 C / K) s_{\mathrm{tr}} < 10^{-3} s_{\mathrm{tr}}$. Integrating all row costs gives
+\[
+  \mathbb{E}_\nu\bigl[I(S_y a_y^2)\bigr] \;\le\; \Bigl(32 \cdot \frac{101}{100} \cdot \frac{101}{10{,}000} + 1648 \cdot 3 \cdot 10^{-6} + 10^{-3}\Bigr) s_{\mathrm{tr}} + 1616 r e_{\mathrm{mesh}}^2 + 8 r \delta_{\mathrm{exc}} \;<\; 0.35 s_{\mathrm{tr}} \;<\; \frac{s_{\mathrm{tr}}}{2},
+\]
+contradicting \eqref{eq:signed-lb}. This proves Lemma~\ref{lem:residual-cover}.
+\end{proof}
+
+\subsection{Completion of the proof of Theorem~\ref{thm:poly-approx-main}}
+\label{subsec:proof-main}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly-approx-main}]
+Keep the hypotheses and notation of Lemmas~\ref{lem:base-frame}--\ref{lem:residual-cover} with $b' = g + 1$ and $s = k b'$. Because $k_{\max} = 410{,}000 C^2 \ge 4.1 \cdot 10^{25}$ and $10^8 k_{\max} \le g < 10^8 k_{\max} + 1$, we have $s \le k_{\max}(10^8 k_{\max} + 2) < 2 \cdot 10^{19} C^4 < 10^{20} C^4$, preserving $k/g \le 10^{-8}$ and $2 s (13 k \varepsilon)^2 < 2 \cdot 10^{20} C^4 (5.33 \cdot 10^{-12} C^{-2})^2 < 6 \cdot 10^{-3} < 1/100$.
+
+\emph{Step 1: Greedy residual cover on $Y$.} For any subspace $V \supseteq U$ of dimension at most $2t \le 2 k_{\max}$, greedily select labels $S_{\mathrm{sep}} \subseteq Y$ with $d_y \notin V$, pairwise good sums $y + y' \notin D_{\mathrm{bad}}$, and normalized residuals separated by more than $2\varepsilon$. By Lemma~\ref{lem:residual-cover}, $|S_{\mathrm{sep}}| \le e^u$. Outside the exceptional set $\bigcup_{y \in S_{\mathrm{sep}}} (y + D_{\mathrm{bad}})$ (original $q$-mass at most $e^{u - 2K/5}$), every $y \in Y$ with $d_y \notin V$ has normalized residual within $2\varepsilon$ of some $v_{y'}$ ($y' \in S_{\mathrm{sep}}$). Taking $\varepsilon$-nets on the unit spheres of $V \cap U^\perp$ and $\operatorname{span}(V \cap U^\perp, v_{y'})$ (each of dimension at most $k$, hence packable by at most $(1 + 2/\varepsilon)^k$ points) produces at most $(1 + e^u)(1 + 2/\varepsilon)^k$ unit vectors covering every unit vector in $\operatorname{span}(V, d_y) \cap U^\perp$ to distance $3\varepsilon$.
+
+\emph{Step 2: Contexts and nonfailed cells.} Inside the deterministic pools $P_1, \dots, P_k$ of Lemma~\ref{lem:union-bound}:
+\begin{itemize}
+  \item If $k = 1$ ($t = 0$, $U = \{0\}$, $P_1 = T$), apply Step~1 to $V = \{0\}$ with one empty context ($s_1 = 1$), placing the greedy exception set (mass $\le e^{-K/3}$) into one failed cell and partitioning remaining labels by nearest $2\varepsilon$-net center (at most $e^u \le e^{2u}$ nonfailed cells). Every pair in a nonfailed cell has $\|d_y - d_{y'}\| \le 4\varepsilon < 13\varepsilon$ and cofactor sign $-1$.
+  \item If $k \ge 2$, set $\omega := 1 / (1000 k (b')^{k+1})$. For each pool $P_i$, a context draws one independent label under $q|_{P_j}$ from each other pool $j \ne i$. Say a context separates $y, y' \in P_i$ if replacing $y$ by $y'$ flips any individual cofactor sign or moves the unit circuit by more than $13\varepsilon$. Drawing $s_1 := \lceil 4 K / \omega \rceil \le 5000 K k (b')^{k+1}$ independent contexts per pool misses a pair with separation probability $> \omega$ with probability at most $k 2^{2K} e^{-4K} < 1$; fix one such context list per pool. Since $b' < 4.2 \cdot 10^{13} C^2 < C^4$ and $5000 k < C^3$, we have $s_1 < K C^{4k+7}$, $\ln s_1 < 2\ln K + 5 k_{\max} \ln C$, and $\ln s_1 + u < K/15$.
+
+  For each context $j \in \{1, \dots, s_1\}$, let $Z_j \in \mathbb{R}^{t \times t}$ be the invertible matrix of $U$-coordinates of the $t$ context columns, let $L_j : \mathbb{R}^t \to \operatorname{span}(\text{context } j)$ be the linear lift $L_j z = \sum_{a=1}^t (Z_j^{-1} z)_a d_a^{(j)}$, put $w_j(y) := d_y - L_j z_y \in U^\perp$, and set $b_y := \min_{1 \le j \le s_1} \|w_j(y)\| > 0$ (positive by pool disjointness and linear independence of every $k \le r$ columns). Matching the coefficient of $d_y$ in the $1$-dimensional intersection $\operatorname{span}(d_y, \text{context } j) \cap U^\perp$ yields $q_I = (-1)^i \det(Z_j) w_j(y)$, so the unit circuit is $\operatorname{sgn}((-1)^i \det(Z_j))\, w_j(y)/\|w_j(y)\|$. Applying Step~1 to $V_j = \operatorname{span}(U, \text{context } j)$ ($\dim V_j \le 2t$) puts all exceptions in one failed cell of original $q$-mass at most $s_1 e^{u - 2K/5} \le e^{-K/3}$. For remaining $y \in P_i$, record a first minimizer $j_*$, a nearest $3\varepsilon$-center $v_*$ for $w_{j_*}(y)/b_y$, the strict signs of the $t$ linear forms $(Z_j^{-1}(z_y / b_y))_a$ (fixing all $k$ individual cofactor signs since $b_y > 0$), and for each $j$ the half-space indicators $\xi^\top u_j(y) > \delta_{\mathrm{tiny}}$ for $u_j(y) := v_* + (L_{j_*} - L_j)(z_y/b_y)$ against an $(\varepsilon/4)$-net of size at most $(1 + 8/\varepsilon)^k$ on the unit sphere of $\operatorname{span}(v_*, \operatorname{range}(L_{j_*} - L_j))$ (dimension $\le k$), with $\delta_{\mathrm{tiny}} > 0$ smaller than $\min(\{\varepsilon/8\} \cup \{\xi^\top u_j(y) : \xi^\top u_j(y) > 0\})$. Because $\|w_j(y)/b_y\| \ge 1$ and $\|w_j(y)/b_y - u_j(y)\| \le 3\varepsilon$, normalization shifts unit vectors by at most $6\varepsilon$ and $\|u_j(y)\| \ge 1 - 3\varepsilon > 1/2$. If two labels had $\|u_j(y)/\|u_j(y)\| - u_j(y')/\|u_j(y')\|\| > \varepsilon$, the unit vector along their difference would have an $(\varepsilon/4)$-net neighbor $\xi$ satisfying $\xi^\top u_j(y) > \varepsilon/8 > \delta_{\mathrm{tiny}}$ and $\xi^\top u_j(y') < -\varepsilon/8 < \delta_{\mathrm{tiny}}$, separating their records. Thus matching records force unit-circuit distance at most $6\varepsilon + \varepsilon + 6\varepsilon = 13\varepsilon$ and identical cofactor signs across all $s_1$ contexts, hence fresh-context separation probability at most $\omega$. Using $1 + 8/\varepsilon < C^6$ and counting affine hyperplane chambers in $\mathbb{R}^t$ on $z_y / b_y$, the number of nonfailed cells in $P_i$ is at most
+  \[
+    s_1 (1 + e^u)(1 + 2/\varepsilon)^k \bigl[1 + s_1((1 + 8/\varepsilon)^k + t)\bigr]^t \;\le\; 2 e^u K^{k+1} C^{10 k^2 + 18 k + 7} \;\le\; e^{2 u},
+  \]
+  since $2 k_{\max} \ln K + 20 k_{\max}^2 \ln C < u$.
+\end{itemize}
+
+\emph{Step 3: Joint draw and five simultaneous events.} Independently across $i = 1, \dots, k$, draw a cell $Q_i \subseteq P_i$ with probability $q(Q_i)/q(P_i)$, and conditionally draw $b' = g + 1$ i.i.d.\ labels from $q|_{Q_i}$ (slot~$0$ is representative $d_i$; slots $1, \dots, g$ are tests). Define five events:
+\begin{itemize}
+  \item $A_1$: no $Q_i$ is the failed cell. Since $q(T) > e^{-K/6}$, $\Pr(A_1^c) \le 2 k_{\max}^2 e^{-K/6} < 1/100$.
+  \item $A_2$: every nonfailed $Q_i$ satisfies $q(Q_i)/q(P_i) \ge e^{-3u}$. By the $e^{2u}$ cell bound, $\Pr(A_1 \cap A_2^c) \le k_{\max} e^{-u} < 1/100$. (On $A_1 \cap A_2$, the deterministic cell-sum bound \eqref{eq:det-sum} holds with zero failure probability.)
+  \item $A_3$: every single-slot transversal exchange fails to separate. For $k = 1$, $\Pr(A_1 \cap A_3^c) = 0$. For $k \ge 2$, fixing a pool $i$, two slots in $P_i$, and one slot in each $j \ne i$ ($k(b')^{k+1}$ choices), the unconditional marginal in each pool $j \ne i$ is $q|_{P_j}$, independent of pool $i$, so $\Pr(A_1 \cap A_3^c) \le k(b')^{k+1} \omega = 1/1000 < 1/100$. On $A_1 \cap A_3$, telescoping $k$ single-slot swaps shows that all $(b')^k$ transversals share identical individual cofactor signs and lie within distance $13 k \varepsilon$ of $v$.
+  \item $A_4$: all $s$ drawn labels have pairwise good sums ($y_\alpha + y_\beta \notin D_{\mathrm{bad}}$, excluding repeats since $0 \in D_{\mathrm{bad}}$). Conditioning solely on $(Q_1, \dots, Q_k) \in A_1 \cap A_2$ (where $q(Q_i) > e^{-K/6}$), Lemma~\ref{lem:base-frame}(2) gives $\Pr(A_4^c \mid Q) \le s^2 e^{-7K/30} < 1/100$, so $\Pr(A_1 \cap A_2 \cap A_4^c) < 1/100$. On $A_4$, expanding $\overline{H}_i^2$ gives $\int \overline{H}_i^2 \, d\mu_v \le 2/g + r e^{-K/100} \le 3/g$, verifying the second bound in \eqref{eq:emp-hyp}.
+  \item $A_5$: the first empirical bound $\sum_{i=1}^k \int |\widehat{s}_i - s_i|^2 \, d\mu_v \le 200 k / g$ holds. Conditioning solely on $(Q_1, \dots, Q_k) \in A_1 \cap A_2$ and the $k$ representatives $(d_1, \dots, d_k)$ (fixing $v$, never conditioning on $A_3$, $A_4$, or test draws), the $g$ tests per pool remain conditionally i.i.d.\ from $q|_{Q_i}$, giving expected squared error at most $k / ((1 - w) g) \le 2 k / g$. By Markov's inequality, $\Pr(A_1 \cap A_2 \cap A_5^c) \le 1/100$.
+\end{itemize}
+By the exact inclusion $(A_1 \cap A_2 \cap A_3 \cap A_4 \cap A_5)^c \subseteq A_1^c \cup (A_1 \cap A_2^c) \cup (A_1 \cap A_3^c) \cup (A_1 \cap A_2 \cap A_4^c) \cup (A_1 \cap A_2 \cap A_5^c)$, the combined failure probability is at most $5/100 < 1$. Fix one realization where all five events occur jointly.
+
+\emph{Step 4: Circuit contradiction.} By Lemma~\ref{lem:union-bound}, $\int_{\bigcap_{i=1}^k E_i^c} d\mu_v > 4/5$. Let $V_{\mathrm{all}}$ be the span of all $s$ sampled column vectors ($\dim V_{\mathrm{all}} \le s$). For any row $x \in \bigcap_{i=1}^k E_i^c$ with $c_x^\top v \ne 0$, both strict signs appear among the $g$ test labels in every pool $i$. Choosing in each pool a test label whose signed cofactor summand has sign opposite to $c_x^\top v$ (using the common cofactor signs from $A_3$, including $k = 1$) yields a transversal circuit $v' \in V_{\mathrm{all}}$ with $\operatorname{sgn}(c_x^\top v') = -\operatorname{sgn}(c_x^\top v)$ and $\|v - v'\| \le 13 k \varepsilon$. Hence $|c_x^\top v| \le |c_x^\top (v - v')| \le 13 k \varepsilon \|P_{V_{\mathrm{all}}} c_x\|$. Squaring and integrating over $\bigcap_{i=1}^k E_i^c$ against $r dp(x)$ gives
+\[
+  \frac{4}{5} \;<\; \int_{\bigcap_{i=1}^k E_i^c} d\mu_v \;\le\; (13 k \varepsilon)^2 \mu_{V_{\mathrm{all}}}(\mathrm{all}) \;\le\; 2 s (13 k \varepsilon)^2 \;<\; \frac{1}{100},
+\]
+a contradiction. This proves \eqref{eq:poly-approx-CK}.
+
+\emph{Step 5: Exact chained inversion for \eqref{eq:poly-approx-explicit}.} Let $K \ge K_* := 10^{30000}$ and set the real number $C := (K / (10^{400} (\ln K)^5))^{1/52}$. Because $K / (\ln K)^5$ is strictly increasing for $\ln K > 5$ and $\ln K_* = 30000 \ln 10 \in (69000, 69078) \subseteq (5, 10^5)$, we have
+\[
+  C^{52} \;\ge\; \frac{K_*}{10^{400} (\ln K_*)^5} \;>\; 10^{30000 - 400 - 25} \;=\; 10^{29575} \;>\; (10^{10})^{52},
+\]
+so $C > 10^{568} \ge 10^{10}$. Since $C < K^{1/52} < K$, we have $\ln C < \ln K$ and thus $10^{400} C^{52} (\ln C)^5 < K$. Applying \eqref{eq:poly-approx-CK} and using $400 < 416 = 8 \cdot 52$ gives
+\[
+  r_K \;>\; C K \;=\; 10^{-400 / 52} \frac{K^{1 + 1/52}}{(\ln K)^{5/52}} \;>\; 10^{-8} \frac{K^{1 + 1/52}}{(\ln K)^{5/52}}.
+\]
+Raising the second inequality $10^{-8} K^{1 + 1/52} / (\ln K)^{5/52} > K^{1 + 1/53}$ to the $52 \cdot 53 = 2756$-th power shows it is equivalent to $K / (\ln K)^{265} > 10^{8 \cdot 2756} = 10^{22048}$. Since $K^{1/265} / \ln K$ is strictly increasing for $\ln K > 265$ and $\ln K_* > 69000 > 265$, checking $K = K_*$ via $(\ln K_*)^{265} < 10^{1325}$ gives $10^{22048} (\ln K_*)^{265} < 10^{23373} < 10^{30000} = K_*$, proving \eqref{eq:poly-approx-explicit}.
+\end{proof}
+
+\subsection{Parametric barrier, intermediate regimes, and eight-row exponent ledger}
+\label{subsec:parametric-barrier}
+
+Theorem~\ref{thm:poly-approx-main} ($P = 52$) is the sharpest bound in our pooled approximate sign-rank progression. For historical context, we briefly summarize three weaker progression milestones whose complete standalone derivations are omitted here (their parameter and inversion checks are archived in the companion records and verification scripts of Section~\ref{sec:verification}). Outside the eight-row free-parameter pooled table (Table~\ref{tab:exponent-ledger}), an initial fixed-cover two-stage scheme sets $R \ge 10^{250}$ and $K \ge R^{490000}$ to obtain $r_K > R^{10} K$, hence $r_K > \frac{1}{2} K^{1 + 1/49000} > K^{1 + 1/50000}$ for $K \ge 10^{122500000}$ (both on $n = T$ pools and on $n = k$ single-circuit pools). Within the free-parameter pooled family, introducing residual covers, the contraction of Lemma~\ref{lem:posterior-reg}, and enclosing-ball localization yields two weaker intermediate two-stage milestones (Rows~6 and~7 of Table~\ref{tab:exponent-ledger}) before the single joint optimization of Lemma~\ref{lem:joint-opt}:
+\begin{itemize}
+  \item \emph{Uncentered two-stage $U_1$-absorption ($P = 82$, Row~6):} running Stage~1 on $B_y$ ($Y \to Y_0$, $c_1 = 4.1 \cdot 10^{10} C^4 / K$), Stage~2 on uncentered $S_{\cdot, y} \in L^2(\mu_F)$ ($Y_0 \to Y_1$, $c_2 = 10^{44} C^{12}/K$, $u = K / (2 \cdot 10^{55} C^{14})$), absorbing eigenvalues above $2\tau_F$ of $P_{F^\perp} B_{Y_1} P_{F^\perp}$ into $U_1 \subseteq F^\perp$, and cancelling independent-cell Frobenius variance $\mathbb{E}[\|\sum_{i=1}^k (B_{Q_i} - B_{P_i})\|_F^2] = \sum_{i=1}^k \mathbb{E}[\|B_{Q_i} - B_{P_i}\|_F^2]$ yields $r_K > C K$ for $K \ge 10^{400} C^{82} (\ln C)^5$ and $r_K > 5 \cdot 10^{-6} K^{1 + 1/82} / (\ln K)^{5/82} > K^{1 + 1/83}$ for $K \ge 10^{40000}$. (Applying Hoeffding concentration on $[-1, 1]$ and Walsh Parseval further reduces test counts to $g = \lceil 800{,}000 \ln(2000 k) \rceil = O(\ln(2k))$ and $1/\varepsilon = O(C^3 \sqrt{\ln C})$.)
+  \item \emph{Centered $L^2(\mu_F)$ bootstrap ($P = 72$, Row~7):} centering Stage~2 to $f_y = S_{\cdot, y} - A \in L^2(\mu_F)$ lowers the Stage~2 norm charge from $2 D_F = O(C^6)$ to $O(C^4)$ via $(s_{Y_1} - A)^2 \le 2(s_{Y_1} - A)_+ + 2(A - s_{Y_1})_+$ and absorbs the $R$-feedback term $(c_2 / 2) R \le 10^{12} C^4$ with $c_2 = 10^{44} C^{10}/K$ and $u = K / (2 \cdot 10^{55} C^{12})$, yielding $r_K > C K$ for $K \ge 10^{400} C^{72} (\ln C)^5$ and $r_K > 10^{-6} K^{1 + 1/72}/(\ln K)^{5/72} > K^{1 + 1/73}$ for $K \ge 10^{40000}$.
+\end{itemize}
+
+The next theorem proves that $P = 52$ is the exact parametric minimum of the displayed worst-case charge system underlying Lemma~\ref{lem:joint-opt} and Lemma~\ref{lem:residual-cover}.
+
+\begin{theorem}[Parametric barrier of the joint-optimization charge system]
+\label{thm:parametric-barrier}
+Fix the structural scales $M = \Theta(C)$, $k = \Theta(C^2)$, $\tau = O(1/k) = O(C^{-2})$, and $D = \Omega(M^2 / \tau^2) = \Omega(C^6)$ of Lemma~\ref{lem:joint-opt}, and parameterize $c_2 = \Theta(C^{\alpha_c} / K)$, $u = \Theta(K / C^{\alpha_u})$ (so $b := \alpha_u + 1$), and $a = \Theta(C^{\alpha_a})$ by real exponents $(\alpha_c, \alpha_u, \alpha_a)$. Consider the four displayed worst-case charge inequalities:
+\begin{itemize}
+  \item[\textnormal{(C1)}] Trace, Frobenius, and feedback absorption under $L = O(K / k) = O(K / C^2)$:
+  \[
+    \alpha_c \;\ge\; 6, \qquad \alpha_a \;\le\; \alpha_c - 4.
+  \]
+  \item[\textnormal{(C2)}] Disjoint Cauchy--Schwarz charge $k c_2 u = O(1)$ on $F$:
+  \[
+    2 + \alpha_c - \alpha_u \;\le\; 0 \qquad (\text{equivalently } \alpha_u \ge \alpha_c + 2).
+  \]
+  \item[\textnormal{(C3)}] Matrix-error sum on $F^\perp$: deterministic triangle sum $k^2 c_2 u / a = O(1)$ requires $\alpha_a \ge 4 + \alpha_c - \alpha_u$ (while independent-cell variance $k c_2 u / a = O(1)$ relaxes this to $\alpha_a \ge 2 + \alpha_c - \alpha_u$).
+  \item[\textnormal{(C4)}] Worst-case localized fourth-cumulant contraction $M^8 J^4 = O(1)$ from \eqref{eq:J-bound} at $r = C K$ and $s_{\mathrm{tr}} = \Theta(1)$:
+  \[
+    P \;=\; 12 + 5 \alpha_u \;=\; 7 + 5 b.
+  \]
+\end{itemize}
+Then every feasible tuple $(\alpha_c, \alpha_u, \alpha_a)$ satisfies $\alpha_c \ge 6$, $\alpha_u \ge 8$ ($b \ge 9$), and $P \ge 52$, with unique deterministic-sum optimum $(\alpha_c, \alpha_u, \alpha_a, P) = (6, 8, 2, 52)$. Relaxing \textnormal{(C3)} to independent-cell variance cannot reduce $\alpha_c < 6$, $\alpha_u < 8$, or $P < 52$.
+\end{theorem}
+
+\begin{proof}
+In (C1), paying the worst-case trace charge $M\sqrt{D} = \Theta(C^4)$ and Frobenius charge $a M^2 = \Theta(C^{\alpha_a + 2})$ from $c_2 L = O(C^{\alpha_c - 2})$ requires $\alpha_c - 2 \ge 4$ and $\alpha_a + 2 \le \alpha_c - 2$, while absorbing the $D/K = \Theta(C^6/K)$ feedback inside $c_2$ independently forces $\alpha_c \ge 6$. Multiplying $\alpha_c \ge 6$ by $5$ and $\alpha_u - \alpha_c \ge 2$ from (C2) by $5$ and summing gives $5\alpha_u \ge 40$, so $\alpha_u \ge 8$, $b = \alpha_u + 1 \ge 9$, and $P = 12 + 5\alpha_u \ge 52$. At $(\alpha_c, \alpha_u) = (6, 8)$, (C1) gives $\alpha_a \le 2$ while the deterministic-sum inequality in (C3) gives $\alpha_a \ge 4 + 6 - 8 = 2$, uniquely pinning $(\alpha_c, \alpha_u, \alpha_a, P) = (6, 8, 2, 52)$. The dual certificate $5\alpha_c + 5(\alpha_u - \alpha_c) \ge 40$ does not use (C3), so relaxing (C3) to variance ($\alpha_a \ge 0$) leaves $P \ge 52$ unchanged.
+\end{proof}
+
+Table~\ref{tab:exponent-ledger} summarizes the eight-row free-parameter pooled exponent ledger (with the fixed-cover $P = 49000$ baseline lying outside this table), comparing the uncontracted mixed Frobenius bound ($\|K_4\|_F^2 = O(B^{9/4} r^{7/4})$, yielding $P_{\mathrm{first}} = 15 + 9 b + 16 d$ when $u = \Theta(K/C^{b-1})$ and $s_{\mathrm{tr}} = \Omega(C^{-d})$) against Lemma~\ref{lem:posterior-reg}'s contracted bound ($P_{\mathrm{contr}} = 7 + 5 b + 8 d$). Theorem~\ref{thm:parametric-barrier} establishes necessity only for the displayed worst-case charges (C1)--(C4); it does not assert sharpness of $r_K$ or of all regularized posteriors.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Eight-row exponent ledger in the free-parameter pooled residual-cover framework ($u = \Theta(K / C^{b - 1})$, $s_{\mathrm{tr}} = \Omega(C^{-d})$, $P_{\mathrm{first}} = 15 + 9 b + 16 d$, $P_{\mathrm{contr}} = 7 + 5 b + 8 d$; CS denotes Cauchy--Schwarz and MEB denotes minimum-enclosing-ball localization; the fixed-cover $P = 49000$ baseline lies outside this table).}
+\label{tab:exponent-ledger}
+\begin{tabular}{@{}clrrrrl@{}}
+\toprule
+Row & Proof regime & $b$ & $d$ & $P_{\mathrm{first}}$ & $P_{\mathrm{contr}}$ & Log factor \\
+\midrule
+1 & Unmodified charges ($u \sim K/C^{18}$), untrimmed ($s_{\mathrm{tr}} = \Omega(C^{-31})$) & $19$ & $31$ & $682$ & $350$ & $1$ \\
+2 & Unmodified charges ($u \sim K/C^{18}$), trimmed ($s_{\mathrm{tr}} \sim \varepsilon^2$, $\varepsilon \sim C^{-6}$) & $19$ & $12$ & $378$ & $198$ & $1$ \\
+3 & Disjoint CS on $F$ and tests ($u \sim K/C^{16}$, $\varepsilon \sim C^{-4}$), trimmed & $17$ & $8$ & $296$ & $156$ & $1$ \\
+4 & Disjoint CS + logarithmic tests ($g \sim \ln(2k)$, $\varepsilon \sim C^{-3}(\ln C)^{-1/2}$) & $17$ & $6$ & $264$ & $140$ & $(\ln C)^8$ \\
+5 & Disjoint CS ($u \sim K/C^{16}$) + MEB localization ($s_{\mathrm{tr}} > 1/17$) & $17$ & $0$ & $168$ & $92$ & $(\ln C)^5$ \\
+6 & Two-stage $U_1$-absorption + cell variance ($u \sim K/C^{14}$) + MEB & $15$ & $0$ & $150$ & $82$ & $(\ln C)^5$ \\
+7 & Centered $L^2(\mu_F)$ bootstrap ($u \sim K/C^{12}$) + MEB & $13$ & $0$ & $132$ & $72$ & $(\ln C)^5$ \\
+8 & Single joint optimization $(T, P)$ ($u \sim K/C^8$) + MEB (Thm.~\ref{thm:poly-approx-main}) & $9$ & $0$ & $96$ & $52$ & $(\ln C)^5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Unconditional refutation of the universal circuit-availability premise}
+\label{subsec:premise-p}
+
+A natural alternative to the direct single-circuit union bound of Lemma~\ref{lem:union-bound} is to form $T = 10^{12}(C + 1)^4$ pools ($M = 10 C$, $m = 1600 M^2 = 160{,}000 C^2$), enforce only individual event moment bounds $\mathbb{E}[\mathbf{1}_{E_i} X_0 X_0^\top] \preceq \frac{1}{8} I_{V_0}$, and seek a universal existential guarantee that some available $k$-subset $I \subseteq G := \{i \in [T] : E_i \text{ fails}\}$ ($1 \le t \le m$, $k = t + 1$) retains nonnegligible correlation with $X_0$. Given a linearly independent unit frame $(d_1, \dots, d_T)$ and a $t$-dimensional subspace $U$ whose projections $P_U d_i$ (with coordinates $z_i \in \mathbb{R}^t$ in an orthonormal basis of $U$) are $t$-wise independent, define for each increasing $k$-subset $I = (i_1 < \dots < i_k) \subseteq [T]$ the cofactor circuit $q_I := \sum_{j=1}^k (-1)^j \det(z_{I \setminus \{i_j\}}) d_{i_j}$, its unit normalization $v_I := q_I / \|q_I\|$, and $V_0 := \operatorname{span}\{v_I : |I| = k\}$. Formally, \emph{Premise~$\mathsf{P}$} asks whether for all sufficiently large $C$, every $1 \le t \le m$, every such $(d_i)$ and $U$, and every finite probability space $(X_0, E_1, \dots, E_T)$ with $X_0 \in V_0$ satisfying $\frac{49}{50} I_{V_0} \preceq \mathbb{E}[X_0 X_0^\top] \preceq 2 I_{V_0}$ and $\mathbb{E}[\mathbf{1}_{E_i} X_0 X_0^\top] \preceq \frac{1}{8} I_{V_0}$ ($1 \le i \le T$) obey
+\begin{equation}
+\label{eq:premise-p}
+  \mathbb{E} \max_{\substack{|I| = k \\ I \subseteq G}} |\langle X_0, v_I \rangle|^2 \;\ge\; \frac{1}{T}.
+\end{equation}
+The following proposition refutes Premise~$\mathsf{P}$ unconditionally at every $C \ge 1$, demonstrating why the direct $n = k$ union bound of Lemma~\ref{lem:union-bound} is essential.
+
+\begin{proposition}[Balanced $64$-bucket refutation of Premise~$\mathsf{P}$]
+\label{prop:premise-p-disproof}
+For every integer $C \ge 1$ and every real $\xi > 0$, there exist an integer $t$ with $1 \le t \le m = 160{,}000 C^2$ and data satisfying every hypothesis of Premise~$\mathsf{P}$, with orthonormal columns $d_i = e_i \in \mathbb{R}^T$, exact second moment $\mathbb{E}[X_0 X_0^\top] = I_{V_0}$, and deterministic available count $|G| = 63 T / 64 + 1 > 63 T / 64$, such that
+\[
+  \mathbb{E}\|P_{W(G)} X_0\|^2 \;<\; \xi, \qquad W(G) \;:=\; \operatorname{span}\{e_i : i \in G\} \cap U^\perp.
+\]
+Because every available unit circuit $v_I$ ($|I| = k$, $I \subseteq G$) lies in $W(G)$, the left side of \eqref{eq:premise-p} is at most $\mathbb{E}\|P_{W(G)} X_0\|^2 < \xi$. Setting $\xi = 1 / T$ (or $\xi = T^{-c}$ for any $c > 0$) refutes Premise~$\mathsf{P}$ at every $C \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Set $b := \lfloor \log_2 T \rfloor + 1$ and $L := 8(2b + 1)$, so $T^2 < 2^{2b}$ and $2^{L/8} = 2^{2b+1} > 2 T^2$. Since $64 \mid 10^{12}$, $64$ divides $T = 10^{12}(C + 1)^4$ for every $C \ge 1$. Draw $L$ independent uniform balanced partitions $h_1, \dots, h_L : [T] \to [64]$ whose buckets each have exact cardinality $T / 64$. For any fixed distinct pair $(i, j)$, the single-partition collision probability is $p_{\mathrm{coll}} = \frac{T/64 - 1}{T - 1} < \frac{1}{64}$, so the collision count $D_{ij} := \sum_{a=1}^L \mathbf{1}_{h_a(i) = h_a(j)}$ satisfies $\mathbb{E}[8^{D_{ij}}] = (1 + 7 p_{\mathrm{coll}})^L < (71/64)^L$. By Markov's inequality and the exact integer check $2 \cdot 71^8 = 1{,}291{,}507{,}062{,}491{,}522 < 2{,}251{,}799{,}813{,}685{,}248 = 8 \cdot 64^8$,
+\[
+  \Pr(D_{ij} \ge L / 8) \;<\; \Bigl(\frac{71^8}{8 \cdot 64^8}\Bigr)^{L/8} \;<\; 2^{-L/8} \;<\; \frac{1}{2 T^2} \;<\; \binom{T}{2}^{-1}.
+\]
+Fix a deterministic family $(h_1, \dots, h_L)$ in which every distinct pair collides strictly fewer than $L / 8$ times.
+
+Let $U_* \subseteq \mathbb{R}^T$ be the span of all $64 L$ bucket indicator vectors $\mathbf{1}_{\{h_a = c\}}$, and set $t := \dim U_* \ge 1$. Since $10^{12} < 2^{40}$ and $C + 1 \le 2^C$, we have $T < 2^{40 + 4C}$, hence $b \le 40 + 4C$ and $1 \le t \le 64 L \le 512(81 + 8C) \le 45{,}568 C^2 < 160{,}000 C^2 = m$, while $k = t + 1 < \sqrt{T} < 63 T / 64$. Perturbing an orthonormal row basis of $U_*$ outside the zero locus of $\prod_{|S| = t} \det(Z_S)$ produces a $t$-dimensional subspace $U$ whose projections of $d_i = e_i$ are $t$-wise linearly independent and satisfy $\|P_U - P_{U_*}\|_{\mathrm{op}} < \delta := \sqrt{\xi} / T$. Every cofactor circuit $v_I$ lies in $U^\perp$, and fixing any $t$-subset $S_0$ shows that $\{v_{S_0 \cup \{j\}} : j \notin S_0\}$ spans $U^\perp$, so $V_0 = U^\perp$ and $v_I \in W(G)$ whenever $I \subseteq G$.
+
+Draw $(J, a)$ uniformly from $[T] \times [L]$, put $X_0 := \sqrt{T} P_{U^\perp} e_J \in V_0$, and set $E_i := \{i \ne J \text{ and } h_a(i) = h_a(J)\}$. Then $\mathbb{E}[X_0 X_0^\top] = P_{U^\perp} I_T P_{U^\perp} = I_{V_0}$. For each $i \in [T]$, $p_{ij} := \Pr(E_i \mid J = j)$ satisfies $p_{ii} = 0$ and $p_{ij} = D_{ij} / L < 1/8$ for $j \ne i$, so $\mathbb{E}[\mathbf{1}_{E_i} X_0 X_0^\top] = P_{U^\perp} \operatorname{diag}(p_{i1}, \dots, p_{iT}) P_{U^\perp} \preceq \frac{1}{8} I_{V_0}$. At every outcome $(J, a)$, exactly $T/64 - 1$ indices are erased, so $J \in G$ and $|G| = 63 T / 64 + 1 \ge k$. Moreover, $w_{J, a} := \mathbf{1}_{\{i : h_a(i) = h_a(J)\}} \in U_*$ agrees with $e_J$ coordinatewise on $G$ and has $\|w_{J, a}\| = \sqrt{T}/8$. Hence for every unit vector $v \in W(G)$,
+\[
+  |\langle X_0, v \rangle| \;=\; \sqrt{T}|\langle e_J, v \rangle| \;=\; \sqrt{T}|\langle w_{J, a}, v \rangle| \;=\; \sqrt{T}|\langle (P_{U_*} - P_U) w_{J, a}, v \rangle| \;\le\; \sqrt{T}\,\delta \frac{\sqrt{T}}{8} \;<\; T \delta,
+\]
+yielding $\mathbb{E}\|P_{W(G)} X_0\|^2 < T^2 \delta^2 / 64 < \xi$.
+\end{proof}
+
+\begin{remark}
+Evaluating degree-$\le 3$ polynomials over $\mathbb{F}_\ell$ ($\ell \ge 5$ prime, $n = \ell^4$, $h_a(f) = f(a)$) yields an exact incidence rank $t = \ell^2 - \ell + 1$, $k = \ell^2 - \ell + 2 < \sqrt{n}$, and pair collision probability at most $3 / \ell$ for each distinct pair (giving erasure moment bound $p_e = 3 / \ell < 3 / \sqrt{k}$) with the same collapse $\mathbb{E}\|P_{W(G)} X_0\|^2 < \xi$, showing that even sharpening the erasure bound $1/8$ down to $3/\sqrt{k}$ cannot rescue an unconditional existential selection bound without extra structure.
+\end{remark}
+
+\subsection{Shifted de la Vall\'ee Poussin monomial Walsh barrier}
+\label{subsec:dvp-barrier}
+
+The rank floor $r \ge K/2$ and good-single estimate \eqref{eq:walsh-good-single} in Lemma~\ref{lem:base-frame} approximate $g(t) = t |t|$ by a polynomial $P(t) = \sum_{j=0}^d a_j t^j$ and apply Walsh orthogonality monomial by monomial. The following theorem shows that this entire class of absolute-coefficient $\ell_1$-monomial Walsh recovery bounds hits an unconditional $\Omega(r / K^2)$ barrier, ruling out stretched-exponential bounds $r = 2^{K^{\Omega(1)}}$ via absolute-coefficient monomial $\ell_1$-Walsh polynomial approximation, $49/50$ comparison-floor variational tilt tuning, or affine sub-Hadamard restriction under general position and $2^{K'} \ge r$ alone.
+
+\begin{theorem}[Monomial Walsh, variational tilt, and affine restriction barriers]
+\label{thm:dvp-barrier}
+Put $g(t) = t |t|$ on $[-1, 1]$.
+\begin{enumerate}
+  \item For every polynomial $P(t) = \sum_{j=0}^d a_j t^j$ of arbitrary degree $d \ge 0$ satisfying $\sum_{j=0}^d |a_j| \le M_1$ with $M_1 \ge 100$,
+  \begin{equation}
+  \label{eq:dvp-l1-floor}
+    \sup_{t \in [-1, 1]} \bigl|t |t| - P(t)\bigr| \;>\; \frac{1}{10^6 (\ln M_1)^2}.
+  \end{equation}
+  \item For every integer $K \ge 14$, every pair of probability laws $p, q$ on $\mathbb{F}_2^K$, and every real polynomial $P(t) = \sum_{j=0}^d a_j t^j$,
+  \begin{equation}
+  \label{eq:monomial-walsh-floor}
+    \sup_{t \in [-1, 1]} \bigl|t |t| - P(t)\bigr| + \Bigl(\sum_{j=0}^d |a_j|\Bigr) \sqrt{N \max p \max q} \;>\; \frac{1}{200{,}000 K^2}.
+  \end{equation}
+  Multiplying by $r$ in the recovery bound yields an unconditional $\Omega(r / K^2)$ divergence whenever $r = \omega(K^2)$.
+  \item In the variational objective $A / (P_0(p) P_0(q))^{\lambda / \eta}$ with fixed comparison threshold $b_0 = 49/50$, for every $0 < \lambda < \ln(50/49) / (2 K \ln 2)$ (in particular every $0 < \lambda \le 1 / (70 K)$), a $1 \times 1$ point mass on any entry $(x_0, y_0)$ with $S_{x_0 y_0} = +1$ attains objective value $2^{-2 K \lambda} > 49/50 = b_0$ (with $N \max p \max q = N$). Consequently, no argument that lower-bounds the uniform-law objective solely by the fixed floor $49/50$ can exclude point-mass concentration in this regime (even though the point mass does not beat the actual uniform agreement $\mathbb{E}_{\mathrm{unif}}[S]$ whenever $\mathbb{E}_{\mathrm{unif}}[S] \ge 2^{-2 K \lambda}$, for instance when $W = H_K$ gives $\mathbb{E}_{\mathrm{unif}}[S] = 1$). Conversely, raising $\lambda$ above $1/K$ strictly increases $r L_0 = r \lambda(1 + \eta) > r/K$ without lowering the universal floor $N \max p \max q \ge 2^{-K}$.
+  \item Let $(x_0 + V_0) \times (y_0 + W_0) \subseteq \mathbb{F}_2^K \times \mathbb{F}_2^K$ be any $K'$-dimensional affine coset pair with integer $K' > 0$ satisfying the nondegenerate bilinear pairing condition $V_0 \cap W_0^\perp = \{0\}$. Then restricting $H_K$ to $(x_0 + V_0) \times (y_0 + W_0)$ produces a diagonally signed copy of $H_{K'}$. Moreover, for any rank-$r$ matrix $X = U V^\top \in \mathbb{R}^{N \times N}$ ($r \ge 1$) in general position (every $r \times r$ submatrix nonsingular) satisfying $2^{K'} \ge r$, restricting $X$ to $(x_0 + V_0) \times (y_0 + W_0)$ preserves exact rank $r' = r$, so $r' / (K')^2 = r / (K')^2 \ge r / K^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (1).} Recall from \eqref{eq:cheb-coeffs} that $g(\cos\theta)$ has odd cosine coefficients $c_j = -\frac{8}{\pi} \frac{\sin(j\pi/2)}{j(j^2 - 4)}$ and vanishing even coefficients. Fix an integer $N_0 \ge 2$. Let $F_n(\phi) := 1 + 2\sum_{m=1}^{n-1} (1 - m/n) \cos(m\phi) \ge 0$ be the normalized Fej\'er kernel ($\|F_n\|_{L^1} = 1$ under $d\phi/(2\pi)$), let $W_n := 2 F_{2n} - F_n$ be the de la Vall\'ee Poussin kernel ($\|W_n\|_{L^1} \le 3$), and define $U_{N_0}(\phi) := W_{4 N_0}(\phi) - W_{N_0}(\phi)$ ($\|U_{N_0}\|_{L^1} \le 6$). Its exponential Fourier coefficients $a_m = \widehat{U}_{N_0}(m)$ obey $a_m = 0$ for $|m| \le N_0$ and $|m| \ge 8 N_0$, $0 \le a_m \le 1$ everywhere, and $a_m = 1$ for $2 N_0 \le |m| \le 4 N_0$, so $U_{N_0}(\phi) = 2\sum_{m = N_0 + 1}^{8 N_0 - 1} a_m \cos(m\phi)$. Setting $\delta := \pi / (8 N_0)$, define the even shifted kernel
+\[
+  K_{N_0}(\theta) \;:=\; U_{N_0}\bigl(\theta - \tfrac{\pi}{2} - \delta\bigr) - U_{N_0}\bigl(\theta - \tfrac{\pi}{2} + \delta\bigr) + U_{N_0}\bigl(\theta + \tfrac{\pi}{2} + \delta\bigr) - U_{N_0}\bigl(\theta + \tfrac{\pi}{2} - \delta\bigr).
+\]
+Then $\|K_{N_0}\|_{L^1} \le 24$, and $K_{N_0}$ has zero Fourier modes for $|m| \le N_0$, so it is orthogonal to every polynomial $Q(\cos\theta)$ of degree at most $N_0$. Applying $\cos(m(\theta - \alpha)) + \cos(m(\theta + \alpha)) = 2\cos(m\alpha)\cos(m\theta)$ and $\cos(m(\pi/2 + \delta)) - \cos(m(\pi/2 - \delta)) = -2\sin(m\pi/2)\sin(m\delta)$ shows that the $m$-th cosine coefficient of $K_{N_0}$ vanishes for even $m$ and equals $-8 a_m \sin(m\pi/2)\sin(m\delta)$ for odd $m \ge 1$.
+
+For every odd $m \in (N_0, 8 N_0)$, $m\delta \in (\pi/8, \pi)$ gives $\sin(m\delta) > 0$; on the $N_0$ odd integers in $[2 N_0, 4 N_0]$, $a_m = 1$ and $m\delta \in [\pi/4, \pi/2]$ give $\sin(m\delta) \ge 1/\sqrt{2} > 1/2$. Because $(-\sin(m\pi/2))^2 = 1$, every term in the exact Parseval pairing between $g(\cos\theta)$ and $K_{N_0}(\theta)$ is nonnegative, so for every polynomial $Q$ of degree at most $N_0$,
+\begin{align*}
+  24 \|g - Q\|_{\infty, [-1, 1]}
+    &\;\ge\; \frac{1}{2\pi} \int_{-\pi}^{\pi} \bigl(g(\cos\theta) - Q(\cos\theta)\bigr) K_{N_0}(\theta) \, d\theta \\
+    &\;\ge\; \sum_{\substack{m \text{ odd} \\ 2 N_0 \le m \le 4 N_0}} \frac{1}{2} \cdot \Bigl(8 \cdot 1 \cdot \frac{1}{2}\Bigr) \cdot \frac{8}{\pi m(m^2 - 4)}
+    \;>\; N_0 \cdot \frac{16}{\pi (4 N_0)^3} \;=\; \frac{1}{4\pi N_0^2},
+\end{align*}
+giving $\|g - Q\|_{\infty, [-1, 1]} \ge 1 / (96\pi N_0^2)$.
+
+Now let $P(t) = \sum_{j=0}^d a_j t^j$ satisfy $\sum_{j=0}^d |a_j| \le M_1$ ($M_1 \ge 100$), and put $E := \|g - P\|_{\infty, [-1, 1]}$. Set $N_0 := \lceil 10 \ln M_1 \rceil \ge 47$, split $P = P_{\mathrm{low}} + P_{\mathrm{high}}$ at degree $N_0$, and set $Q(s) := 4 P_{\mathrm{low}}(s / 2)$ ($\deg Q \le N_0$). On $[-1/2, 1/2]$, $|P_{\mathrm{high}}(t)| \le M_1 2^{-N_0} \le M_1^{1 - 10\ln 2} < M_1^{-5}$ (since $10\ln 2 - 1 > 5$). By $4 g(s/2) = g(s)$, we obtain $4(E + M_1^{-5}) \ge \|g - Q\|_{\infty, [-1, 1]} \ge 1/(96\pi N_0^2)$. Since $\ln M_1 \ge \ln 100 > 4$, we have $N_0 \le 11 \ln M_1$, so $4 \cdot 192\pi N_0^2 < 371{,}712 (\ln M_1)^2 < 10^6 (\ln M_1)^2 < M_1^5$ for all $M_1 \ge 100$ (checked at $M_1 = 100$ via $10^6 \cdot 5^2 < 10^{10}$ and positive derivative of $M_1^5 / (\ln M_1)^2$). Thus $4 M_1^{-5} < 1/(192\pi N_0^2)$, leaving $E > 1 / (768\pi N_0^2) > 1 / (10^6 (\ln M_1)^2)$, which proves \eqref{eq:dvp-l1-floor}.
+
+\emph{Proof of (2).} For any $K \ge 14$ ($2^{K/2} \ge 128 > 100$) and any probability laws $p, q$ on $\mathbb{F}_2^K$, $\max p, \max q \ge 1/N$ yields $\sqrt{N \max p \max q} \ge 2^{-K/2}$. If $\sum |a_j| \ge 2^{K/2} / K^2$, the second term of \eqref{eq:monomial-walsh-floor} is at least $1 / K^2$. Otherwise apply \eqref{eq:dvp-l1-floor} with $M_1 = 2^{K/2}$ (so $(\ln M_1)^2 = (K \ln 2 / 2)^2 < K^2 / 8$) to obtain $\|g - P\|_{\infty, [-1, 1]} > 8 / (10^6 K^2) > 1 / (200{,}000 K^2)$.
+
+\emph{Proof of (3).} Since $\ln(50/49) = -\ln(1 - 1/50) > 1/50$ and $2\ln 2 < 7/5$, it follows that $\ln(50/49)/(2\ln 2) > 1/70$. For any $0 < \lambda < \ln(50/49) / (2 K \ln 2)$, placing a $1 \times 1$ point mass $(\delta_{x_0}, \delta_{y_0})$ on any entry $(x_0, y_0)$ with $S_{x_0 y_0} = +1$ gives $A = 1$, $P_0(\delta_{x_0}) = P_0(\delta_{y_0}) = N^\eta$, $N \max \delta_{x_0} \max \delta_{y_0} = N$, and objective value $N^{-2\lambda} = 2^{-2 K \lambda} > 49/50 = b_0$. Thus the point-mass value strictly exceeds the fixed $49/50$ comparison threshold, ruling out any proof that attempts to defeat the point mass by bounding the uniform-law objective $\mathbb{E}_{\mathrm{unif}}[S]$ solely from below by $49/50$. (This does not imply that the point mass beats the actual uniform agreement of every matrix: for example, when $W = H_K$ we have $S \equiv 1$ and $\mathbb{E}_{\mathrm{unif}}[S] = 1 > 2^{-2 K \lambda}$ for every $\lambda > 0$.) Conversely, raising $\lambda$ above $1/K$ cannot lower $N \max p \max q \ge 2^{-K}$ while strictly increasing $r L_0 = r \lambda(1 + \eta) > r/K$.
+
+\emph{Proof of (4).} Since $1 \le K' \le K$, choose bases $v_1, \dots, v_{K'}$ of $V_0$ and $w_1, \dots, w_{K'}$ of $W_0$. The nondegeneracy condition $V_0 \cap W_0^\perp = \{0\}$ means the $K' \times K'$ binary Gram matrix $G_{ij} = \langle v_i, w_j \rangle \bmod 2$ is invertible over $\mathbb{F}_2$. Replacing $w_j$ by the dual basis $\widetilde{w}_j = \sum_{\ell=1}^{K'} (G^{-1})_{\ell j} w_\ell$ of $W_0$ yields $\langle v_i, \widetilde{w}_j \rangle = \delta_{ij} \pmod 2$. Parametrizing $x(a) = x_0 + \sum_i a_i v_i$ and $y(b) = y_0 + \sum_j b_j \widetilde{w}_j$ ($a, b \in \mathbb{F}_2^{K'}$) gives
+\[
+  H_K(x(a), y(b)) \;=\; (-1)^{\langle x(a), y_0 \rangle} H_{K'}(a, b) (-1)^{\langle x_0, y(b) - y_0 \rangle},
+\]
+a diagonally signed copy of $H_{K'}$. Diagonal $\{-1, +1\}$ multiplication preserves rank, and because every $r \times r$ submatrix of $X$ is nonsingular and $2^{K'} \ge r$, the restricted table retains exact rank $r' = r$. Since $0 < K' \le K$, we have $r' / (K')^2 = r / (K')^2 \ge r / K^2$. (Without $V_0 \cap W_0^\perp = \{0\}$, the $K' \times K'$ binary pairing matrix $G_{ij} = \langle v_i, w_j \rangle \bmod 2$ is rank-deficient over $\mathbb{F}_2$, so the restricted sign block has proportional rows up to sign and is not a diagonally signed copy of $H_{K'}$.)
+\end{proof}
+
+\subsection{Unconditional singular-value tail floor under positive scalings}
+\label{subsec:tail-floor}
+
+We conclude Section~\ref{sec:poly-approx} by translating Theorem~\ref{thm:poly-approx-main} into a scaling-invariant spectral-tail lower bound for every approximately aligned realization of $H_K$, relevant to low-rank spectral truncation approaches to Walsh--Hadamard tables and planar spectral prices \cite{shiroshita2026effective}. For $K \ge 1$, $N = 2^K$, $0 \le \eta < 1/100$, and $\rho > 0$, say that a real $N \times N$ matrix $T$ is \emph{$(\eta, \rho)$-aligned with $H_K$} if there exists an exceptional set $E_{\mathrm{exc}} \subseteq \mathbb{F}_2^K \times \mathbb{F}_2^K$ with $|E_{\mathrm{exc}}| \le \eta N^2$ such that $H_K(x, y) T_{x, y} \ge \rho$ for every $(x, y) \notin E_{\mathrm{exc}}$. Write $\sigma_1(T) \ge \sigma_2(T) \ge \dots \ge \sigma_N(T) \ge 0$ for the singular values of $T$.
+
+\begin{theorem}[Unconditional quantitative singular-value tail floor]
+\label{thm:tail-floor}
+Let $K \ge 1$, $N = 2^K$, $0 \le \eta < 1/100$, and $\rho > 0$. For every integer $0 \le R < r_K = \operatorname{rk}_{\pm, 0.01}(H_K)$, every real $N \times N$ table $T$ that is $(\eta, \rho)$-aligned with $H_K$, and every choice of positive diagonal row and column scalings $D_{\mathrm{row}}, D_{\mathrm{col}} > 0$ (or, more generally, every entrywise strictly positive rescaling $Q > 0$), writing $\widetilde{T} = D_{\mathrm{row}} T D_{\mathrm{col}}$ (respectively $\widetilde{T} = Q \odot T$) with its induced margin $\widetilde{\rho} := \min_{(x, y) \notin E_{\mathrm{exc}}} H_K(x, y) \widetilde{T}_{x, y} > 0$, we have
+\begin{equation}
+\label{eq:tail-floor}
+  \sum_{j = R + 1}^N \sigma_j(\widetilde{T})^2
+    \;=\; \min_{\operatorname{rank}(S) \le R} \|\widetilde{T} - S\|_F^2
+    \;>\; \Bigl(\frac{1}{100} - \eta\Bigr) 2^{2K} \widetilde{\rho}^2.
+\end{equation}
+In particular, by Theorem~\ref{thm:poly-approx-main}, \eqref{eq:tail-floor} holds unconditionally in both of the following regimes:
+\begin{enumerate}
+  \item for every real $C \ge 10^{10}$, every integer $K \ge 10^{400} C^{52} (\ln C)^5$, and every integer $0 \le R \le \lfloor C K \rfloor$;
+  \item for every integer $K \ge 10^{30000}$ and every integer $0 \le R \le \bigl\lfloor 10^{-8} K^{1 + 1/52} / (\ln K)^{5/52} \bigr\rfloor$ (in particular, every $0 \le R \le \lfloor K^{1 + 1/53} \rfloor$).
+\end{enumerate}
+Moreover, if $\|\widetilde{T}\|_F^2 \le \Lambda^2 2^{2K} \widetilde{\rho}^2$ ($\Lambda \ge 1$), then $\sum_{j = R + 1}^N \sigma_j(\widetilde{T})^2 / \|\widetilde{T}\|_F^2 > (1/100 - \eta) / \Lambda^2$.
+\end{theorem}
+
+\begin{proof}
+We first establish the Frobenius-to-sign-error bound and Eckart--Young--Mirsky optimality from first principles. Let $T_0 \in \mathbb{R}^{N \times N}$ be $(\eta, \rho_0)$-aligned with $H_K$ outside $E_{\mathrm{exc}}$. For any $S \in \mathbb{R}^{N \times N}$ of rank at most $R$, put $E_{\mathrm{err}} := \{(x, y) \notin E_{\mathrm{exc}} : H_K(x, y) S_{x, y} \le 0\}$ (counting zeros as errors). On every $(x, y) \in E_{\mathrm{err}}$,
+\[
+  |T_{0, xy} - S_{xy}| \;=\; H_K(x, y) T_{0, xy} + \bigl(-H_K(x, y) S_{xy}\bigr) \;\ge\; \rho_0,
+\]
+so $\|T_0 - S\|_F^2 \ge |E_{\mathrm{err}}| \rho_0^2$ and hence $\operatorname{err}_{\pm}(H_K, S) \le |E_{\mathrm{exc}}| + |E_{\mathrm{err}}| \le \eta N^2 + \|T_0 - S\|_F^2 / \rho_0^2$.
+
+Next, let $v_1, \dots, v_N$ be an orthonormal eigenbasis of $T_0^\top T_0$ with eigenvalues $\sigma_1^2 \ge \dots \ge \sigma_N^2 \ge 0$ ($\sigma_j \ge 0$), and put $u_j := T_0 v_j / \sigma_j$ for $\sigma_j > 0$, extended to an orthonormal basis $\{u_1, \dots, u_N\}$ of $\mathbb{R}^N$. The rank-$\le R$ truncation $T_R := \sum_{j=1}^R \sigma_j u_j v_j^\top$ satisfies $\|T_0 - T_R\|_F^2 = \sum_{j=R+1}^N \sigma_j^2$. Conversely, for any $S \in \mathbb{R}^{N \times N}$ with $\operatorname{rank}(S) \le R < N$, pick an orthonormal set $\{w_1, \dots, w_{N-R}\} \subseteq \ker(S)$ and expand $w_\ell = \sum_{j=1}^N c_{j\ell} v_j$. Putting $p_j := \sum_{\ell=1}^{N-R} c_{j\ell}^2$, we have $p_j \in [0, 1]$ (extending $(c_{j\ell})$ to an $N \times N$ orthogonal matrix) and $\sum_{j=1}^N p_j = N - R$. Therefore
+\begin{align*}
+  \|T_0 - S\|_F^2
+    &\;\ge\; \sum_{\ell=1}^{N-R} \|T_0 w_\ell\|^2 \;=\; \sum_{j=1}^N p_j \sigma_j^2 \\
+    &\;=\; \sum_{j=R+1}^N \sigma_j^2 + \sum_{j=1}^R p_j(\sigma_j^2 - \sigma_{R+1}^2) + \sum_{j=R+1}^N (1 - p_j)(\sigma_{R+1}^2 - \sigma_j^2)
+    \;\ge\; \sum_{j=R+1}^N \sigma_j^2,
+\end{align*}
+establishing $\min_{\operatorname{rank}(S) \le R} \|T_0 - S\|_F^2 = \sum_{j=R+1}^N \sigma_j(T_0)^2$.
+
+Because $\widetilde{T} = D_{\mathrm{row}} T D_{\mathrm{col}}$ (or $\widetilde{T} = Q \odot T$) is itself $(\eta, \widetilde{\rho})$-aligned with $H_K$ outside $E_{\mathrm{exc}}$, supposing for contradiction that $\sum_{j=R+1}^N \sigma_j(\widetilde{T})^2 \le (1/100 - \eta) N^2 \widetilde{\rho}^2$ implies that its rank-$\le R$ truncated singular value decomposition $S = \widetilde{T}_R$ satisfies $\operatorname{err}_{\pm}(H_K, S) \le \eta N^2 + (1/100 - \eta) N^2 = N^2 / 100$, forcing $r_K \le R$ and contradicting $R < r_K$. This proves \eqref{eq:tail-floor}. Regimes~(1) and~(2) follow directly from Theorem~\ref{thm:poly-approx-main}, and dividing \eqref{eq:tail-floor} by $\|\widetilde{T}\|_F^2 \le \Lambda^2 2^{2K} \widetilde{\rho}^2$ gives the relative tail bound.
+\end{proof}

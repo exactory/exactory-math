@@ -1,0 +1,82 @@
+{
+  "paper": "Breaking Amano's Barrier, Universal Determinant-Entropy Obstructions, and Improved Spectral-Price Lower Bounds for Walsh-Hadamard Four-Corner Tensors",
+  "problem_id": "487b3022-6767-4c0c-bab2-0f8f495890c1",
+  "claims": [
+    {
+      "id": "C1-amano-break-upper-bound",
+      "statement": "For every integer k >= 1, the sign-preserving planar Euclidean spectral price of the 2^k x 2^k Sylvester Walsh-Hadamard four-corner tensor satisfies the all-size inequality sigma_2(H_k) <= beta_{28}(29887021 / 10^9) * k + (1 + sqrt(2))(1 + 3 c / 2) log_2 k + 17 (with c = 3 - 2 sqrt(2)) and worst-case additive remainder < 16.841152 < 17; its leading linear slope satisfies beta_{28}(29887021 / 10^9) < 2.315141645, strictly improving Amano's rank-based asymptotic slope b_* = (3 + sqrt(3)) / 2 > 2.366025 by more than 0.05088 (so sigma_2(H_k) < b_* k holds asymptotically for all sufficiently large k, rather than being claimed at every individual small k).",
+      "sources": [
+        "data/verify_w19_lane07.out.txt",
+        "data/verify_w20_lane07.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/AmanoBreakUpperBound.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w19_lane07.out.txt": "3d7fc8c8adeb69700955b429bef050084736e7420d96475be68e037c37d7e1aa",
+        "data/verify_w20_lane07.out.txt": "32412542117a787e1f9a997ded51abb93c0a71f3216807f9bab9d1bba97809b0"
+      }
+    },
+    {
+      "id": "C2-universal-det-entropy-obstruction",
+      "statement": "For any real residual matrix B = A - M whose column Euclidean norms are <= 1 and which contains a size-(b - o(b)) minor with |det| >= 2^{-x b - o(b)} (with |det M| >= 1 in the fixed-width regime), the asymptotic open-angle price slope over arbitrary correlated joint laws Q on {-1, +1}^b satisfies beta(x, p) > 231507 / 100000. This unconditionally excludes every fixed-d orthogonal-frame recurrence u_0, u_1, ... in O(d) (U >= 1) and the non-alternating U = 25 (6, 5) unit shear (in UniversalDetEntropyObstruction.lean, the quartic KL bound, scalar floor, Gram-Schmidt QR, finite-b chain rule, and finite-m orthogonal-frame and U = 25 unit-shear bounds are proved unconditionally, while the asymptotic slope theorems take explicit finite-inequality and limit-convergence hypotheses and the complementary-minor implication and general liminf passage remain analytic in Section 2). On the s_{sh} = 6 right shear escaping ||B_{:,j}||_2 <= 1 (column-norm and row-L1 intervals evaluated at m = 10 in verify_w20_lane07.py, matching Theorem 2.14(1), while B25_shear6_escapes_H1 is proved in Lean for all m >= 2), an exact difference-operator identity enforces ||B' s||_2^2 >= (13/49)(m - 3) for all m >= 3 and beta(x_{25}, p_{lim}) >= beta(x_{25}, 13 pi^2 / (49 * 16 ln 2)) > 2.4603 (with betaDetEntropy_c6_shear_gt_24603 taking the limiting pressure floor p >= (13/49) * pi^2 / (16 ln 2) as hypothesis). Under the product payment premise, unbounded-width correlated-support exclusions hold on m <= 60 strings and width-bounded correlated-support exclusions hold at m = 61..68 (benchmark widths 90, 31, 18, 11, 7, 4, 2, 2); without the product payment premise, partwise-mass deletion ratio inequalities hold for M = 2..59 (unbounded width), M = 60 (w <= 368), and M = 61 (w <= 90); and exact multi-trial barriers satisfy T^*(4) = T^*(5) = 3 (proved unconditionally in Lean).",
+      "sources": [
+        "data/verify_w20_lane07.out.txt",
+        "data/verify_w19_lane07.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/UniversalDetEntropyObstruction.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w20_lane07.out.txt": "32412542117a787e1f9a997ded51abb93c0a71f3216807f9bab9d1bba97809b0",
+        "data/verify_w19_lane07.out.txt": "3d7fc8c8adeb69700955b429bef050084736e7420d96475be68e037c37d7e1aa"
+      }
+    },
+    {
+      "id": "C3-cosine-seven-unrestricted-lower-bound",
+      "statement": "Uniformly for all large m, every homogeneous compatible complex plane spectral price system h, and every real strict Walsh-Hadamard signing X of H_m, g_h(X) and sigma_2(H_m) - 2 m satisfy >= cos(2 pi / 7) log_2 m - (5 + 2 cos(2 pi / 7)) log_2 log_2 m - 51, where cos(2 pi / 7) > 0.62348980 strictly exceeds the golden-ratio constant c_gold = (sqrt(5) - 1) / 2 by more than 0.00545 and replaces the sqrt(log_2 m) remainder with O(log_2 log_2 m).",
+      "sources": [
+        "data/verify_w19_lane03.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/CosineSevenAndStructural.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w19_lane03.out.txt": "27bc6567b17c766f981515d6606a477c963d276a6e6c362a32cbd92c23315df1"
+      }
+    },
+    {
+      "id": "C4-deg1-blocks-and-trace-inertia",
+      "statement": "The degree-1 complete-block reduction yields exact 2 x 2 single-slice commutator recovery R_{0, k} = ([Z'_k, Z'_i])_{l=i}, sign-sensitive symmetric trace-form inertia H_p = E^T diag(d_p) E = H_empty D_p with Sylvester congruence invariance (under strict Walsh-signing hypotheses), complex cube-root Q[z]/(z^2 + z + 1) generic ranks 2 B_0 and n_1 B_0, chamber sign-blindness obstructions, and paid [0, 2] x [0, 1] contraction analysis.",
+      "sources": [
+        "data/verify_w19_lane03.out.txt",
+        "data/verify_w20_lane03.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/CosineSevenAndStructural.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w19_lane03.out.txt": "27bc6567b17c766f981515d6606a477c963d276a6e6c362a32cbd92c23315df1",
+        "data/verify_w20_lane03.out.txt": "072689a9e34c0209f4c249c094989ec1cc8383f8c7153229b5d1c0094a769d35"
+      }
+    },
+    {
+      "id": "C5-conditional-slow-window-and-valuation-obstruction",
+      "statement": "Within the sealed simultaneous restricted class E^#_{m, j} at L_1 = 8(m^A + 2) ceil(sqrt(m)), any assumed uniform-cell 0.01-approximate sign-rank lower bound r_K > c_0 K^{1 + 1/q} / (ln K)^beta paired with compatible slow-window extraction at exponent 0 <= alpha < 1/q closes every extraction exponent alpha < 1/q above an explicit closed-form effective threshold K_eff(D, alpha) (with slow-window dimension bound k >= 73984), illustrated at q = 82 and q = 52 (in CosineSevenAndStructural.lean, slowWindow_db_le_K at k >= 73984 is proved unconditionally, b6_effective_threshold_82 is a scalar inequality assuming a logarithmic lower threshold on ln K, b6_monotone_threshold_transfer_52 is a scalar transfer assuming 1 < K_0 together with monotonicity-region and initial strict numerical comparison hypotheses, and b6_closing_forces_root_divergence combines an assumed approximate sign-rank lower bound and compatible extraction together). Conversely, an adaptive matched-pole discrete-valuation minor certificate proves generic exact-rank resistance for branches with certified nonvanishing target minors on E^#_{m, j}, including real-pole-free kernels X'_{x, y} / (z_x^2 + w_y^2 + 1).",
+      "sources": [
+        "data/verify_w19_lane04.out.txt",
+        "data/verify_w20_lane04.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/CosineSevenAndStructural.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w19_lane04.out.txt": "53263947d3268472df2a3beedea947de2acf93bc5dc5423353be891ead0bf33a",
+        "data/verify_w20_lane04.out.txt": "e1a838f4665b049f1b2e8e292edc2d19c26abd12273be4411669973162bc70ee"
+      }
+    },
+    {
+      "id": "C6-low-rank-escape-and-cusp-geometry",
+      "statement": "For any fixed homogeneous compatible complex plane spectral price system h (and for f = P whenever (X_0, U, V, t) is fixed independently of all systems), simultaneous rank-at-most-s real additive perturbations X' = X_0 + t U V^T satisfy |2^{g_f(X')/2} - 2^{g_f(X_0)/2}| <= sqrt(s) <= s (with +sqrt(s) using one bottom horizontal s-wire and +s using only vertical wires). For every strict pair X_0, X' in O_m, this yields unconditional excess drift < 2^{-1194} < 2^{-26} for all m >= 2^{8192} at s = floor(m^{3/10}) analytically via the +sqrt(s) bottom-wire bound and the all-m golden-ratio lower bound of Shiroshita (2026), with sharp polynomial escape cutoffs at rank s + 1 (translated) and s + 2 (untranslated). In Lean (CosineSevenAndStructural.lean) and verify_w20_lane05.py, low_rank_escape_abs_sub_le is an abstract additive-group lemma assuming subadditivity, negation invariance, and a per-summand bound (with the spectral wire realizations proved analytically in Section 4) and low_rank_escape_drift_lt_two_pow_neg_26 certifies the +s vertical-wire bound and cos(2 pi / 7) (-51) scalar decay E(8192) = -9849/344 < -28, alongside unconditional sharp minor cutoffs; dZ0_sq_gt_x_div_133 assumes both branch inequalities. For fixed h on a half-budget slow window (G_h(b + r_out) - G_h(b - 16 t_rec) <= 2^{-23}) and any strict near-minimizer X' in O_m (g_h(X') - G_h(m) <= 2^{-23}), using X''s own balanced orientation, column slopes, and t_0-dense allowed lists S'_u under 4096 chi_{t_rec} <= x <= 15/16, weighted overlapping column-cover separation yields d_{Z_0}^2 > x / 133 (reversing which along the good slow windows of Lemma 4.16(4) for an unbounded set of q_div proves the superlogarithmic question), paired with multihomogeneous equivariant stationarity (reconciled at m = 1 with Theorem 4.2 of Tomar (2026)) and real-radical singular cusp V_cusp(X_0) second-variation analysis localized to the nonzero entry orthant.",
+      "sources": [
+        "data/verify_w19_lane05.out.txt",
+        "data/verify_w20_lane05.out.txt",
+        "lean/WhPlanarPriceAmanoBreak/CosineSevenAndStructural.lean"
+      ],
+      "sha256_outputs": {
+        "data/verify_w19_lane05.out.txt": "4a2fc29500d63651c17f023e802b998a9a5fc088406b735cd626bd1959922c4b",
+        "data/verify_w20_lane05.out.txt": "c088d93b6b444a4254e7ff13b0600af74fb50455a5a861dff053cda556d2e8e8"
+      }
+    }
+  ]
+}
