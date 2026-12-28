@@ -1,0 +1,77 @@
+\section{Formal Verification, Computational Certificates, and Data Availability}
+\label{sec:verification}
+
+To make the algebraic, real-analytic, combinatorial, and finite computational steps of Sections~\ref{sec:poly-approx}--\ref{sec:even-schur-crofton} independently auditable, we archive a machine-checked Lean~4 library (\texttt{WhSuperlinearSignRank}) together with seven standalone standard-library Python exact-arithmetic verification scripts. Because formalization and exact computation play distinct roles across the theorems of this paper, Table~\ref{tab:lean-p1} states precisely which components are proved unconditionally in Lean~4, which Lean theorems are conditional transfers taking an explicit structure hypothesis, which Lean checks verify arithmetic inequalities on Python-computed floors, and which derivations rest on the analytic proofs in Sections~\ref{sec:poly-approx}--\ref{sec:even-schur-crofton}.
+
+\subsection{Lean~4 formalization inventory and honest scope}
+
+The Lean~4 library \texttt{WhSuperlinearSignRank} ($6{,}978$ lines across three proof modules plus the $3$-line root import file, Lean~\texttt{v4.35.0}, Mathlib~\texttt{v4.35.0}) compiles under \texttt{lake build} with zero errors, zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom global \texttt{axiom} declarations. Analytic inputs proved in Sections~\ref{sec:poly-approx}--\ref{sec:even-schur-crofton} (the pooled variational-cumulant $C$-threshold bound addressing \cite{bindua2026lower}, the three-angle five-shell affine flag moment inequalities extending \cite{forster2002linear}, the matched-block Schur-complement hypotheses, and the Crofton linear-mask inequalities) are packaged explicitly as Lean structures (\nolinkurl{PolyApproxSignRankWitness}, \nolinkurl{CrossFamilyRankThreshold}, \nolinkurl{AffineFlagMomentWitness}, \nolinkurl{MatchedBlockSchurWitness}, \nolinkurl{CroftonProfile}, \nolinkurl{CroftonMaskedStep}), so \texttt{\#print axioms} confirms that every formalized theorem depends strictly on Lean's three kernel axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}@{}}
+\toprule
+Manuscript result & Lean~4 formalization (status and declarations) & Assumed inputs / Python audit \\
+\midrule
+Theorem~\ref{thm:poly-approx-main} ($P = 52$) and Section~\ref{sec:poly-approx} (Subsection~\ref{subsec:parametric-barrier} for $P = 72, 82$) &
+  \emph{Conditional transfer} (\texttt{PolyApproxSignRank.lean}, 2,288L): \nolinkurl{weighted_atom_deletion_with_linear_term} (unconditional Hilbert-space proof); \nolinkurl{poly_approx_sign_rank_P52}, \nolinkurl{poly_approx_sign_rank_P72}, \nolinkurl{poly_approx_sign_rank_P82} (real-analysis inversions). &
+  Assumes \nolinkurl{PolyApproxSignRankWitness} (proved analytically in Sec.~\ref{sec:poly-approx}); constants audited in \texttt{verify\_w20\_lane02.py}, \texttt{verify\_w20\_lane01.py}, \texttt{verify\_w19\_lane02.py}. \\[4pt]
+Theorem~\ref{thm:parametric-barrier} ($(6, 8, 2, 52)$ barrier) &
+  \emph{Unconditional} (\texttt{PolyApproxSignRank.lean}): \nolinkurl{joint_lp_dual_identity}, \nolinkurl{joint_barrier_unique_det_optimum}, \nolinkurl{eight_row_exponent_ledger}. &
+  No analytic assumption; audited in \texttt{verify\_w20\_lane02.py}. \\[4pt]
+Proposition~\ref{prop:premise-p-disproof} (Premise~P disproof) &
+  \emph{Conditional / concrete} (\texttt{CroftonAndBarriers.lean}, 1,829L): concrete $T = 4096$ witness \nolinkurl{concrete64_unconditional_disproof_premise_P} over $\mathbb{F}_{2^6}^2$ (assuming a nearby subspace and supported test vectors, with $U = U_*$ instantiated in \nolinkurl{concrete64_disproof_at_bucketSubspace}); all-$C$ parameter ledger \nolinkurl{premise_P_param_suite_all_C}. &
+  General-position perturbation, circuit-span argument, and all-$C$ probabilistic $T = 10^{12}(C+1)^4$ construction proved analytically in Sec.~\ref{sec:poly-approx}; audited in \texttt{verify\_w19\_lane01.py}. \\[4pt]
+Theorem~\ref{thm:dvp-barrier} (DVP barrier) &
+  \emph{Conditional / algebraic} (\texttt{PolyApproxSignRank.lean}): \nolinkurl{l1_poly_approx_floor_from_dvp}, \nolinkurl{monomial_walsh_barrier}, \nolinkurl{nondegenerate_pairing_iff_gram_isUnit} (unconditional), \nolinkurl{affine_subHadamard_diag_equiv} (unconditional). &
+  Fourier integral bound of $t|t|$ enters as hypothesis \texttt{hdvp} (proved in Sec.~\ref{sec:poly-approx}); audited in \texttt{verify\_w19\_lane02.py}, \texttt{verify\_w20\_lane01.py}. \\[4pt]
+Theorem~\ref{thm:tail-floor} (Singular-value tail floor) &
+  \emph{Conditional transfer} (\texttt{PolyApproxSignRank.lean}): truncated-SVD Frobenius identity over \nolinkurl{RealSVD}, scalar Eckart--Young majorization step given projection weights, and positive diagonal invariance; \nolinkurl{walsh_singular_value_tail_floor_P52} additionally assumes \nolinkurl{PolyApproxSignRankWitness}, \texttt{hcert}, a scaled SVD, and a scaled margin. &
+  Full SVD existence, projection-weight construction, and $P = 52$ witness proved analytically in Sec.~\ref{sec:poly-approx}; audited in \texttt{verify\_w20\_lane04.py}. \\[4pt]
+Theorem~\ref{thm:odd-sign-rank} (Odd-$k$ strict sign-rank) &
+  \emph{Conditional transfer} (\texttt{OddStrictSignRank.lean}, 2,858L): \nolinkurl{odd_strict_sign_rank_w20_record}, \nolinkurl{wNew_dual_slack_pos}, \nolinkurl{machin_pi_enclosure}, \nolinkurl{fiveShellCard_sum_and_projection}. &
+  Assumes \nolinkurl{AffineFlagMomentWitness} (proved in Sec.~\ref{sec:odd-sign-rank}); all $38{,}937{,}600$ endpoints audited in \texttt{verify\_w20\_lane06.py}. \\[4pt]
+Theorems~\ref{thm:even-schur} and~\ref{thm:w4-barrier} (Even-$k$ Schur and $W_4$) &
+  \emph{Unconditional / conditional} (\texttt{OddStrictSignRank.lean}): Guttman \nolinkurl{rank_fromBlocks_eq_add_schur}, \nolinkurl{k2_sharp_rank_three}, \nolinkurl{degree2_four_cycle_exclusion}, \nolinkurl{cross_matching_six_cycle_exclusion}, and all-size PSD $W_4$ (\nolinkurl{w4Mat_rank_and_psd}, \nolinkurl{w4Pivot_invertible_and_det}, \nolinkurl{w4Schur_closed_form_and_properties}, \nolinkurl{w4Mat_unmatched_fails_half}) proved unconditionally; \nolinkurl{even_k_schur_rank_floor} assumes \nolinkurl{MatchedBlockSchurWitness}. &
+  Audited in \texttt{verify\_w20\_lane06.py} and \texttt{verify\_w19\_lane06.py}. \\[4pt]
+Propositions~\ref{prop:thm3a}--\ref{prop:gen-thm3b}, Theorem~\ref{thm:crofton-exclusions} (Crofton) &
+  \emph{Conditional / arithmetic} (\texttt{CroftonAndBarriers.lean}): \nolinkurl{crofton_thm3A_unsplit_mask_gain}, \nolinkurl{gen3b_all_seven_certified}, \nolinkurl{crofton_k44_one_summand_excluded} (over \nolinkurl{CroftonProfile 1}); \nolinkurl{crofton_k20_arbitrary_length_excluded}, \nolinkurl{crofton_k21_exclusion_and_s10_gap}, \nolinkurl{crofton_k43_three_summand_dominance}, \nolinkurl{crofton_k44_s1_s2_and_depth4_pruning} certify arithmetic inequalities on Python-computed floors (not the full subdivision tree). &
+  Full Crofton envelopes, Lemma~\ref{lem:rank12-tails}, and depth-$4$ tree proved in Sec.~\ref{sec:even-schur-crofton}; exact integer floor sums audited in \texttt{verify\_w20\_lane06.py} and \texttt{verify\_w19\_lane06.py}. \\
+\bottomrule
+\end{tabular}
+\caption{Theorem-by-theorem verification coverage for \texttt{WhSuperlinearSignRank} (Lean~\texttt{v4.35.0}, Mathlib~\texttt{v4.35.0}, $6{,}978$ lines total including the $3$-line root import file).}
+\label{tab:lean-p1}
+\end{table}
+
+\subsection{Deterministic exact-arithmetic Python verification}
+
+All seven standalone verification scripts under \texttt{scripts/} use only Python's standard library with exact arbitrary-precision integer and \texttt{fractions.Fraction} arithmetic (zero floating-point operations in any decision or certificate inequality). Every script was executed independently under both Python~3.9.6 and Python~3.12.8 (\texttt{-B}), producing exit code~$0$ and byte-identical stdout logs archived in \texttt{data/}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\toprule
+Script & Scope audited (exact \texttt{int}/\texttt{Fraction}) & Output SHA-256 \\
+\midrule
+\texttt{verify\_w20\_lane02.py} & $P = 52$ and $P = 72$ constants, $(6, 8, 2, 52)$ LP dual barrier & \texttt{ddb464503f118658} \\
+\texttt{verify\_w20\_lane01.py} & Independent $P = 82$ constants and DVP affine pairing checks & \texttt{e00259949a0d8f74} \\
+\texttt{verify\_w19\_lane02.py} & $P = 82$ constants and shifted DVP monomial Walsh barrier & \texttt{0d6734f9d30e046f} \\
+\texttt{verify\_w19\_lane01.py} & $P = 49000$ constants and $64$-bucket Premise~P ledger & \texttt{19eb10c392fcffc9} \\
+\texttt{verify\_w20\_lane04.py} & Singular-value tail floor and positive diagonal invariance & \texttt{e1a838f4665b049f} \\
+\texttt{verify\_w20\_lane06.py} & $38{,}937{,}600$-endpoint odd-$k$ LP, $W_4$, Crofton $k = 21, 43, 44$ & \texttt{ed43e2c4939c4cfe} \\
+\texttt{verify\_w19\_lane06.py} & Two-angle odd-$k$ baseline, $W_1$--$W_3$, Crofton $k = 20$ & \texttt{22a28e5395eb5ccb} \\
+\bottomrule
+\end{tabular}
+\caption{Standalone pure-Python exact-arithmetic verifiers archived in \texttt{scripts/} with deterministic stdout SHA-256 prefixes in \texttt{data/} (verified byte-identically on Python~3.9.6 and Python~3.12.8).}
+\label{tab:python-p1}
+\end{table}
+
+\subsection{Data, code, and formalization availability}
+
+All LaTeX sources (including \nolinkurl{unsrtnat-arxiv.bst}), the complete Lean~4 project (\texttt{lean/}, including \texttt{lakefile.toml}, \texttt{lean-toolchain}, and \texttt{lake-manifest.json}), all seven standalone standard-library Python verifiers (\texttt{scripts/}), their deterministic verification logs (\texttt{data/}), the claim-to-evidence ledger (\texttt{evidence/claims.json}), the archival proof notes (\texttt{docs/}), and a full SHA-256 checksum manifest (\texttt{SHA256SUMS.txt}) are archived in the Zenodo repository accompanying this preprint (linked to Exactory Math Problem \nolinkurl{487b3022-6767-4c0c-bab2-0f8f495890c1}). The Lean~4 library and standalone Python verification suite are also archived publicly on GitHub at commit \nolinkurl{7c7ec550971dd0e57d4c39ede06daec231ac3b2b}:
+\begin{center}
+\small\url{https://github.com/exactory/exactory-math/tree/7c7ec550971dd0e57d4c39ede06daec231ac3b2b/attempts/walsh-hadamard-sign-spectral-price/lean/wh-superlinear-sign-rank}
+\end{center}
+\noindent To reproduce the Lean~4 build locally, extract \texttt{sources.zip} (or check out the pinned GitHub commit), enter the Lean project directory, and run \texttt{lake exe cache get \&\& lake build}.

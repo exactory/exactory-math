@@ -1,0 +1,725 @@
+\section{Breaking Amano's Barrier and Universal Pressure Obstructions}
+\label{sec:amano-break}
+
+This section develops both halves of the upper-bound picture for $\sigma_2(H_k)$. In Subsection~\ref{subsec:amano-break-proof}, we construct a deterministic four-coordinate quaternion recurrence for every $k \ge 1$ that breaks Amano's rank-to-price barrier $b_* = (3 + \sqrt{3})/2 \approx 2.3660254$ (see \cite{forster2002linear,shiroshita2026effective}), reducing the linear slope strictly below $2.315141645$ with an explicit all-size additive constant $+17$. In Subsections~\ref{subsec:det-entropy}--\ref{subsec:correlated-support}, we prove that the $2.315$ barrier is an intrinsic obstruction across a broad class of real residuals under arbitrary correlated spin laws, classify the surviving alternating orthogonal recurrences, analyze unimodular right shears that escape the column-norm hypothesis, and establish self-contained correlated-support and multi-trial barriers beyond $60$ strings.
+
+Throughout this section, set
+\[
+  c \;:=\; 3 - 2\sqrt{2} \;=\; (\sqrt{2} - 1)^2, \qquad
+  Q_U \;:=\; \frac{\sqrt{U} + \sqrt{U + 4}}{2}, \qquad
+  x_U \;:=\; \log_2 Q_U \quad (U \ge 1),
+\]
+and for $x, p \ge 0$ put
+\[
+  \beta(x, p) \;:=\; \frac{2 + (1 + \sqrt{2})(x + p)}{1 + x}, \qquad
+  \beta_U(p) \;:=\; \beta(x_U, p).
+\]
+Notice that $(1 + \sqrt{2}) c = \sqrt{2} - 1$. All rational enclosures below are certified in pure exact integer and rational arithmetic by the verification scripts described in Section~\ref{sec:verification}.
+
+\subsection{Deterministic all-size construction breaking Amano's barrier}
+\label{subsec:amano-break-proof}
+
+\begin{theorem}[All-size deterministic construction beating Amano's slope barrier]
+\label{thm:amano-break}
+Within the Euclidean plane spectral-price framework of OpenAI (ETG Sections~2.1--2.2, Theorem~1.1, Proposition~5.2, Theorem~5.3; ATG Corollary~4.1; see also \cite{strassen1986asymptotic,zhou2026asymptotic,feng2026arithmetic}), for every integer $k \ge 1$ the deterministic four-coordinate $U = 28$ construction yields
+\begin{equation}
+  \sigma_2(H_k) \;\le\; \beta_{28}(t_{28}^*)\, k + (1 + \sqrt{2})\!\left(1 + \frac{3c}{2}\right)\log_2 k + 17,
+  \label{eq:amano-break-main}
+\end{equation}
+where $t_{28}^* := 29887021 / 10^9$ and the leading slope satisfies the certified strict bound
+\[
+  \beta_{28}(t_{28}^*) \;<\; \frac{2315141645}{10^9} \;<\; \frac{3 + \sqrt{3}}{2}.
+\]
+More specifically, the construction uses stationary four-state Markov edge Law~2 ($r = 803/100000$, $\xi = -1/4000$), balanced four-dimensional radial grids ($\Delta \in \{6, \dots, 21\}$ for $k \ge 22$ and two-hub padding for $1 \le k \le 21$), half-bit binning ($M_{\mathrm{bin}} = 2$), and deterministic common shift lists of exact integer length $L_0 \in \{12 m 2^q, 17 m 2^q\}$ ($m_L = 3$), achieving a worst-case all-size additive remainder strictly below $16.841152 < 17$. With stationary independent-edge Law~1 ($r = 1/125$, $t_{28}^{(1)} := 2988703/10^8$), integer binning ($M_{\mathrm{bin}} = 1$), and unbalanced grids ($\Delta \in \{0, \dots, 15\}$), the same framework gives $\beta_{28}(t_{28}^{(1)}) < 2315141651 / 10^9$ with additive constant $+22$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:amano-break} proceeds through five lemmas and one four-corner contraction proposition. Every step prior to the final spectral-price evaluation is unconditional elementary algebra, probability, and combinatorics; the final evaluation invokes only tensor-product additivity and local-map monotonicity (ETG Sections~2.1--2.2 and Theorem~1.1), the Euclidean shared-label half-perimeter formula (ETG Theorem~5.3), and the readable-label copying bound (ETG Proposition~5.2 and ATG Corollary~4.1).
+
+\begin{lemma}[Exact rational enclosures and degree-$10$ cosine bounds]
+\label{lem:rational-p10}
+There exist certified rational enclosures satisfying
+\begin{align*}
+  \frac{314159265358979}{10^{14}} &< \pi_- < \pi < \pi_+ < \frac{314159265358980}{10^{14}}, \\
+  \frac{69314718055994}{10^{14}} &< \ell_- < \ln 2 < \ell_+ < \frac{69314718055995}{10^{14}}, \\
+  \frac{2452642461422}{10^{12}} &< x_{28,-} < x_{28} < x_{28,+} < \frac{2452642461423}{10^{12}}, \\
+  \frac{2476346359081}{10^{12}} &< x_{29,-} < x_{29} < x_{29,+} < \frac{2476346359082}{10^{12}},
+\end{align*}
+together with $p_{\mathrm{pad}} := (3 + \sqrt{5})/2 < 5237/2000$. Define the even degree-$10$ polynomial
+\[
+  P_{10}^{(c_5)}(u) \;:=\; u^2 + \frac{u^4}{6} + \frac{2}{45} u^6 + \frac{17}{1260} u^8 + c_5 u^{10}.
+\]
+Then:
+\begin{enumerate}
+  \item For $c_5 = 1/216$ and every $|u| \le 29/100$, we have $0 \le -2\ln\cos u \le P_{10}^{(1/216)}(u)$, while $P_{10}^{(1/216)}(29/100)/\ell_- < 1$ and $\frac{d}{du}(P_{10}^{(1/216)}(u)/\ell_-) < 1$ on $[0, 29/100]$.
+  \item For $c_5 = 1/200$ and every $|u| \le 8/25$, we have $0 \le -2\ln\cos u \le P_{10}^{(1/200)}(u)$, with both value and derivative divided by $\ell_-$ strictly below $1$ on $[0, 8/25]$.
+  \item On $t \in [0, 1/6)$ and $x > 0$, $\beta(x, t)$ increases strictly in $x$, $\sqrt{2}$, and $t$. Conversely, for $q < 1 + \sqrt{2}$ and $q(1 + x_U) > 2$, the threshold $t_{\mathrm{crit}}(U, q) := \frac{q(1 + x_U) - 2}{1 + \sqrt{2}} - x_U$ decreases strictly in $x_U$ and $\sqrt{2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Integer square roots at scale $10^{24}$, Machin's alternating arctangent series ($20$ term pairs outwardly compressed to $10^{22}$), and the positive hyperbolic logarithm series $\ln t = 2 \sum_{j \ge 0} v^{2j+1}/(2j+1)$ with $v = (t-1)/(t+1)$ ($34$ terms for $\ln 2$ and $24$ terms after power-of-$2$ reduction for $\log_2$) yield the stated directed rational intervals.
+
+For items~1 and~2, both $-2\ln\cos u = \int_0^u 2\tan s\, ds$ and $P_{10}^{(c_5)}(u)$ are even and vanish at $u = 0$. Since $\cos u > 0$ on $[0, a]$ ($a \in \{29/100, 8/25\}$), it suffices to show $(P_{10}^{(c_5)\prime}(u)/(2u))\cos u - (\sin u)/u \ge 0$ for $y = u^2 \in [0, a^2]$. On $y \in [0, 1]$, alternating Taylor truncations satisfy $\cos u \ge \cos_{\mathrm{lo}}(y) := \sum_{k=0}^5 (-1)^k y^k / (2k)!$ (the $k = 6$ term is positive) and $(\sin u)/u \le \operatorname{sinc}_{\mathrm{hi}}(y) := \sum_{k=0}^6 (-1)^k y^k / (2k+1)!$ (the $k = 7$ term is negative). Expanding $(P_{10}^{(c_5)\prime}(u)/(2u))\cos_{\mathrm{lo}}(y) - \operatorname{sinc}_{\mathrm{hi}}(y) = \sum_{j=0}^9 d_j y^j$ gives exact cancellations $d_0 = d_1 = d_2 = d_3 = 0$ and $d_4 > 0$ for both $c_5 = 1/216$ and $c_5 = 1/200$, and exact rational arithmetic certifies $d_4 > \sum_{j=5}^9 |d_j| a^{2(j-4)}$ in both cases. Since all coefficients of $P_{10}^{(c_5)}$ are positive, checking $P_{10}^{(c_5)}(a)/\ell_- < 1$ and $P_{10}^{(c_5)\prime}(a)/\ell_- < 1$ at the right endpoint $a$ completes items~1 and~2.
+
+For item~3, differentiating $\beta(x, t)$ with respect to $x$ gives numerator $(1 + \sqrt{2}) - (2 + (1 + \sqrt{2})t) = \sqrt{2}(1 - t) - (1 + t)$, which is strictly positive whenever $t < 1/6$ (as $\sqrt{2}(5/6) > 7/6$). The monotonicity of $t_{\mathrm{crit}}(U, q)$ follows directly from $\partial t_{\mathrm{crit}} / \partial x_U = q/(1 + \sqrt{2}) - 1 < 0$.
+\end{proof}
+
+\begin{lemma}[Four-coordinate quaternion recurrence, envelopes, and signed-parity phase identity]
+\label{lem:u28-recurrence}
+For $U = 28$ ($d = 4$) and $U = 29$ ($d = 2$), define the integer matrices
+\[
+  K_{28} \;:=\; \begin{pmatrix}
+    5 & 1 & 1 & 1 \\
+    -1 & 5 & -1 & 1 \\
+    -1 & 1 & 5 & -1 \\
+    -1 & -1 & 1 & 5
+  \end{pmatrix}, \qquad
+  K_{29} \;:=\; \begin{pmatrix} 5 & 2 \\ -2 & 5 \end{pmatrix}.
+\]
+Both satisfy $K_U K_U^\top = U I_d$ and $K_U + K_U^\top = 10 I_d$. Put $\nu := \sqrt{U}$, $Q := Q_U$, $\tau := 1/Q$, $z := \tau^2$, $\alpha := 1/(1 + z)$, and alternating orthogonal blocks $O_j := I_d$ for even $j$ and $O_j := K_U / \nu$ for odd $j$. Define $u_{-1} := 0$, $u_0 := 1$, $u_{j+1} := \nu u_j + u_{j-1}$, so $u_j = d_j \nu^{j \bmod 2}$ with integers $d_0 = d_1 = 1$ and $d_j = d_{j-2} + U^{1 - (j \bmod 2)} d_{j-1}$. For $m \ge 1$ and $b := d m$, form the $b \times d$ integer matrix $W$ with block $j$ equal to $u_j O_j$ (explicitly $d_j I_d$ for even $j$ and $d_j K_U$ for odd $j$), the $b \times d$ matrix $\Theta$ with block $i$ equal to $\tau^i O_i$, and the $b \times b$ upper block-triangular integer matrix $M$ with block $(i, j)$ equal to $u_{j-i} O_i O_j^\top$ for $j \ge i$ and $0$ for $j < i$. Set $J := M \bmod 2$ and $B := \Theta W^\top - M$. Then:
+\begin{enumerate}
+  \item $W$ and $M$ are integral, and $J$ is unit upper block-triangular over $\mathbb{F}_2$, hence invertible over $\mathbb{F}_2^b$.
+  \item Block $(i, j)$ of $B$ equals $b_{ij} O_i O_j^\top$, where $b_{ij} = u_j \tau^i$ for $j < i$ and $b_{ij} = -\alpha z (-\tau)^{j-i} (1 - (-z)^i)$ for $j \ge i$. Against the stationary kernel $g_n := \alpha \tau^{-n}$ ($n < 0$) and $g_n := -\alpha z (-\tau)^n$ ($n \ge 0$), every pair $(i, j)$ obeys $b_{ij} - g_{j-i} = \alpha z \tau^i (-\tau)^j$.
+  \item At $U = 28$, writing $R_* := 8/\sqrt{28}$ for the odd-lag $\ell_1$ multiplier, $G := 2^{\lceil m x_{28}\rceil} \ge Q^m$, $E^0_t := \sum_{i=0}^{b-1} \max(0, -W_{i,t})$, and $E(p) := E^0 + W^\top p$ for $p \in \mathbb{F}_2^b$:
+  \begin{enumerate}
+    \item Every coordinate exponent satisfies $0 \le E_t(p) \le S_t < e_{\mathrm{cap}} G$, where
+    \[
+      e_{\mathrm{cap}} \;:=\; \frac{\tau (R_* + \tau)}{1 - z} \;<\; \frac{320236770}{10^9} \;<\; \frac{321}{1000}.
+    \]
+    \item Both finite and stationary row and column angle sums obey $\max_\ell |(\pi_+/4)(B s)_\ell| \le a_{\mathrm{cap}}$ for every $s \in \{-1, +1\}^b$, where
+    \[
+      a_{\mathrm{cap}} \;:=\; \frac{\pi_+}{4} \cdot \frac{2z + R_* \tau (1 + z)}{1 - z} \;<\; \frac{286115579}{10^9} \;<\; \frac{29}{100}.
+    \]
+    \item The total stationary boundary loss across all rows $i \ge 1$ satisfies
+    \[
+      \mathrm{bd}_{\mathrm{total}} \;:=\; \pi_+ \alpha \cdot \frac{z(1 + z) + 2 R_* z \tau + 2z(2z + R_* \tau(1 + z))}{(1 - z)^2} \;<\; \frac{248640625}{10^9} \;<\; \frac{1}{4}.
+    \]
+  \end{enumerate}
+  \item Put $\theta(a') := \Theta^\top a'$, $\phi(p) := -\frac{1}{2}\sum_{\ell, i} p_i B_{\ell, i}$, $\gamma(a') := -E^0 \cdot \theta(a') - \frac{1}{2}\sum_{\ell, i}(a'_\ell - \frac{1}{2}) B_{\ell, i}$, $e(t) := \exp(i \pi t)$, $s := 2p - 1$, $y := 2a_1 - 1$, $a' := a_1 \oplus \sigma$, and $X := (\pi/4) B s$. Then for every $a_1, \sigma, p \in \mathbb{F}_2^b$,
+  \[
+    H_b(a_1, J p)\, H_b(\sigma, J p)\, e\bigl(E(p) \cdot \theta(a') + \phi(p) + \gamma(a')\bigr) \;=\; \exp\bigl(i \langle X, (-1)^\sigma y\rangle\bigr),
+  \]
+  and averaging the real part over uniform $\sigma \in \mathbb{F}_2^b$ yields $\mu(s) := \prod_{\ell=0}^{b-1} \cos(X_\ell) > 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For item~1, $O_i O_j^\top$ equals $I_d$ when $i \equiv j \pmod 2$, $K_U^\top/\nu$ when $i$ is even and $j$ is odd, and $K_U/\nu$ when $i$ is odd and $j$ is even; multiplying by $u_{j-i} = d_{j-i} \nu^{(j-i)\bmod 2}$ cancels $\nu$, proving integrality of $W$ and $M$. Since $u_0 = 1$, every diagonal block of $M$ is $I_d$, so $J = M \bmod 2$ is unit upper triangular over $\mathbb{F}_2$ and invertible.
+
+For item~2, solving $u_{j+1} = \nu u_j + u_{j-1}$ with $u_{-1} = 0, u_0 = 1$ gives $u_j = (Q^{j+1} + (-1)^j \tau^{j+1})/(Q + \tau) = \alpha (Q^j + (-1)^j z \tau^j)$ (using $\tau Q = 1$ and $\alpha(1 + z) = 1$). Since $B_{ij} = (u_j \tau^i - \mathbf{1}_{j \ge i} u_{j-i}) O_i O_j^\top$, substituting Binet's formula gives $b_{ij} = \alpha (\tau^{i-j} + (-1)^j z \tau^{i+j}) = g_{j-i} + \alpha z \tau^i (-\tau)^j$ for $j < i$, while for $j \ge i$ the leading $\alpha Q^{j-i}$ terms cancel, leaving $b_{ij} = \alpha z \tau^i (-\tau)^j - \alpha z (-\tau)^{j-i} = -\alpha z (-\tau)^{j-i}(1 - (-z)^i) = g_{j-i} + \alpha z \tau^i (-\tau)^j$.
+
+For item~3 at $U = 28$, each column of $W$ has $\ell_1$ norm $S_t = \sum_{j=0}^{m-1} c_j d_j$, where $c_j = 1$ for even $j$ and $c_j = 8$ for odd $j$, so $c_j d_j = (1 \text{ if even else } R_*) u_j$. For even $m = 2p$, summing $u_{2q+1} < Q^{2q+2}/(Q + \tau)$ gives odd-$j$ sum $< Q^m R_* \alpha \tau / (1 - z) < Q^m R_* \tau / (1 - z)$, and summing $u_{2q} = (Q^{2q+1} + \tau^{2q+1})/(Q + \tau)$ gives even-$j$ sum $Q^m \alpha z (1 - z^{2p})/(1 - z) < Q^m z / (1 - z)$. For odd $m = 2p + 1$, the even-$j$ sum is $< Q^m \tau / (1 - z)$ and the odd-$j$ sum is $< Q^m R_* \alpha z / (1 - z)$, and $1 + R_* \tau < R_* + \tau$ because $R_* > 1 > \tau$. Hence $S_t / G \le S_t / Q^m < \tau(R_* + \tau)/(1 - z) = e_{\mathrm{cap}} < 321/1000$ for every $m \ge 1$.
+
+For item~3(b), both $b_{ij}$ and $g_{j-i}$ obey $|b_{ij}| \le \tau^{i-j}$ for $j < i$ and $|b_{ij}| \le z \tau^{j-i}$ for $j \ge i$ (as $u_j \le Q^j$ and $1 - (-z)^i \le 1 + z = 1/\alpha$). Summing over even lags gives $2z/(1-z)$ with multiplier $1$, and over odd lags gives $\tau(1+z)/(1-z)$ with multiplier $R_*$, proving $a_{\mathrm{cap}} < 29/100$. For item~3(c), block $i = 0$ has $b_{0, j} = 0$ identically. Over rows $i \ge 1$, split $j \in \mathbb{Z}$ into missing past ($j \le -1$, writing $k = -j \ge 1$: even $i + k$ contributes $z(1+z)/(1-z)^2$, odd $i + k$ contributes $2 R_* z \tau / (1 - z)^2$), internal difference ($0 \le j \le m - 1$: even $i + j$ contributes $2 z^2 / (1 - z)^2$, odd $i + j$ contributes $R_* z \tau (1 + z)/(1 - z)^2$), and missing future ($j \ge m$: setting $i' = m - i \ge 1$ and $j' = j - m \ge 0$ gives the same parity and geometric bound as the internal difference). Multiplying by $4(\pi_+/4) = \pi_+$ and applying the derivative bound $< 1$ of $P_{10}^{(1/216)}/\ell_-$ on $[0, 29/100]$ from Lemma~\ref{lem:rational-p10} yields $\mathrm{bd}_{\mathrm{total}} < 1/4$.
+
+For item~4, substituting $W^\top p = E(p) - E^0$ and $\Theta W^\top = M + B$ yields
+\[
+  E(p) \cdot \theta(a') + \phi(p) + \gamma(a') \;=\; (a')^\top M p + \sum_{\ell, i} \left(a'_\ell - \frac{1}{2}\right)\left(p_i - \frac{1}{2}\right) B_{\ell, i}.
+\]
+Because $M$ is integral, $(a')^\top M p \in \mathbb{Z}$ has parity $(a_1 \oplus \sigma) \cdot (J p) \pmod 2$, so $e((a')^\top M p) = 1 - 2((a')^\top M p \bmod 2) = H_b(a_1, J p) H_b(\sigma, J p)$ cancels the Walsh factor identically. Since $2(a'_\ell - \frac{1}{2}) = (-1)^{\sigma_\ell} y_\ell$ and $2(p_i - \frac{1}{2}) = s_i$, multiplying the residual term by $i \pi$ yields $\exp(i \langle X, (-1)^\sigma y\rangle)$. Averaging the real part over uniform $\sigma \in \mathbb{F}_2^b$ averages $\cos(\sum_\ell \varepsilon_\ell X_\ell)$ over uniform $\varepsilon \in \{-1, +1\}^b$, which equals $\prod_\ell \cos(X_\ell) = \mu(s) > 0$ because $|X_\ell| \le a_{\mathrm{cap}} < \pi/2$.
+\end{proof}
+
+\begin{remark}[Exact integer-parity verification at $U = 28$ and $U = 29$]
+\label{rem:int-parity}
+Notice that the identity $e((a')^\top M p) = 1 - 2((a')^\top M p \bmod 2)$ holds uniformly for positive, zero, and negative integers $(a')^\top M p$ without ever raising $-1$ to a negative exponent. In our exact verifier (Section~\ref{sec:verification}), this phase identity is checked exhaustively in $\mathbb{Q}(\sqrt{14})$ over all $65{,}536$ pairs at $U = 28, m = 2$ ($1{,}616$ negative integer exponents) and in $\mathbb{Q}(\sqrt{957})$ over all $65{,}536$ signed-pattern tuples at $U = 29, m = 2, b = 4$ ($1{,}052$ negative integer exponents) using pure integer parity with zero floating-point operations.
+\end{remark}
+
+\begin{lemma}[Law~1 baseline and Law~2 four-state Markov pressure certificate]
+\label{lem:u28-markov}
+At $U = 28$ ($b = 4m$), put $F(s) := \sum_{\ell=0}^{b-1} P_{10}^{(c_5)}((\pi_+/4)(B s)_\ell) / \ell_-$, so $0 \le Y_0(s) := -2\log_2 \mu(s) \le F(s) < b$. Partition the $b$ spins into $8$ mutually independent chains, one for each block parity $i \bmod 2 \in \{0, 1\}$ and coordinate $r \in \{0, 1, 2, 3\}$ (omitting empty chains when $m = 1$).
+\begin{enumerate}
+  \item (Law~1, $c_5 = 1/200$.) Let each chain begin with a fair sign $s_0$ and independent edges $e_k := s_{k-1} s_k$ of mean $-r$ with $r = 1/125$. Then
+  \[
+    \mathbb{E}_{P_1}[F] + c D_2(P_1 \| U) \;\le\; t_{28}^{(1)} b + \frac{1}{3} \qquad \left(t_{28}^{(1)} = \frac{2988703}{10^8}\right), \qquad \operatorname{Var}_{P_1}(F) \;\le\; \frac{b}{4}.
+  \]
+  \item (Law~2, $c_5 = 1/216$.) Let each chain begin with a fair sign $s_0$ independent of a stationary two-state Markov edge sequence $(e_k)$ with marginal $\mathbb{P}(e_k = u) = (1 - r u)/2$ and conditional transition mean $\mathbb{E}[e_{k+1} \mid e_k = e] = m(e) := -r + \xi(e + r)$, where $r = 803/100000$ and $\xi = -1/4000$. Then
+  \[
+    \mathbb{E}_{P_2}[F] + c D_2(P_2 \| U) \;\le\; t_{28}^* b + \mathrm{bd}_{\mathrm{total}} \qquad \left(t_{28}^* = \frac{29887021}{10^9}\right), \qquad \operatorname{Var}_{P_2}(F) \;<\; \frac{7}{100} b.
+  \]
+  \item (Intra-block four-spin parity identity.) For all $16$ sign vectors $s \in \{-1, +1\}^4$, $\sum_{r=0}^3 (K_{28} s)_r^4 = 4384 + 480 s_0 s_1 s_2 s_3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For Law~2, $\mathbb{E}[m(e_k)] = -r + \xi(-r + r) = -r$ confirms stationarity on $\mathbb{Z}$, and independence of the fair initial spin $s_0$ from $(e_k)$ ensures every contiguous finite window has the same law as $(s_0, \dots, s_{l-1})$. By the KL chain rule, $s_0$ contributes $0$, the first edge $e_1$ costs $D_{\mathrm{edge}}(-r)$, and each subsequent edge $e_k$ ($k \ge 2$) costs
+\[
+  D_{\mathrm{markov}} \;:=\; \frac{1 - r}{2} D_{\mathrm{edge}}(m(+1)) + \frac{1 + r}{2} D_{\mathrm{edge}}(m(-1)),
+\]
+where $D_{\mathrm{edge}}(u) := \frac{1}{2\ln 2}((1+u)\ln(1+u) + (1-u)\ln(1-u)) = \frac{1}{\ln 2}\sum_{j \ge 1} \frac{u^{2j}}{2j(2j-1)}$. Strict convexity $D_{\mathrm{edge}}''(u) = 1/((1-u^2)\ln 2) > 0$ gives $D_{\mathrm{edge}}(-r) < D_{\mathrm{markov}}$. Since at most $b - 4 < b$ edges appear across the $8$ chains, $D_2(P_2 \| U) < b D_{\mathrm{markov}}$, which is upper-bounded in exact rational arithmetic using its positive series through $u^8$ plus the geometric tail $u^{10}/(90(1-u^2))$ divided by $\ell_-$.
+
+In the stationary kernel, any fixed output row is a linear combination of $5$ independent chains: one even-lag chain (coefficient $1$) and four odd-lag chains (coefficients $5, 1, 1, 1$ times $g_n / \nu$, absorbing each chain's constant sign into spin-flip symmetry). Truncating lags to $|n| \le 16$ and rounding weights to $10^{-16}$ keeps the total truncation-plus-rounding angle error strictly below $29/100 - \text{rounded }\ell_1\text{ sum}$, so both angles lie inside $[-29/100, 29/100]$ where $(P_{10}^{(1/216)}/\ell_-)' < 1$. Exact four-state $(s, e)$ integer dynamic programming computes all even moments up to degree $10$ of each chain and convolves the five independent chains exactly, certifying (with values scaled by $10^{12}$ and floored):
+\begin{itemize}
+  \item Law~1 ($r = 1/125, \xi = 0$): stationary polynomial moment $f = 29879108633$, KL rate $D = 46166733$, and total upper bound $U_+ = f + \mathrm{err} + c_+ D = 29887029593 < 29887030000 = 10^{12} t_{28}^{(1)}$ (positive slack $> 406887 / 10^{15}$).
+  \item Law~2 ($r = 803/100000, \xi = -1/4000$): $f = 29879032393$, $D = 46558721$, and $U_+ = 29887020607 < 29887021000 = 10^{12} t_{28}^*$ (positive slack $> 392752 / 10^{15}$).
+\end{itemize}
+Dropping block $i = 0$ (where $B_{0, j} = 0$) and applying Lemma~\ref{lem:u28-recurrence}(3c) over rows $i \ge 1$ yields both expectation inequalities.
+
+For the variance bounds, reveal the $b$ spins in block order, breaking ties by coordinate, and maximally couple two trajectories differing at the newly revealed spin $s_k$ while sharing identical randomness in the other $7$ chains. Under Law~1 ($\xi = 0$), opposite spins remain opposite at the next step with probability $r = 1/125$ and coalesce immediately upon agreement, so the expected total number of disagreeing spins is at most $1/(1-r) = 125/124$. With column cap $8/25$ and derivative cap $< 1$, each martingale difference has range at most $2(8/25)(125/124) = 80/124 < 1$, hence conditional variance at most $1/4$, giving $\operatorname{Var}_{P_1}(F) \le b/4$.
+
+Under Law~2 ($r = 803/100000$, $|\xi| = 1/4000$), flipping one spin alters $F$ by at most $L_{\mathrm{flip}} := 2 a_{\mathrm{cap}} P_{10}^{(1/216)\prime}(a_{\mathrm{cap}})/\ell_-$ (with $a_{\mathrm{cap}} < 287/1000$). Track the four discrepancy states $(ds, de) \in \{0, 1\}^2$ after revealing step $k \ge 1$, where $ds = \mathbf{1}_{s_k \neq s'_k}$ and $de = \mathbf{1}_{e_k \neq e'_k}$. Let $E_{ds, de}$ be the supremum over chain lengths and realizations in state $(ds, de)$ of the expected number of future spin disagreements $\sum_{j \ge k} \mathbf{1}_{s_j \neq s'_j}$, and let $E_{\mathrm{init}}$ be the supremum when flipping $s_0$ ($k = 0$). Then:
+\begin{itemize}
+  \item $E_{0, 0} = 0$ by identical continuation.
+  \item From $(0, 1)$ ($s_k = s'_k$, $e_k = -e'_k$), the conditional means $m(+1)$ and $m(-1)$ of $e_{k+1}, e'_{k+1}$ have total variation distance $|m(+1) - m(-1)|/2 = |\xi|$. Maximal coupling enters $(0, 0)$ with probability $1 - |\xi|$ and $(1, 1)$ with probability $|\xi|$, giving $E_{0, 1} \le |\xi| E_{1, 1}$.
+  \item From $(1, 0)$, $(1, 1)$, or $\mathrm{init}$, we have $s_k = -s'_k$ (contributing $1$ at step $k$). Writing $\mathbb{E}[s_{k+1} \mid s_k, e_k] = s_k \mu$ and $\mathbb{E}[s'_{k+1} \mid s'_k, e'_k] = -s_k \mu'$, the total variation distance between the conditional laws of $s_{k+1}$ and $s'_{k+1}$ is $p = |\mu + \mu'|/2$, bounded in all three cases by $q_1 := r + |\xi|(1 + r)$ (specifically, $|m(e)| \le q_1$ from $(1, 0)$, $r(1 + |\xi|) < q_1$ from $(1, 1)$, and $r < q_1$ from $\mathrm{init}$). Maximal coupling of $(s_{k+1}, s'_{k+1})$ produces $s_{k+1} = -s'_{k+1}$ and $e_{k+1} = e'_{k+1}$ (state $(1, 0)$) with probability $p$, and $s_{k+1} = s'_{k+1}$ and $e_{k+1} = -e'_{k+1}$ (state $(0, 1)$) with probability $1 - p$.
+\end{itemize}
+Setting $M := \max(E_{1,0}, E_{1,1}, E_{\mathrm{init}})$, each of the three states obeys $E \le 1 + p M + (1 - p)|\xi| M \le 1 + (q_1 + |\xi|) M$, hence
+\[
+  M \;\le\; \frac{1}{1 - r - |\xi|(2 + r)} \;<\; \frac{1008605430}{10^9} \;<\; \frac{100}{99}.
+\]
+Each martingale increment therefore has conditional variance at most $\frac{1}{4}\bigl(L_{\mathrm{flip}} \cdot (100/99)\bigr)^2$, which exact rational arithmetic certifies strictly below $60951416 / 10^9 < 7/100$. Summing orthogonal martingale differences proves $\operatorname{Var}_{P_2}(F) < (7/100) b$. Item~3 holds because every row of $K_{28}$ has entry multiset $\{5, \pm 1, \pm 1, \pm 1\}$ with product $+5$, contributing $5^4 + 3 \cdot 1^4 + 6 \cdot 3 \cdot 5^2 \cdot 1^2 + 6\binom{3}{2} \cdot 1^4 = 1096$ to the constant term and $24 \cdot 5 s_0 s_1 s_2 s_3 = 120 s_0 s_1 s_2 s_3$ to the cross term, summing to $4384 + 480 s_0 s_1 s_2 s_3$.
+\end{proof}
+
+\begin{lemma}[Column translation, half-bit binning, and row tags]
+\label{lem:u28-binning}
+Fix bin granularity $M_{\mathrm{bin}} \in \{1, 2\}$ and $b = 4m \ge 4$. For each column $p \in \mathbb{F}_2^b$ with sign word $s = 2p - 1$, set $I(s) := \lceil M_{\mathrm{bin}} F(s) \rceil$, so $0 \le Y_0(s) \le F(s) \le I(s)/M_{\mathrm{bin}}$. There exist a deterministic binary linear subspace $C \subseteq \mathbb{F}_2^b$ of dimension $d_{\mathrm{tag}}$, a deterministic translation $c(p) \in C$ for every $p \in \mathbb{F}_2^b$, and an integer bin $j \ge 0$ such that $p^\circ := p \oplus c(p)$ satisfies $I(2p^\circ - 1) = j$ for every $p \in \mathbb{F}_2^b$ (hence $\mu(2p^\circ - 1) \ge 2^{-j/(2 M_{\mathrm{bin}})}$) and
+\[
+  \frac{j}{M_{\mathrm{bin}}} + c d_{\mathrm{tag}} \;\le\; t_{28}^* b + \mathrm{bd}_{\mathrm{total}} + \frac{1}{M_{\mathrm{bin}}} + c\!\left(1 + H_{M_{\mathrm{bin}}} + \log_2(b + 1) + \frac{1}{2}\log_2 b\right),
+\]
+where $H_1 := 47/20$ and $H_2 := 68/25$. Moreover, a deterministic $d_{\mathrm{tag}}$-bit linear tag $\omega(a_1)$ of the row $a_1 \in \mathbb{F}_2^b$ determines $H_b(a_1, J c(p))$ for every $p \in \mathbb{F}_2^b$, and $a_1$ decomposes bijectively into $(\omega(a_1), g(a_1)) \in \mathbb{F}_2^{d_{\mathrm{tag}}} \times \mathbb{F}_2^{b - d_{\mathrm{tag}}}$.
+\end{lemma}
+
+\begin{proof}
+Write $f_i := U(I = i)$, $q_i := P_2(I = i)$, and $d_i := \lceil \log_2((b + 1)/f_i)\rceil$ whenever $f_i > 0$. Select $j$ minimizing $i/M_{\mathrm{bin}} + c d_i$ (breaking ties by smallest $i$). Averaging against $q_i$ yields
+\[
+  \frac{j}{M_{\mathrm{bin}}} + c d_j \;\le\; \mathbb{E}_{P_2}\!\left[\frac{I}{M_{\mathrm{bin}}}\right] + c\bigl(1 + \log_2(b + 1) + H_2(q) + D_2(q \| f)\bigr).
+\]
+Now $\mathbb{E}_{P_2}[I/M_{\mathrm{bin}}] \le \mathbb{E}_{P_2}[F] + 1/M_{\mathrm{bin}}$ and $D_2(q \| f) \le D_2(P_2 \| U)$ by data processing, so Lemma~\ref{lem:u28-markov}(2) bounds $\mathbb{E}_{P_2}[F] + c D_2(P_2 \| U) \le t_{28}^* b + \mathrm{bd}_{\mathrm{total}}$.
+
+To bound $H_2(q)$, put $\mu_I := M_{\mathrm{bin}} \mathbb{E}_{P_2}[F] + \frac{1}{2}$ and compare $q$ to the discrete Laplace law on $\mathbb{Z}$ proportional to $2^{-|i - \mu_I|/s}$ with $s = \lambda_M \sqrt{b}$ ($\lambda_1 = 11/20$, $\lambda_2 = 3/4$). Splitting $\mathbb{Z}$ at $\lfloor \mu_I \rfloor$ and $\lfloor \mu_I \rfloor + 1$, each half-sum is at most $1/(1 - 2^{-1/s}) \le 1 + s/\ln 2$ (using $e^x \ge 1 + x$ at $x = (\ln 2)/s$), so the normalization constant obeys $Z \le 2 + 2\lambda_M \sqrt{b}/\ln 2 \le (1 + 2\lambda_M / \ell_-)\sqrt{b}$ for all $b \ge 4$. Since the rounding residual $\delta_{\mathrm{round}} := I - M_{\mathrm{bin}} F \in [0, 1)$ satisfies $|\delta_{\mathrm{round}} - \frac{1}{2}| \le \frac{1}{2}$, Cauchy--Schwarz and Lemma~\ref{lem:u28-markov}(2) ($\operatorname{Var}_{P_2}(F) < \frac{7}{100} b$) give
+\[
+  \frac{\mathbb{E}_{P_2}[|I - \mu_I|]}{\lambda_M \sqrt{b}} \;\le\; \frac{M_{\mathrm{bin}}\sqrt{7}/10 + 1/(2\sqrt{b})}{\lambda_M} \;\le\; \frac{M_{\mathrm{bin}}\sqrt{7}/10 + 1/4}{\lambda_M}.
+\]
+Nonnegativity of relative entropy implies
+\[
+  H_2(q) - \frac{1}{2}\log_2 b \;\le\; \log_2\!\left(1 + \frac{2\lambda_M}{\ell_-}\right) + \frac{M_{\mathrm{bin}}\sqrt{7}/10 + 1/4}{\lambda_M}.
+\]
+Exact rational arithmetic certifies that this entropy remainder after subtracting $\frac{1}{2}\log_2 b$ is strictly below $2.306854 < 47/20 = H_1$ for $M_{\mathrm{bin}} = 1$ and strictly below $2.700639 < 68/25 = H_2$ for $M_{\mathrm{bin}} = 2$.
+
+For the greedy subspace cover, start with $C_0 = \{0\}$ and uncovered set $V_0 = \mathbb{F}_2^b \setminus S$ of density $u_0 = 1 - f_j < 1$, where $S = \{p : I(2p-1) = j\}$. While $|V_r| > 0$, choose the lexicographically first $v_{r+1} \in \mathbb{F}_2^b$ minimizing $|V_r \cap (V_r \oplus v_{r+1})|$. Averaging over all $v \in \mathbb{F}_2^b$ gives $\sum_v |V_r \cap (V_r \oplus v)| = |V_r|^2$, so the uncovered density after adjoining $v_{r+1}$ is $u_{r+1} \le u_r^2 < u_r$. Because $u_{r+1} < u_r$, $v_{r+1} \notin C_r$, maintaining linear independence; by induction $u_r \le (1 - f_j)^{2^r} \le \exp(-f_j 2^r)$. At $r = d_j$, $f_j 2^{d_j} \ge b + 1 > b \ln 2$, so $u_{d_j} < 2^{-b}$, forcing $u_{d_j} = 0$. Thus the process stops at $d_{\mathrm{tag}} = \dim(C) \le \min(b, d_j)$ with $S + C = \mathbb{F}_2^b$. Choosing one coset representative $p^\circ \in S$ per coset in $\mathbb{F}_2^b / C$ gives unique $c(p) = p \oplus p^\circ \in C$. Since $J$ is invertible over $\mathbb{F}_2$, the vectors $\{J v_1, \dots, J v_{d_{\mathrm{tag}}}\}$ are linearly independent; extending them to a basis of $\mathbb{F}_2^b$ defines the bijective coordinates $(\omega(a_1), g(a_1))$ where $\omega_r(a_1) = a_1 \cdot (J v_r) \bmod 2$ determines $H_b(a_1, J c(p))$ for all $p$.
+\end{proof}
+
+\begin{lemma}[Shorter deterministic common shift lists]
+\label{lem:u28-shift-list}
+Fix $b = 4m \ge 4$ and bin $j \ge 0$ from Lemma~\ref{lem:u28-binning}.
+\begin{enumerate}
+  \item (Half-bit binning, $M_{\mathrm{bin}} = 2$.) Write $j = 2q + r_{\mathrm{bit}}$ ($r_{\mathrm{bit}} \in \{0, 1\}$) and $j = 4 k_0 + \mathrm{rem}$ ($\mathrm{rem} \in \{0, 1, 2, 3\}$). Set $\rho := \rho_{\mathrm{fac}}[\mathrm{rem}] \cdot 2^{-k_0}$, where $\rho_{\mathrm{fac}} := (1, 84/100, 707/1000, 594/1000)$ satisfies $\rho_{\mathrm{fac}}[\mathrm{rem}]^4 2^{\mathrm{rem}} \le 1$, so $\rho \le 2^{-j/4} \le \mu(2p^\circ - 1)$. Set exact integer list length
+  \[
+    L_0 \;:=\; \begin{cases}
+      12 m 2^q & (r_{\mathrm{bit}} = 0), \\
+      17 m 2^q & (r_{\mathrm{bit}} = 1)
+    \end{cases}
+    \quad (m_L = 3, \; \lambda_{\mathrm{mw}} = \tfrac{63}{64}\rho),
+  \]
+  or $L_0 := 16 m 2^q$ ($r_{\mathrm{bit}} = 0$) and $23 m 2^q$ ($r_{\mathrm{bit}} = 1$) ($m_L = 4$, $\lambda_{\mathrm{mw}} = \frac{636}{1000}\rho$).
+  \item (Integer binning, $M_{\mathrm{bin}} = 1$.) Set $\rho := 2^{-j/2}$ (even $j$) or $\frac{7}{10} 2^{-(j-1)/2}$ (odd $j$), and $L_0 := m_L b 2^j$ for $m_L \in \{3, 4\}$ with the same $\lambda_{\mathrm{mw}}$.
+\end{enumerate}
+In every configuration above, deterministic multiplicative weights produce a single common list $(\sigma_1, \dots, \sigma_{L_0}) \in (\mathbb{F}_2^b)^{L_0}$ (identical across every cell $(a_1, p)$) whose true mean real response in Lemma~\ref{lem:u28-recurrence}(4) at $p^\circ$ exceeds $\rho / 512$ on every $(a_1, p) \in \mathbb{F}_2^b \times \mathbb{F}_2^b$. Moreover, for $b \ge 256$ the two consecutive half-projections on the last $b - 4$ bits each contain $L_0$ distinct strings modulo complementation with no four distinct strings summing to zero modulo complementation.
+\end{lemma}
+
+\begin{proof}
+For $b < 256$, allow every shift at each step (forbidden fraction $0 \le \rho/128$). For $b \ge 256$, forbid a shift if either half-projection modulo complement collides with any prior shift or sum of three distinct prior shifts. By Lemma~\ref{lem:u28-binning}, in all configurations $j/M_{\mathrm{bin}} < b/16$ at $b = 256$ with derivative in $b$ strictly below $1/16$, so $\log_2 L_0 \le 3 + b/32 + b/16 < b/9$ and $\rho \ge 2^{-b/32 - 1}$, making the forbidden fraction at most $2^{5 - b/2} L_0^3 \le 2^{5 - b/6} < 2^{-b/32 - 8} \le \rho/128$ for all $b \ge 256$.
+
+Round each cell response $Z_{\sigma, e_0} = \cos(\langle X(2p^\circ - 1), (-1)^\sigma (2a_1 - 1)\rangle)$ deterministically to a rational $z_{\sigma, e_0} \in [-1, 1]$ within $\rho/512$. Initialize $w_{e_0} = 1$ on all $4^b$ cells $e_0 = (a_1, p)$; at each step pick the lexicographically first allowed $\sigma$ maximizing $\sum_{e_0} w_{e_0} z_{\sigma, e_0}$ and update $w_{e_0} \leftarrow w_{e_0}(1 - \lambda_{\mathrm{mw}} z_{\sigma, e_0})$. Since the forbidden fraction is at most $\rho/128$, the winning weighted average is at least $(1 - 1/512 - 1/128)\rho = (507/512)\rho > (253/256)\rho > \lambda_{\mathrm{mw}}$. By concavity of $z' \mapsto \ln(1 - \lambda_{\mathrm{mw}} z')$ on $[-1, 1]$, every $z' \in [-1, 1]$ obeys the exact chord inequality
+\[
+  \ln(1 - \lambda_{\mathrm{mw}} z') \;\ge\; \frac{1}{2}\ln(1 - \lambda_{\mathrm{mw}}^2) - z' \operatorname{arctanh}(\lambda_{\mathrm{mw}}).
+\]
+
+For $m_L = 3$ ($\lambda_{\mathrm{mw}} = \frac{63}{64}\rho$), the total weight after $L_0$ steps is at most $4^b(1 - \lambda_{\mathrm{mw}}^2)^{L_0}$, and $\operatorname{arctanh}(\lambda_{\mathrm{mw}})/\lambda_{\mathrm{mw}} \le 3$ (certified via $\ln 127 < 6 \cdot 63/64$). Comparing $\ln w_{e_0} \le \ln \sum w$ gives, for every cell's rounded average $\bar{z}$,
+\[
+  \frac{\bar{z}}{\rho} \;\ge\; \frac{\frac{1}{2}(63/64)^2 - 2\ell_+ / (L_0 \rho^2 / b)}{3(63/64)}.
+\]
+Since $L_0 \rho^2 / b \ge 294/100$ ($M_{\mathrm{bin}} = 1$) and $L_0 \rho^2 / b \ge 29988/10000 = 2.9988$ ($M_{\mathrm{bin}} = 2$), subtracting $1/512$ for rounding certifies true mean response strictly exceeding $2438282 \cdot 10^{-9}\rho > \rho/512$ ($M_{\mathrm{bin}} = 1$) and $5569088 \cdot 10^{-9}\rho > \rho/512$ ($M_{\mathrm{bin}} = 2$).
+
+For $m_L = 4$, set $A := 636/1000 \le 13/20$ and $\lambda_{\mathrm{mw}} := A \rho$, so the total weight after $L_0$ steps is at most $4^b \exp(-L_0 A (253/256) \rho^2)$. Because $v \mapsto -\ln(1-v)/v$ increases on $(0, 1)$ and $\ln(400/231) < \frac{4}{3}(169/400)$, we obtain $\frac{1}{2}\ln(1 - \lambda_{\mathrm{mw}}^2) \ge -\frac{2}{3}\lambda_{\mathrm{mw}}^2$ and $\operatorname{arctanh}(\lambda_{\mathrm{mw}}) \le \rho \operatorname{arctanh}(A) < (751427825/10^9)\rho$. Thus
+\[
+  \frac{\bar{z}}{\rho} \;\ge\; \frac{A(253/256) - \frac{2}{3}A^2 - 2\ell_+/(L_0 \rho^2 / b)}{\operatorname{arctanh}_{\mathrm{hi}}(A)},
+\]
+which after subtracting $1/512$ certifies a true mean response exceeding $5015414 \cdot 10^{-9}\rho > \rho/512$ for $M_{\mathrm{bin}} = 1$ (using $L_0 \rho^2 / b \ge 392/100$) and exceeding $14288738 \cdot 10^{-9}\rho > \rho/512$ for $M_{\mathrm{bin}} = 2$ (using $L_0 \rho^2 / b \ge 3998792/1000000 = 3.998792$). Both odd-$j$ ratios $17/12 > \sqrt{2}$ ($289 > 288$) and $23/16 > \sqrt{2}$ ($529 > 512$) hold, and $L_0$ is an exact integer because $4 \mid b = 4m$.
+\end{proof}
+
+\begin{proposition}[Balanced four-dimensional radial ordering, Lagrange probes, and exact real contraction]
+\label{prop:4d-contraction}
+For any $m \ge 1$ ($b = 4m$, $h_0 := 4\lceil m x_{28}\rceil$) and any integer excess $\Delta \ge 0$, distribute $\Delta$ evenly across the four coordinates: $\Delta_t := \lfloor \Delta/4\rfloor + 1$ for $1 \le t \le \Delta \bmod 4$ and $\Delta_t := \lfloor \Delta/4\rfloor$ otherwise, so $\Delta_1 \ge \Delta_2 \ge \Delta_3 \ge \Delta_4$ and $\sum_{t=1}^4 \Delta_t = \Delta$. Put $h_t := \lceil m x_{28}\rceil + \Delta_t$, $G_t := 2^{h_t} = 2^{\Delta_t} G$, $h := h_0 + \Delta = \sum_{t=1}^4 h_t$, and $R := 2^h = \prod_{t=1}^4 G_t$. On the unit square with center $O = (1/2, 1/2)$, independent shared labels of dimensions:
+\begin{itemize}
+  \item $2^{b - d_{\mathrm{tag}}}$ on $AA'$ and $BB'$ separately (carrying $g(a_1)$ and $g(a_2)$),
+  \item $2^{d_{\mathrm{tag}}} L_0 M'$ on $AA'O$ and $BB'O$ separately (carrying $(\omega(a_1), l, \alpha)$ and $(\omega(a_2), l', \beta)$),
+  \item $2$ on each spoke $AO, A'O, BO, B'O$ (carrying real and imaginary coordinates),
+\end{itemize}
+admit real local linear maps producing an exact four-corner tensor $C_Y$ with $Y \odot H_{b+h} > 0$ entrywise and no returned resources at $O$, where
+\[
+  R \;\le\; M' \;:=\; \prod_{t=1}^4 \bigl(2 G_t - 1 + 2 \max_x E_{x, t}\bigr) \;<\; R \prod_{t=1}^4 \left(2 + \frac{2 e_{\mathrm{cap}}}{2^{\Delta_t}}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Index radial labels by $x = (p_x, i_x) \in \mathbb{F}_2^b \times \mathbb{F}_2^{h - b}$ ($R = 2^h$ labels; since $x_{28} > 2$ and $\Delta \ge 0$, we have $\lceil m x_{28}\rceil \ge 2m + 1$ and hence $h = 4\lceil m x_{28}\rceil + \Delta \ge 4(2m + 1) = 8m + 4 > 4m = b$) and put $E_x := E(p_x^\circ) \in \mathbb{Z}_{\ge 0}^4$. Assign the rectangular grid $\prod_{t=1}^4 \{0, \dots, G_t - 1\}$ bijectively to the $R$ labels as $x \mapsto U_x$ maximizing $\sum_x E_x \cdot U_x$ (breaking ties lexicographically). Consider the directed exchange graph on labels where arc $x \to u$ carries integer weight $2 E_x \cdot (U_u - U_x)$. Maximality of $\sum_x E_x \cdot U_x$ precludes any strictly positive directed cycle, so the maximum weight $c_x \in \mathbb{Z}_{\ge 0}$ of a directed walk starting at $x$ is finite and obeys $s_{xu} := c_x - c_u - 2 E_x \cdot (U_u - U_x) \ge 0$ for all $x, u$.
+
+Put $D := 8 G_1$, $X_x^{\mathrm{rad}} := D E_x + U_x$, $A_x := E_x + U_x$, $C_x := D \|E_x\|^2 - D c_x + \|U_x\|^2$, $n_{uv} := A_u + E_v$, $P_{uv} := C_u + C_v + 2 D E_u \cdot E_v$, and
+\[
+  S_{xy}(u, v) \;:=\; 2 X_x^{\mathrm{rad}} \cdot n_{uv} + 2 X_y^{\mathrm{rad}} \cdot n_{vu} - P_{uv}.
+\]
+Setting $f := E_u + E_v - E_x - E_y \in \mathbb{Z}^4$, expanding and completing squares gives the exact identity
+\[
+  S_{xy}(x, y) - S_{xy}(u, v) \;=\; D\|f\|^2 - 2(U_x + U_y)\cdot f + D(s_{xu} + s_{yv}) + \|U_x - U_u\|^2 + \|U_y - U_v\|^2.
+\]
+Since $0 \le U_{x,t} + U_{y,t} \le 2(G_t - 1) \le 2(G_1 - 1)$ and $|f_t| \le f_t^2$ for every integer $f_t$, we obtain $D\|f\|^2 - 2(U_x + U_y)\cdot f \ge (8 G_1 - 4(G_1 - 1))\|f\|^2 \ge 0$. Because $s_{xu}, s_{yv} \ge 0$ and $x \mapsto U_x$ is bijective, every pair $(u, v) \neq (x, y)$ satisfies $\|U_x - U_u\|^2 + \|U_y - U_v\|^2 \ge 1$ and therefore $S_{xy}(x, y) - S_{xy}(u, v) \ge 1$, even when vectors $E_x$ repeat.
+
+Now set $T := 2^{2h + j + 20} > R$, and define output bijections $I := (a_1, p_x, i_x)$ at $A, A'$ and $J' := (J p_y, J^\top a_2, i_y)$ at $B, B'$, noting $I \cdot J' = a_1 \cdot (J p_y) + a_2 \cdot (J p_x) + i_x \cdot i_y \pmod 2$. With $a' = a_1 \oplus \sigma_l$, define
+\begin{align*}
+  z_{x, a_1, l, t} &\;:=\; T^{2 X_{x,t}^{\mathrm{rad}}} e(\theta_t(a')) \quad (1 \le t \le 4), \\
+  \eta_{x, a_1, l} &\;:=\; e\bigl(\gamma(a') - A_x \cdot \theta(a')\bigr), \\
+  w_{\omega(a_1), l, v} &\;:=\; L_0^{-1} H_b(a_1, J c(p_v))\, H_b(\sigma_l, J p_v^\circ)\, e(\phi(p_v^\circ)),
+\end{align*}
+and define
+\begin{align*}
+  F_{x, a_1, u, v} &\;:=\; \sum_{l=1}^{L_0} \operatorname{Re}\!\left(\eta_{x, a_1, l}\, w_{\omega(a_1), l, v}\, z_{x, a_1, l}^{n_{uv}}\right), \\
+  Y_{I, J'} &\;:=\; \sum_{u, v \in \mathbb{F}_2^h} H_{h-b}(i_u, i_v)\, T^{-P_{uv}}\, F_{x, a_1, u, v}\, F_{y, a_2, v, u}.
+\end{align*}
+At the unique maximizer $(u, v) = (x, y)$, we have $n_{xy} = A_x + E_y$, so $A_x \cdot \theta(a')$ cancels in $\eta_{x, a_1, l} z_{x, a_1, l}^{n_{xy}}$; using $H_b(a_1, J c(p_y)) = H_b(a_1, J p_y) H_b(a_1, J p_y^\circ)$ and Lemma~\ref{lem:u28-recurrence}(4) yields
+\[
+  F_{x, a_1, x, y} \;=\; T^{2 X_x^{\mathrm{rad}} \cdot n_{xy}}\, H_b(a_1, J p_y) \cdot \frac{1}{L_0}\sum_{l=1}^{L_0} \cos\bigl(\langle X(2p_y^\circ - 1), (-1)^{\sigma_l}(2a_1 - 1)\rangle\bigr),
+\]
+where the average strictly exceeds $\rho/512$ by Lemma~\ref{lem:u28-shift-list}, and symmetrically for $F_{y, a_2, y, x}$. Multiplying by $H_{h-b}(i_x, i_y) T^{-P_{xy}}$ gives a winning term of sign $H_{b+h}(I, J')$ and magnitude $> (\rho/512)^2 T^{S_{xy}(x, y)}$. For every off-diagonal pair $(u, v) \neq (x, y)$, $|\eta| = 1$ and $|w| = L_0^{-1}$ give $|F_{x, a_1, u, v} F_{y, a_2, v, u} T^{-P_{uv}}| \le T^{S_{xy}(u, v)} \le T^{S_{xy}(x, y) - 1}$. Summing over all $R^2 - 1$ off-diagonal pairs yields total error at most $(R^2 - 1) T^{S_{xy}(x, y) - 1} < 2^{-j-20} T^{S_{xy}(x, y)}$, whereas $\rho^2 > 2^{-j-1}$ in both $M_{\mathrm{bin}} = 1$ and $M_{\mathrm{bin}} = 2$ gives $(\rho/512)^2 > 2^{-j-19} > 2^{-j-20}$. Hence $Y_{I, J'} H_{b+h}(I, J') > 0$ strictly for every $(I, J')$.
+
+To realize $C_Y$ by real local maps from the stated shared labels, fix $(a_1, l)$ and consider the $R \times R$ multivariate Vandermonde matrix $V_{x, y} := z_{x, a_1, l}^{U_y}$. Setting $b_x := D c_x - \|U_x\|^2$, the rescaled matrix $\widetilde{V}_{x, y} := T^{b_y - b_x} V_{x, y} / V_{x, x}$ has diagonal entries $1$ and off-diagonal moduli
+\[
+  |\widetilde{V}_{x, y}| \;=\; T^{2 X_x^{\mathrm{rad}} \cdot (U_y - U_x) + b_y - b_x} \;=\; T^{-D s_{xy} - \|U_x - U_y\|^2} \;\le\; T^{-1} \qquad (y \neq x).
+\]
+Thus $\sum_{y \neq x} |\widetilde{V}_{x, y}| \le (R - 1)/T < 1$, so $V$ is invertible by strict diagonal dominance. Consequently, for each $(a_1, l)$ and $x \in \mathbb{F}_2^h$, there exists a unique cardinal polynomial $L_{x, a_1, l}(z) = \sum_y \alpha_{x, y} z^{U_y}$ of degree at most $G_t - 1$ in each variable $z_t$ satisfying $L_{x, a_1, l}(z_{x', a_1, l}) = [x = x']$ for all $x' \in \mathbb{F}_2^h$.
+
+Because $n_{uv, t} = U_{u, t} + E_{u, t} + E_{v, t} \le (G_t - 1) + 2\max_w E_{w, t}$, the polynomial $z \mapsto L_{x, a_1, l}(z)\, z^{n_{uv}}$ has degree at most $2 G_t - 2 + 2\max_w E_{w, t} = M_t - 1$ in $z_t$, where $M_t := 2 G_t - 1 + 2\max_w E_{w, t}$. Choosing the $M' = \prod_{t=1}^4 M_t$ imaginary product probes $\lambda_\alpha = (\alpha_1 i, \alpha_2 i, \alpha_3 i, \alpha_4 i)$ ($\alpha_t \in \{1, \dots, M_t\}$) with product Lagrange basis polynomials $\ell_\alpha(z) = \prod_{t=1}^4 \ell_{\alpha_t}^{(t)}(z_t)$, exact four-coordinate interpolation gives
+\[
+  \sum_{\alpha} L_{x, a_1, l}(\lambda_\alpha)\, \lambda_\alpha^{n_{uv}}\, \ell_\alpha(z_{x', a_1, l}) \;=\; [x = x']\, z_{x, a_1, l}^{n_{uv}}.
+\]
+Finally, identify any complex number $z \in \mathbb{C}$ with $[z]_{\mathbb{R}} = (\operatorname{Re} z, \operatorname{Im} z)^\top \in \mathbb{R}^2$ and observe that for all $s, w, t \in \mathbb{C}$,
+\[
+  \operatorname{Re}(s w t) \;=\; [s]_{\mathbb{R}}^\top K'(w) [t]_{\mathbb{R}}, \qquad
+  K'(w) \;:=\; \begin{pmatrix} \operatorname{Re} w & -\operatorname{Im} w \\ -\operatorname{Im} w & -\operatorname{Re} w \end{pmatrix}.
+\]
+Apply real local maps at the four corners: at $A$, output $([\eta_{x, a_1, l} L_{x, a_1, l}(\lambda_\alpha)]_{\mathbb{R}})_{c_A} |a_1, x\rangle_A$; at $A'$, output $([\ell_\alpha(z_{x', a_1, l})]_{\mathbb{R}})_{c_{A'}} |a_1, x'\rangle_{A'}$; and apply the symmetric maps at $B$ and $B'$ composed with the local bijection $(a_2, y) \mapsto J'$. Contracting all variables at $O$ by the real linear functional
+\begin{multline*}
+  K_O\bigl((\omega_1, l, \alpha, c_A, c_{A'}),\, (\omega_2, l', \beta, c_B, c_{B'})\bigr) \\
+  :=\; \sum_{u, v \in \mathbb{F}_2^h} H_{h-b}(i_u, i_v)\, T^{-P_{uv}}\, \bigl(K'(w_{\omega_1, l, v} \lambda_\alpha^{n_{uv}})\bigr)_{c_A, c_{A'}} \bigl(K'(w_{\omega_2, l', u} \lambda_\beta^{n_{vu}})\bigr)_{c_B, c_{B'}}
+\end{multline*}
+produces the exact four-corner tensor $C_Y$ with no returned resources at $O$. The bound $M' < R \prod_{t=1}^4 (2 + 2 e_{\mathrm{cap}} / 2^{\Delta_t})$ follows from $\max_x E_{x,t} < e_{\mathrm{cap}} G = e_{\mathrm{cap}} G_t / 2^{\Delta_t}$ (Lemma~\ref{lem:u28-recurrence}(3a)).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:amano-break}]
+For $1 \le k \le 21$, use two-hub padding at $(1/4, 1/2)$ and $(3/4, 1/2)$, which constructs $C_{H_k}$ at real planar spectral price at most $p_{\mathrm{pad}} k = \frac{3+\sqrt{5}}{2} k < \frac{5237}{2000} k$ (or single-hub padding at $O = (1/2, 1/2)$ at price $(1 + \sqrt{2}) k < p_{\mathrm{pad}} k$). Since $\beta_{28}(t_{28}^*) > 2.315$, the excess over $\beta_{28}(t_{28}^*) k$ is at most $21(5237/2000 - 2315/1000) < 6.37 < 17$.
+
+For $k \ge 22$, choose the largest integer $m \ge 1$ such that $4m + 4\lceil m x_{28}\rceil + 6 \le k$. At $m = 1$, $4 + 4(3) + 6 = 22 \le k$, so $m \ge 1$ exists. Since $x_{28} < 3$, increasing $m$ by $1$ increases $4m + 4\lceil m x_{28}\rceil$ by at most $4 + 12 = 16$, so $\Delta := k - (4m + 4\lceil m x_{28}\rceil) \in \{6, 7, \dots, 21\}$ with zero padding bits. Fix this $(m, \Delta)$, the bin $j$, subspace $C$, common shift list $(\sigma_1, \dots, \sigma_{L_0})$, and strict real four-corner tensor $C_Y$ from Proposition~\ref{prop:4d-contraction} \emph{before} evaluating any spectral price system.
+
+In every compatible real Euclidean plane spectral price system (existing by ETG Theorem~1.1), tensor products add prices, unused scalars cost $0$, and real local linear maps do not increase price (ETG Sections~2.1--2.2 and Theorem~1.1). By ETG Theorem~5.3, each shared bit costs half the perimeter of the convex hull of its sites: $1$ on $AA'$ and $BB'$, $(1 + \sqrt{2})/2$ on triangles $AA'O$ and $BB'O$, and $\sqrt{2}/2$ on each of the four spokes $AO, A'O, BO, B'O$; moving the $d_{\mathrm{tag}}$-bit readable row tag from the verticals to the triangles matches the copying increment of ETG Proposition~5.2 and ATG Corollary~4.1. Taking the supremum over all compatible real systems yields
+\[
+  P_{2,\mathbb{R}}(C_Y) \;\le\; B \;:=\; 2(b - d_{\mathrm{tag}}) + (1 + \sqrt{2})\log_2\bigl(2^{d_{\mathrm{tag}}} L_0 M'\bigr) + 2\sqrt{2}.
+\]
+Because $(\sqrt{2} - 1) d_{\mathrm{tag}} = (1 + \sqrt{2}) c d_{\mathrm{tag}}$, substituting $\log_2 M' < h + \alpha_0(\Delta)$ with $\alpha_0(\Delta) := \sum_{t=1}^4 \log_2(2 + 2 e_{\mathrm{cap}}/2^{\Delta_t})$, $\log_2 L_0 \le \log_2(m_L) + \log_2 b + j/M_{\mathrm{bin}} + \mathrm{odd\_ov}$ (where $\mathrm{odd\_ov} = 0$ for $M_{\mathrm{bin}} = 1$, $\log_2(17/12) - 1/2$ for $(M_{\mathrm{bin}}, m_L) = (2, 3)$, and $\log_2(23/16) - 1/2$ for $(M_{\mathrm{bin}}, m_L) = (2, 4)$), and Lemma~\ref{lem:u28-binning} gives
+\begin{multline*}
+  B \;\le\; 2b + (1 + \sqrt{2})\biggl(h + t_{28}^* b + \alpha_0(\Delta) + \mathrm{bd}_{\mathrm{total}} + \frac{1}{M_{\mathrm{bin}}} + c(1 + H_{M_{\mathrm{bin}}}) \\
+  + \log_2(m_L) + \mathrm{odd\_ov} + \log_2 b + c\log_2(b + 1) + \frac{c}{2}\log_2 b\biggr) + 2\sqrt{2}.
+\end{multline*}
+Since $k = b + h \ge (1 + x_{28}) b + 6$ and $1 + x_{28} < 6$, both $b/k \le 1/(1 + x_{28})$ and $(b + 1)/k < 1/(1 + x_{28})$ hold for all $b \ge 4$, so
+\[
+  \log_2 b + c\left(\log_2(b + 1) + \frac{1}{2}\log_2 b\right) \;<\; \left(1 + \frac{3c}{2}\right)\log_2 k - \left(1 + \frac{3c}{2}\right)\log_2(1 + x_{28}).
+\]
+Subtracting $\beta_{28}(t_{28}^*) k$ from $2b + (1 + \sqrt{2})(h + t_{28}^* b)$ leaves $(1 + \sqrt{2} - \beta_{28}(t_{28}^*))(h - b x_{28}) < (4 + \Delta)(1 + \sqrt{2} - 2315/1000)$. Evaluating the exact rational upper bound on the additive remainder across all $\Delta \in \{6, \dots, 21\}$ (and analogously on unbalanced grids $\Delta \in \{0, \dots, 15\}$ with Law~1) yields Table~\ref{tab:u28-configs}, certifying worst-case remainder $< 16.841152 < 17$ for $(M_{\mathrm{bin}}, m_L) = (2, 3)$ and $< 21.935485 < 22$ for the Law~1 baseline.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Certified all-size additive remainders for $U = 28$ four-coordinate constructions.}
+\label{tab:u28-configs}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Configuration at $U = 28$ & Grid \& $\Delta$ range & Remainder ($\lfloor \cdot \times 10^6 \rfloor$) & Bound \\
+\midrule
+Law~1, $M_{\mathrm{bin}} = 1$, $m_L = 3$ & Unbalanced $[0, 15]$ & $\max 21935484$ ($\Delta = 15$) & $+22$ \\
+Law~2, $M_{\mathrm{bin}} = 1$, $m_L = 4$ & Unbalanced $[0, 15]$ & $\min 20638626$, $\max 21692519$ & $+22$ \\
+Law~2, $M_{\mathrm{bin}} = 1$, $m_L = 4$ & Balanced $[6, 21]$ & $\min 18423414$, $\max 18890952$ & $+19$ \\
+Law~2, $M_{\mathrm{bin}} = 1$, $m_L = 3$ & Balanced $[6, 21]$ & $\max 17888963$ ($\Delta = 21$) & $+18$ \\
+Law~2, $M_{\mathrm{bin}} = 2$, $m_L = 4$ & Balanced $[6, 21]$ & $\max 17893988$ ($\Delta = 21$) & $+18$ \\
+Law~2, $M_{\mathrm{bin}} = 2$, $m_L = 3$ & Balanced $[6, 21]$ & $\max 16841151$ ($\Delta = 21$) & $+17$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Independent first-principles backbone verification and contraction interface]
+\label{rem:independent-h7-backbone}
+To guard against shared algebraic or bounding artifacts, our verification suite (Section~\ref{sec:verification}) includes an independent first-principles reconstruction of the $U = 28$ backbone. It replaces $K_{28}$ by the signed-coordinate conjugate $\widetilde{K}_{28} := S_0 K_{28} S_0$ ($S_0 := \operatorname{diag}(-1, 1, 1, 1)$) in the transposed downward recurrence $M_{i, j} = A_i M_{i+1, j} + M_{i+2, j}$ ($A_i = \widetilde{K}_{28}$ for even $i$, $A_i = \widetilde{K}_{28}^\top$ for odd $i$, giving orthogonal blocks $u_{2r} = I_4$ and $u_{2r+1} = \widetilde{K}_{28}^\top/\sqrt{28}$), establishes a strictly negative all-$m$ finite boundary excess for every $m \ge 1$ via exact dynamic programming on $m \le 6$ and Lipschitz bounds on $m \ge 7$, uses Dobrushin contraction $\operatorname{dob}(P_4^2) < 1/100$ to obtain $\operatorname{Var}(Y) < 2m$ and $\operatorname{Var}(I) < 9m$, applies a discrete-Gaussian bin entropy bound, and proves the common shift list by an exponential potential. Because $\widetilde{K}_{28}^\top \widetilde{K}_{28} = 28 I_4$ with identical row and column $\ell_1$ norm $8$, and its signed coordinate exponents $w(p) = W^\top (2p - 1) \in [-R_m, R_m]^4$ satisfy $R_m = \sum_i |W_{i, t}| = S_t < e_{\mathrm{cap}} G$ and shift by $E_t(p) = (w_t(p) + R_m)/2 = E^0_t + (W^\top p)_t \in [0, R_m]$, substituting the transposed backbone's $(J, W, \Theta, B)$, half-bit bin $j$, subspace cover $C$ ($d_{\mathrm{tag}}$), and common shift list ($L_0$) directly into Proposition~\ref{prop:4d-contraction} identifies its four-corner contraction interface identically with Proposition~\ref{prop:4d-contraction} (shared-label dimensions $2^{b - d_{\mathrm{tag}}}$ on $AA', BB'$, $2^{d_{\mathrm{tag}}} L_0 M'$ on $AA'O, BB'O$ with $M' = \prod_{t=1}^4 (2 G_t - 1 + 2 R_m)$, and $2$ on each spoke). Conditional on the four-corner contraction interface of Proposition~\ref{prop:4d-contraction} (which Proposition~\ref{prop:4d-contraction} discharges unconditionally), this independent backbone certifies the identical slope $\beta_{28}(t_{28}^*) < 2315141645/10^9$ and an even tighter additive remainder $< 16.296122 < 17$ (with single-hub padding at $O$ for $1 \le k \le 21$ leaving excess $\le 0.099072$). As an auxiliary note not used in Theorem~\ref{thm:amano-break}, the archived report (\texttt{docs/w20\_lane07\_report.md}) and script \texttt{verify\_w20\_lane07.py} also record a rank-at-most-$2^{d_{\mathrm{tag}}} L_0 M_1$ complex radial signing formula ($M_1 := \prod_{t=1}^4 (G_t + 2 R_m) \le M'$), spot-checked in exact arithmetic on $48$ one-dimensional radial entries ($G = 2, E = 1$ with Pythagorean phases) and all $256$ coset-and-shift pairs at $m = 1$ ($d_{\mathrm{tag}} = 1, L_0 = 2$), along with two elementary flattening-rank and pigeonhole observations for direct contractions from the stated shared labels: identifying $(\alpha, l_A) = (\beta, l_B)$ across $O$ would cap the $\{A, B, O\} \mid \{A', B'\}$ cut rank at $4 \cdot 2^{2b} L_0 M' < 2^{2b} R^2 = \operatorname{rank}(C_Y)$ whenever $4 L_0 M' < R^2$, and in the stylized $L_0 = 1$ case with $2^{b - d_{\mathrm{tag}}} R > 16 M'$, assigning only one pair $(\omega, \alpha)$ per row index $(x, u)$ would map at least $17$ distinct rows of $H_{b+h}$ (hence $5$ linearly independent vectors over $\mathbb{F}_2^{b+h}$) into the $4$-dimensional real spoke space at $O$. Theorem~\ref{thm:amano-break} does not depend on those auxiliary observations and uses only Proposition~\ref{prop:4d-contraction}.
+\end{remark}
+
+\subsection{Universal determinant and conditional-entropy pressure obstruction}
+\label{subsec:det-entropy}
+
+We now show that the barrier near $2.315$ is universal across a wide class of real residuals $B = A - M$ over arbitrary correlated joint probability distributions $Q$ on $\{-1, +1\}^b$.
+
+\begin{theorem}[Universal determinant and conditional-entropy pressure obstruction]
+\label{thm:universal-det-entropy}
+Let $b \ge 1$ and $M, A \in \mathbb{R}^{b \times b}$ with residual $B := A - M$. Define $Y(s) := \sum_{\ell=1}^b (-2\log_2 \cos((\pi/4)(B s)_\ell))$ when $|(B s)_\ell| < 2$ for all $\ell$, and $Y(s) := +\infty$ otherwise. Let $p$ be any limiting lower pressure per bit of $\frac{1}{b}(\mathbb{E}_Q[Y(s)] + c D_2(Q \| U))$ along a sequence $b \to \infty$ over arbitrary (possibly correlated) joint probability laws $Q$ on $\{-1, +1\}^b$. Fix $x \ge 0$, and assume along the sequence:
+\begin{enumerate}
+  \item[\emph{(H1)}] Every column of $B$ has Euclidean norm at most $1$: $\|B_{\cdot, j}\|_2 \le 1$ for all $1 \le j \le b$.
+  \item[\emph{(H2)}] There exists a square submatrix $B_{I, J}$ of size $n = b - o(b)$ satisfying $|\det(B_{I, J})| \ge 2^{-x b - o(b)}$.
+\end{enumerate}
+Then:
+\begin{enumerate}
+  \item (Complementary-minor certificate for \emph{(H2)}, including singular $B$.) Hypothesis~\emph{(H2)} holds whenever $|\det(M)| \ge 1$, $r := \operatorname{rank}(A) = o(b)$, and the sum of absolute minors of $A$ of orders $0$ through $r$ is at most $2^{x b + o(b)}$. In particular, for fixed width $d \ge 1$ and $A = \Theta W^\top$ ($\Theta, W \in \mathbb{R}^{b \times d}$), \emph{(H2)} holds whenever $|\det(M)| \ge 1$, $\Theta$ has bounded row norms, and $\max_j \|W_{j, \cdot}\|_2 \le 2^{(x/d) b + o(b)}$.
+  \item (Universal pressure floor.) With $q := 231507 / 100000$, $t_0 := (q - 2)/(1 + \sqrt{2})$, and $t_1 := (1 + \sqrt{2} - q)/(1 + \sqrt{2})$, every sequence satisfying \emph{(H1)} and \emph{(H2)} obeys
+  \[
+    p \;\ge\; t_0 - t_1 x + \frac{1}{100000}.
+  \]
+  \item (Universal slope obstruction.) Consequently,
+  \[
+    \beta(x, p) \;=\; \frac{2 + (1 + \sqrt{2})(x + p)}{1 + x} \;\ge\; \frac{231507}{100000} + \frac{1 + \sqrt{2}}{100000(1 + x)} \;>\; \frac{231507}{100000}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For item~1, expanding $\det(M) = \det(A - B)$ by multilinearity in complementary minors gives
+\[
+  \det(M) \;=\; \sum_{k=0}^r \sum_{|I| = |J| = k} \operatorname{sgn}(I, J)\, \det(A_{I, J})\, \det\bigl((-B)_{I^c, J^c}\bigr),
+\]
+as all minors of $A$ of order $k > r = \operatorname{rank}(A)$ vanish. Taking absolute values yields
+\[
+  1 \;\le\; |\det(M)| \;\le\; \left(\sum_{k=0}^r \sum_{|I| = |J| = k} |\det(A_{I, J})|\right) \max_{0 \le k \le r,\, |I|=|J|=k} |\det(B_{I^c, J^c})|,
+\]
+supplying $k \le r = o(b)$ and $(I^c, J^c)$ of size $n = b - k = b - o(b)$ with $|\det(B_{I^c, J^c})| \ge 2^{-x b - o(b)}$. When $A = \Theta W^\top$ with fixed width $d \ge 1$ and $|\det(M)| \ge 1$, Cauchy--Binet expresses each $k \times k$ minor as a sum of $\binom{d}{k}$ products $\det(\Theta_{I, K})\det(W_{J, K})$, each bounded by Hadamard's inequality by the product of row Euclidean norms across at most $(d + 1) b^{2d} = 2^{o(b)}$ pairs $(I, J)$, yielding~(H2).
+
+For item~2, set $\ell := \ln 2$, $a := \pi^2 / (16 \ell)$, $v := 3/100$, $a' := a(1 + \ell v/3)$, and $h_0 := \ell v^2 / 6$.
+
+\emph{Step A (Quartic tangent before row discarding).} For every $u \in (-\pi/2, \pi/2)$, $-2\ln\cos u = \int_0^u 2\tan t\, dt \ge u^2 + u^4/6$ since $\tan t$ has positive Maclaurin coefficients. Setting $u_\ell = (\pi/4)(B s)_\ell$, dividing by $\ell$, and applying Cauchy--Schwarz over all $b$ rows gives $\sum_{\ell=1}^b (B s)_\ell^4 \ge \frac{1}{b}(\|B s\|_2^2)^2$. Writing $\tau_0 := (a/b)\|B s\|_2^2 \ge 0$, the exact identity $\tau_0 + \frac{\ell}{6}\tau_0^2 - ((1 + \frac{\ell v}{3})\tau_0 - \frac{\ell v^2}{6}) = \frac{\ell}{6}(\tau_0 - v)^2 \ge 0$ implies
+\[
+  Y(s) \;\ge\; a' \|B s\|_2^2 - b h_0
+\]
+for every $s \in \{-1, +1\}^b$ (trivially also when $Y(s) = +\infty$).
+
+\emph{Step B (Projection and QR triangularization).} Discarding rows outside $I$ gives $\|B s\|_2^2 \ge \|(B s)_I\|_2^2$. Let $B_{I, J} = U R$ be a QR factorization with $U \in \mathbb{R}^{n \times n}$ orthogonal and $R$ upper triangular with positive diagonal entries $d_i := R_{i, i} > 0$. By orthogonality of $U^\top$ and~(H1), $0 < d_i \le \|R_{\cdot, i}\|_2 \le \|B_{\cdot, J_i}\|_2 \le 1$, and by~(H2), $\prod_{i=1}^n d_i = |\det(B_{I, J})| \ge 2^{-x b - o(b)}$. Writing $s_O$ for the $b - n$ spins outside $J$ and $s_1, \dots, s_n$ for those in $J$,
+\[
+  \|(B s)_I\|_2^2 \;=\; \|U^\top (B s)_I\|_2^2 \;=\; \sum_{i=1}^n (d_i s_i + t_i)^2,
+\]
+where $t_i := \sum_{j=i+1}^n R_{i, j} s_j + (U^\top B_{I, O} s_O)_i$ depends only on $(s_O, s_n, \dots, s_{i+1})$.
+
+\emph{Step C (Reverse-order revelation and binary KL chain rule).} Reveal $s_O$ first, then $s_n, s_{n-1}, \dots, s_1$ in reverse triangular order, and let $\mathcal{F}_i := \sigma(s_O, s_n, \dots, s_{i+1})$. Then $t_i$ is $\mathcal{F}_i$-measurable, and setting $z_i := \mathbb{E}_Q[s_i \mid \mathcal{F}_i] \in [-1, 1]$ yields
+\[
+  \mathbb{E}_Q\bigl[(d_i s_i + t_i)^2 \mid \mathcal{F}_i\bigr] \;\ge\; \operatorname{Var}_Q(d_i s_i + t_i \mid \mathcal{F}_i) \;=\; d_i^2 (1 - z_i^2).
+\]
+By the KL chain rule and nonnegativity of $D_2(Q(s_O) \| U)$,
+\[
+  D_2(Q \| U) \;\ge\; \sum_{i=1}^n \mathbb{E}_Q\bigl[D_2(\mathrm{Ber}((1 + z_i)/2) \| U)\bigr].
+\]
+For every $z \in (-1, 1)$, the binary KL Maclaurin series $D_2(\mathrm{Ber}((1+z)/2) \| U) = \frac{1}{\ell}\sum_{k=1}^\infty \frac{z^{2k}}{2k(2k-1)} \ge \frac{1}{\ell}(\frac{z^2}{2} + \frac{z^4}{12})$. At deterministic endpoints $|z| = 1$, the left side is $1$ while the right side is $7/(12 \ln 2) < 0.842 < 1$, so the inequality holds for all $z \in [-1, 1]$.
+
+\emph{Step D (Universal two-dimensional scalar floor).} We verify that for all $d \in (0, 1]$ and $z \in [0, 1]$,
+\[
+  \Phi(d, z) \;:=\; a' d^2 (1 - z^2) + \frac{c}{\ell}\left(\frac{z^2}{2} + \frac{z^4}{12}\right) \;\ge\; t_0 + t_1 \log_2 d + h_0 + \frac{1}{100000}.
+\]
+\begin{itemize}
+  \item For $d \in [1/2, 1]$, writing $w = z^2 \in [0, 1]$, we have $\partial_w \Phi = -a' d^2 + \frac{c}{\ell}(\frac{1}{2} + \frac{w}{6}) \le -\frac{a'}{4} + \frac{2c}{3\ell} \in [-0.05900561, -0.05900560] < 0$. Hence $\Phi$ is minimized at $z = 1$, while $t_0 + t_1\log_2 d + h_0$ is maximized at $d = 1$ (since $t_1 > 0$). At $(1, 1)$, the margin is $\frac{7c}{12\ell} - (t_0 + h_0) \in [0.013780706, 0.013780707] > 10^{-5}$.
+  \item For $d \in (0, 1/2]$, dropping $z^4/12 \ge 0$ leaves the convex combination $a' d^2 (1 - z^2) + \frac{c}{2\ell} z^2 \ge \min(a' d^2, \frac{c}{2\ell})$. On the constant branch, the right side is largest at $d = 1/2$ ($\log_2(1/2) = -1$), giving margin $\frac{c}{2\ell} - (t_0 - t_1 + h_0) \in [0.034220037, 0.034220038] > 10^{-5}$. On the quadratic branch, $g(d) := a' d^2 - t_1 \log_2 d - (t_0 + h_0)$ is strictly convex on $(0, \infty)$ with unique global minimizer $d_*^2 = t_1/(2 \ell a') \in [0.0330581968, 0.0330581969] < 1/4$, where $g(d_*) \in [0.000013261695, 0.000013261696] > 13/10^6 > 10^{-5}$.
+\end{itemize}
+
+\emph{Step E (Summation and limit).} Applying Step~D to each $(d_i, |z_i|)$, taking expectations, summing over $i = 1, \dots, n$, and retaining $-b h_0$ from Step~A yields
+\[
+  \mathbb{E}_Q[Y(s)] + c D_2(Q \| U) \;\ge\; n\!\left(t_0 + \frac{1}{100000}\right) - (b - n) h_0 + t_1 \log_2 |\det(B_{I, J})|.
+\]
+Using $n = b - o(b)$ and $\log_2 |\det(B_{I, J})| \ge -x b - o(b)$, dividing by $b$, and letting $b \to \infty$ gives $p \ge t_0 - t_1 x + 10^{-5}$. Item~3 follows immediately from $t_0(1 + \sqrt{2}) = q - 2$ and $t_1(1 + \sqrt{2}) = 1 + \sqrt{2} - q$.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:universal-det-entropy}]
+\label{rem:det-entropy-scope}
+Theorem~\ref{thm:universal-det-entropy} obstructs the pressure-and-height accounting $\beta(x, p)$ under hypotheses~(H1)--(H2) with open-angle cosine cost $Y(s)$ and KL charge $c D_2(Q \| U)$; it is not a lower bound on the unrestricted planar spectral price $\sigma_2(H_k)$. Beating $231507/100000$ constructively requires violating~(H1) (column norm $> 1$), violating~(H2) (super-$o(b)$ rank of $A$ or small minors), leaving the open-angle cosine cost, or replacing the KL list-size accounting.
+\end{remark}
+
+\begin{corollary}[Universal exclusion of orthogonal-frame sequences and the $U = 25$ unit shear]
+\label{cor:orth-frame-obstruction}
+\leavevmode
+\begin{enumerate}
+  \item (Arbitrary orthogonal frames $u_i \in O(d)$.) Fix any dimension $d \ge 1$, any real scale $U \ge 1$, and any sequence of orthogonal frames $u_0, u_1, \dots \in O(d)$ (with no integrality or alternation assumption). Put $K_i := \sqrt{U} u_i u_{i+1}^\top$, $E_i := u_i u_{i+2}^\top$, and define $M$ ($b = d m$) by $M_{j, j} = I_d$, $M_{i, j} = 0$ ($i > j$), and $M_{i, j} = K_i M_{i+1, j} + E_i M_{i+2, j}$ ($0 \le i < j$, $M_{m, j} = 0$), with $\Theta_i := Q_U^{-i} u_i u_0^\top$, $W_j^\top := M_{0, j}$, $A := \Theta W^\top$, and $B := A - M$. (Taking $u_{2r} = I_d$ and $u_{2r+1} = K^\top/\sqrt{U}$ specializes to $E_i = I_d$ and alternating $(K, K^\top)$ for any $K K^\top = U I_d$.) Then the limiting lower pressure $p_*(U, u)$ satisfies $\beta(x_U, p_*(U, u)) > 231507 / 100000 > 2.315$.
+  \item (Non-alternating $U = 25$ $(6, 5)$ unit shear.) Right-multiplying the scalar $U = 25, K = 5$ recurrence ($M_{i,j} = 5 M_{i+1, j} + M_{i+2, j}$) by the block-diagonal unimodular shear $S = \operatorname{diag}(S_2, S_2, \dots, [1])$ with $S_2 = \bigl(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\bigr)$ produces $M' = M S$ with superdiagonal alternating $6, 5, 6, 5, \dots$, $\det(M') = 1$, $\|B'_{\cdot, j}\|_2 \le 2\sqrt{(z_{25} + z_{25}^2)/(1 - z_{25})} < 0.399725 < 1$, $\|B'_{i, \cdot}\|_1 < 0.568902 < 2$, and height factor at most $2$, hence $\beta(x_{25}, p') > 231507 / 100000$ over arbitrary correlated joint laws $Q$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For item~1, downward induction in $i$ using $u_{i+1}^\top u_{i+1} = u_{i+2}^\top u_{i+2} = I_d$ gives $M_{i, j} = g_{j-i}(U) u_i u_j^\top$ ($g_n(U) = (Q_U^{n+1} - (-Q_U^{-1})^{n+1})/(Q_U + Q_U^{-1})$), $W_j^\top = g_j(U) u_0 u_j^\top$, and $B_{i, j} = \beta_{i, j} u_i u_j^\top$ with $\beta_{i, j} = Q_U^{-i} g_j(U) - \mathbf{1}_{j \ge i} g_{j-i}(U)$. Now $\det(M) = 1$, $\operatorname{rank}(A) \le d$, $\|\Theta_i\|_{\mathrm{row}} = Q_U^{-i} \le 1$, and $g_j(U) \le Q_U^j < Q_U^m = 2^{(x_U/d) b}$ (as $Q_U^{-(j+1)} \le Q_U^{j-1}$ for $j \ge 0$), so Theorem~\ref{thm:universal-det-entropy}(1) verifies~(H2) with $x = x_U$. By orthogonality of $u_i, u_j$, every column in block $j$ of $B$ has squared Euclidean norm $\sum_{i=0}^{m-1} \beta_{i, j}^2$: for $i > j$, $|\beta_{i, j}| \le Q_U^{-(i-j)}$, contributing at most $z_U/(1 - z_U)$; for $i = 0$, $\beta_{0, j} = 0$; for $1 \le i \le j$, $|\beta_{i, j}| \le Q_U^{-(j-i+1)}(1 + Q_U^{-2})/(Q_U + Q_U^{-1}) = z_U Q_U^{-(j-i)}$, contributing at most $z_U^2/(1 - z_U)$. Thus $\|B_{\cdot, (j, c)}\|_2^2 \le (z_U + z_U^2)/(1 - z_U)$. Since $U \ge 1$ gives $z_U \le z_1 = (3 - \sqrt{5})/2$ and $z_1^2 + 2 z_1 - 1 = (11 - 5\sqrt{5})/2 < 0$ ($121 < 125$), hypothesis~(H1) holds strictly for every $U \ge 1$ and $d \ge 1$, so Theorem~\ref{thm:universal-det-entropy} applies.
+
+For item~2, right-multiplying by $S_2$ replaces column $2r+1$ by $\mathrm{col}(2r) + \mathrm{col}(2r+1)$, turning superdiagonal entries $(5, 5)$ into $(6, 5)$ while preserving $\det(M') = 1$. Triangle inequality doubles the column Euclidean norm and row $\ell_1$ norm of $B$ at worst, giving $\|B'_{\cdot, j}\|_2 \le 2\sqrt{(z_{25}+z_{25}^2)/(1-z_{25})} < 0.399725 < 1$, $\|B'_{i,\cdot}\|_1 \le 2(Q_{25}^{-1} + z_{25})/(1 - Q_{25}^{-1}) < 0.568902 < 2$, and $|(W')_{0, j}| \le 2|W_{0, j}|$ (preserving $x = x_{25}$), so Theorem~\ref{thm:universal-det-entropy} applies.
+\end{proof}
+
+Within the alternating orthogonal class $K K^\top = U I_d$, sharper Fourier and degree-$4$ martingale analysis prunes every radix outside $\{27, 28, 29, 30\}$ universally across all dimensions and evaluates the four concrete maximal-fourth-power integer witness matrices $K_{27}, K_{28}, K_{29}, K_{30}$ against the constructive record $q_{\mathrm{rec}} := 2315141645/10^9$. Explicitly, for arbitrary positive integers $d, U \ge 1$ and any real $d \times d$ matrix $K$ obeying $K K^\top = U I_d$, extend the recurrence of Lemma~\ref{lem:u28-recurrence} by setting $\nu := \sqrt{U}$, $\tau := Q_U^{-1}$, $z := \tau^2$, $\alpha := (1 + z)^{-1}$, $O_j := I_d$ (even $j$), $O_j := K/\nu$ (odd $j$), $u_{-1} := 0$, $u_0 := 1$, $u_{j+1} := \nu u_j + u_{j-1}$, $W_j := u_j O_j$, $\Theta_i := \tau^i O_i$, $M_{i, j} := \mathbf{1}_{j \ge i}\, u_{j-i} O_i O_j^\top$, $B := \Theta W^\top - M \in \mathbb{R}^{dm \times dm}$, and $X := (\pi/4) B s$ for $s \in \{-1, +1\}^{dm}$. Define the open-angle cost $Y_0(s) := \sum_{\ell=0}^{dm-1} (-2\log_2 \cos(X_\ell))$ when $|X_\ell| < \pi/2$ for every $\ell$ and $Y_0(s) := +\infty$ otherwise, put $p_m(U, K) := \frac{1}{dm}\inf_Q (\mathbb{E}_Q[Y_0] + c D_2(Q \| U))$ over all probability laws $Q$ on $\{-1, +1\}^{dm}$, and set $p_*(U, K) := \liminf_{m \to \infty} p_m(U, K)$.
+
+Three symmetry properties hold for $p_m$ and $p_*$. First, signed row and column permutations $P_0, P_1 \in \mathrm{SP}_d$ transform $O_{2r} \mapsto P_0$ and $O_{2r+1} \mapsto P_1 K/\nu$, replacing $K$ by $P_1 K P_0^\top$ and preserving $p_m(U, K)$ identically at every finite $m$, hence preserving $p_*(U, K)$ unconditionally. Second, for any $K_1 K_1^\top = U I_{d_1}$ and $K_2 K_2^\top = U I_{d_2}$, the direct sum $K_1 \oplus K_2$ decouples $Y_0$ additively across the two blocks. By the relative-entropy chain rule, $D_2(Q \| U_{d_1+d_2}) \ge D_2(Q_1 \| U_{d_1}) + D_2(Q_2 \| U_{d_2})$ (with equality on product laws $Q = Q_1 \otimes Q_2$), yielding the exact finite-$m$ identity
+\[
+  (d_1 + d_2)\, p_m(U, K_1 \oplus K_2) \;=\; d_1\, p_m(U, K_1) + d_2\, p_m(U, K_2).
+\]
+Passing to $\liminf_{m \to \infty}$ yields the one-sided inequality
+\[
+  p_*(U, K_1 \oplus K_2) \;\ge\; \frac{d_1\, p_*(U, K_1) + d_2\, p_*(U, K_2)}{d_1 + d_2}
+\]
+in general (with equality whenever $\lim_{m \to \infty} p_m(U, K_1)$ and $\lim_{m \to \infty} p_m(U, K_2)$ exist); for identical copies $K^{\oplus r}$ ($r \ge 1$), the finite-$m$ sequence identity $p_m(U, K^{\oplus r}) = p_m(U, K)$ holds for every $m$ and hence gives exact equality $p_*(U, K^{\oplus r}) = p_*(U, K)$. Third, letting $R_*(K) := \max(\|K\|_\infty, \|K\|_1)/\sqrt{U}$, whenever the uniform open-angle cap $A_{\max}(U, K) := \frac{\pi}{4}\frac{2z + R_*(K)\tau(1+z)}{1 - z} < \pi/2$, transposition preserves $p_*(U, K^\top) = p_*(U, K)$: prepending one independent uniform block $s_{-1} \in \{-1, +1\}^d$ to any law $Q$ on $\{-1, +1\}^{dm}$ (forming $\widetilde{Q} = U_d \otimes Q$ with unchanged $D_2$) aligns $O_{i+1}(K) O_{j+1}(K)^\top = O_i(K^\top) O_j(K^\top)^\top$ identically for all $0 \le i, j \le m - 1$, vanishes on output block $i = 0$ of $B_{m+1}(K)$, and incurs boundary angle difference
+\[
+  \bigl|(X^{(m+1, K)})_{i+1, r} - (X^{(m, K^\top)})_{i, r}\bigr|
+  \;\le\; \frac{\pi}{4}\max\bigl(1, R_*(K)\bigr)\!\left(\tau^{i+1} + \sum_{j=0}^{m-1} z \tau^{i+j}\right)
+  \;\le\; C_{U, K}\, \tau^i
+\]
+from $b_{i+1, 0} = \tau^{i+1}$ and $b_{i+1, j+1} - b_{i, j} = \alpha z(\tau^{i+1}(-\tau)^{j+1} - \tau^i(-\tau)^j) = -z \tau^i (-\tau)^j$; because $-2\log_2\cos u$ is Lipschitz with constant $L_{\cos} := \frac{2}{\ln 2}\tan(A_{\max}(U, K))$ on $[-A_{\max}(U, K), A_{\max}(U, K)]$, summing over $i \ge 0$ yields $(m+1) p_{m+1}(U, K) \le m p_m(U, K^\top) + O_{U, K}(1)$, whence $p_*(U, K) \le p_*(U, K^\top)$ after taking $\liminf_{m \to \infty}$ and symmetrically $p_*(U, K^\top) \le p_*(U, K)$. (Moreover, each of the four witness matrices $K_{27}, K_{28}, K_{29}, K_{30}$ below satisfies both $A_{\max}(U, K) < 3/10 < \pi/2$ and direct signed-permutation conjugacy $P K P^\top = K^\top$.) We call two alternating orthogonal matrices at radix $U$ \emph{pressure-equivalent} if they are related by signed row/column permutations, transposition inside the open-angle domain $A_{\max}(U, K) < \pi/2$, and identical direct-sum replication $K \mapsto K^{\oplus r}$.
+
+\begin{proposition}[Alternating orthogonal radix pruning, arithmetic classification, degree-$4$ witness bounds, and non-uniform pools]
+\label{prop:alternating-classification}
+Let $d \ge 1$, $U \ge 1$ be integers, and $K \in \mathbb{R}^{d \times d}$ satisfy $K K^\top = U I_d$, with open-angle cost $Y_0(s)$ and limiting variational pressure $p_*(U, K) = \liminf_{m \to \infty} p_m(U, K)$ defined above. Put $q_{\mathrm{rec}} := 2315141645 / 10^9$, $c_0(U) := \frac{\pi^2}{16\ln 2 \cdot \sqrt{U(U+4)}}$, and $J_0(U) := 2 c_0(U) z$.
+\begin{enumerate}
+  \item ($d$- and $K$-independent Poisson form and universal radix pruning.) For every $s \in \{-1, +1\}^{dm}$, the quadratic energy $Q_2(s) := \frac{1}{\ln 2}\sum_{\ell=0}^{dm-1} X_\ell^2$ satisfies
+  \[
+    Q_2(s) \;=\; c_0(U) \sum_{2d\text{ chains}}\!\left(L_{\mathrm{chain}} + 2\sum_{r \ge 1} z^r \sum_k s_k s_{k+r}\right) + O_U(d),
+  \]
+  yielding the deterministic floor $Y_0(s) \ge Q_2(s) \ge P_{\det}(U) b - O_U(d)$ with $P_{\det}(U) := \pi^2 / (16(U+4)\ln 2)$. Moreover, for any $r, r_J \in (0, 2/5]$ and $x_0 \ge 0$ with $\mu_0 := 1 + \frac{\ln 2}{3} x_0$, setting
+  \begin{align*}
+    L_1(U, r, \mu_0) &\;:=\; 2\left|\mu_0 J_0(U) - \frac{c\operatorname{arctanh}(r)}{\ln 2}\right| + \frac{2\mu_0 J_0(U) z}{1 - z}, \\
+    B_2(U; r) &\;:=\; c_0(U) - J_0(U) r + \frac{c r^2}{2\ln 2} - \frac{(\ln 2) L_1(U, r, 1)^2}{2 c (1 - r)^2}, \\
+    B_{2, J}(U; r_J, x_0) &\;:=\; \mu_0\bigl(c_0(U) - J_0(U) r_J\bigr) - \frac{\ln 2}{6} x_0^2 + \frac{c r_J^2}{2\ln 2} - \frac{(\ln 2) L_1(U, r_J, \mu_0)^2}{2 c (1 - r_J)^2},
+  \end{align*}
+  we have $p_*(U, K) \ge \max\bigl(P_{\det}(U),\, B_2(U; r),\, B_{2, J}(U; r_J, x_0)\bigr)$ uniformly over all $d \ge 1$ and $K K^\top = U I_d$. Consequently, every $d \ge 1$, every $K K^\top = U I_d$, and every integer $U \notin \{27, 28, 29, 30\}$ satisfies $\beta_U(p_*(U, K)) > q_{\mathrm{rec}}$: $t_{\mathrm{crit}}(81, 2315141651/10^9) < 0$ rules out all $U \ge 81$, and over $U \in [1, 80] \setminus \{27, 28, 29, 30\}$ the minimum margin $\max(P_{\det}(U), B_{2, J}(U)) - t_{\mathrm{crit}}(U, q_{\mathrm{rec}})$ occurs at $U = 31$, exceeding $36017319 / 10^{12}$.
+  \item (Arithmetic classification on $U \in \{27, 28, 29, 30\}$ and degree-$4$ bounds on four concrete extremal witnesses.) For integral $K K^\top = U I_d$ with $U \in \{27, 28, 29, 30\}$, no odd $d$ exists ($\det(K)^2 = U^d$ requires $U$ to be a square), and Witt cancellation over $\mathbb{Q}$ eliminates $d \equiv 2 \pmod 4$ for $U \in \{27, 28, 30\}$ (requiring $U$ to be a rational sum of two squares, whereas $v_3(27) = 3$, $v_7(28) = 1$, $v_3(30) = 1$). At $d = 6, U = 29$, the explicit matrix $K_{29, 6} = 5 I_6 + W(6, 4)$ (with $W(6, 4)$ skew-symmetric of weight $4$ and entries in $\{0, \pm 1\}$) has fourth-power row sum $5^4 + 4 = 629 < 641 = 5^4 + 2^4$, strictly worse in row quartic moment than $K_{29}$. Exhaustive integer partition search confirms that the maximum fourth-power row sums over $\sum_j k_j^2 = U$ are $(627, 628, 641, 642)$ for $U = (27, 28, 29, 30)$, achieved respectively by $K_{28}, K_{29}$ from Lemma~\ref{lem:u28-recurrence} and
+  \[
+    K_{27} \;:=\; \begin{pmatrix} 5 & 1 & 1 & 0 \\ -1 & 5 & 0 & 1 \\ -1 & 0 & 5 & -1 \\ 0 & -1 & 1 & 5 \end{pmatrix}, \qquad
+    K_{30} \;:=\; \begin{pmatrix} 5 & 2 & 1 & 0 \\ -2 & 5 & 0 & 1 \\ -1 & 0 & 5 & -2 \\ 0 & -1 & 2 & 5 \end{pmatrix}.
+  \]
+  For these four concrete maximal-fourth-power witness matrices (and their pressure-equivalence classes under signed permutations, transposition, and identical direct sums $K^{\oplus r}$), exact degree-$4$ martingale lower bounds over lags $-6 \le n \le 4$ certify
+  \begin{align*}
+    p_*(27, K_{27}) &>\; 0.030913677 \;>\; 0.030892888 \;>\; t_{\mathrm{crit}}(27, q_{\mathrm{rec}}), \\
+    p_*(29, K_{29}) &>\; 0.028918134 \;>\; 0.028914287 \;>\; t_{\mathrm{crit}}(29, q_{\mathrm{rec}}), \\
+    p_*(30, K_{30}) &>\; 0.028013038 \;>\; 0.027972565 \;>\; t_{\mathrm{crit}}(30, q_{\mathrm{rec}}),
+  \end{align*}
+  and enclose
+  \begin{gather*}
+    0.029882109 \;<\; p_*(28, K_{28}) \;<\; 0.029887021, \\
+    \beta_{28}\bigl(p_*(28, K_{28})\bigr) \;\in\; (2.315138209,\, 2.315141645).
+  \end{gather*}
+  We do not assert an unproved uniform degree-$4$ martingale bound over arbitrary higher-dimensional integral orthogonal matrices with other row profiles at $U \in \{27, 28, 29, 30\}$; every such matrix remains unconditionally bounded above $231507/100000 > 2.315$ by Corollary~\ref{cor:orth-frame-obstruction}.
+  \item (Non-uniform bijective encoding pools.) If a pool of at most $2^{d_{\mathrm{tag}}} R_0$ bijective encodings on $\mathbb{F}_2^b$ (with optional fixed coordinate sign flips) satisfies inverse-square list payment $\log_2 L_0 \ge \max_p Y_0(s(p)) - o(b)$ and effective rate $t_{\mathrm{eff}} = (\log_2 L_0 + \log_2 R_0 + c d_{\mathrm{tag}})/b$, then the column-averaged sign distribution $Q$ obeys $t_{\mathrm{eff}} \ge \frac{1}{b}(\mathbb{E}_Q[Y_0] + c D_2(Q \| U)) - o(1) \ge p_*(U, K) - o(1)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~1, extend $s$ by zero outside $0 \le j \le m - 1$. Because $\|O_i O_j^\top\|_{\mathrm{op}} = 1$ (without requiring any $\ell_1$ bound on $K$), $|b_{ij} - g_{j-i}| = \alpha z \tau^{i+j}$ gives $\|(B s)_i - (B^{\mathrm{stat}} s)_i\|_2 \le \frac{\alpha z\sqrt{d}}{1-\tau}\tau^i$ and $\|(B s)_i\|_2 + \|(B^{\mathrm{stat}} s)_i\|_2 \le C_U\sqrt{d}$; summing over $i \ge 0$ and including the exponentially decaying stationary tails $i < 0$ and $i \ge m$ gives $\sum_{i=0}^{m-1} \|(B s)_i\|_2^2 = \sum_{i \in \mathbb{Z}} \|(B^{\mathrm{stat}} s)_i\|_2^2 + O_U(d)$. By $O_i^\top O_i = I_d$, $\sum_{i \in \mathbb{Z}} \|(B^{\mathrm{stat}} s)_i\|_2^2 = \sum_{j, k = 0}^{m-1} G_{k-j} \langle O_j^\top s_j, O_k^\top s_k\rangle$ with $G_n = \sum_{r \in \mathbb{Z}} g_r g_{r+n}$. The Laurent series of $g_r$ on $|w| = 1$ is $g(w) = \alpha \tau/(w - \tau) - \alpha z/(1 + \tau w) = \tau/((w - \tau)(1 + \tau w))$, whence on $w = e^{i\theta}$,
+\[
+  |g(e^{i\theta})|^2 \;=\; \frac{z}{1 + z^2 - 2z\cos(2\theta)} \;=\; \frac{1}{\sqrt{U(U+4)}} \cdot \frac{1 - z^2}{1 + z^2 - 2z\cos(2\theta)}.
+\]
+Because $|g(e^{i\theta})|^2$ depends solely on $\cos(2\theta)$, every odd autocorrelation $G_{2r+1} = 0$ vanishes identically, so only block pairs $j \equiv k \pmod 2$ survive, where $O_j O_k^\top = I_d$ independent of $d$ and $K$. Expanding the Poisson kernel gives $G_{2r} = z^r/\sqrt{U(U+4)}$ ($r \ge 0$), establishing the exact $Q_2(s)$ expansion; further, $1 + z^2 - 2z\cos(2\theta) \le (1 + z)^2$ gives $|g(e^{i\theta})|^2 \ge z/(1 + z)^2 = 1/(U + 4)$ pointwise, proving $Y_0(s) \ge Q_2(s) \ge P_{\det}(U) b - O_U(d)$ by Parseval.
+
+To derive $B_2(U; r)$ and $B_{2, J}(U; r_J, x_0)$, use $-2\ln\cos u \ge u^2 + u^4/6$ on $|u| < \pi/2$ (trivially valid when $Y_0(s) = +\infty$) and Cauchy--Schwarz over the $b = dm$ coordinates to obtain
+\[
+  Y_0(s) \;\ge\; Q_2(s) + \frac{\ln 2}{6 b}\, Q_2(s)^2 \;\ge\; \mu_0 Q_2(s) - \frac{\ln 2}{6}\, x_0^2 b
+\]
+for every $x_0 \ge 0$ and $\mu_0 := 1 + \frac{\ln 2}{3} x_0$. Fix any tilt $r \in (0, 2/5]$ and let $P_r$ be the product over the $2d$ chains of independent-edge Markov laws (fair initial spin, independent nearest-neighbor edges $s_k s_{k+1}$ of mean $-r$, so $\mathbb{E}_{P_r}[s_k s_{k+r'}] = (-r)^{r'}$). Across the $b - 2d$ edges ($m \ge 2$), the exact log-likelihood ratio is
+\[
+  \log_2\frac{P_r(s)}{U(s)} \;=\; (b - 2d)\frac{\ln(1 - r^2)}{2\ln 2} - \frac{\operatorname{arctanh}(r)}{\ln 2}\sum_{\text{edges}} s_k s_{k+1},
+\]
+with $\mathbb{E}_{P_r}[\log_2(P_r/U)] = (b - 2d) D_{\mathrm{edge}}(r) \ge (b - 2d)\frac{r^2}{2\ln 2}$. For any distribution $Q$ on $\{-1, +1\}^b$, write $D_2(Q \| U) = D_2(Q \| P_r) + \mathbb{E}_Q[\log_2(P_r/U)]$ and decompose
+\[
+  \mu_0 Q_2(s) + c\log_2\frac{P_r(s)}{U(s)}
+  \;=\; \mathbb{E}_{P_r}\!\left[\mu_0 Q_2 + c\log_2\frac{P_r}{U}\right] + \bigl(\Phi(s) - \mathbb{E}_{P_r}[\Phi]\bigr) + O_U(d),
+\]
+where the quadratic fluctuation functional $\Phi(s)$ sums over the $2d$ chains as
+\[
+  \Phi(s) \;:=\; A_1 \sum_{\text{edges}} s_k s_{k+1} + \mu_0 J_0(U)\sum_{r' \ge 2} z^{r' - 1} \sum_k s_k s_{k+r'},
+  \qquad A_1 \;:=\; \mu_0 J_0(U) - \frac{c\operatorname{arctanh}(r)}{\ln 2}.
+\]
+Under $P_r$, each chain's lag-$r' \ge 2$ expectation per spin equals $\mu_0 J_0(U)\sum_{r' \ge 2} z^{r'-1}(-r)^{r'} = \mu_0 J_0(U)\frac{z r^2}{1 + z r} > 0$ up to $O_U(1)$ boundary terms; dropping this nonnegative term gives $\mathbb{E}_{P_r}[\mu_0 Q_2 + c\log_2(P_r/U)] \ge (\mu_0(c_0(U) - J_0(U) r) + \frac{c r^2}{2\ln 2}) b - O_U(d)$. For the centered fluctuation, flipping one spin $s_k \mapsto -s_k$ reverses at most $2$ incident pairs at each lag $r' \ge 1$ (each changing by $\pm 2$), so $|\Phi(s) - \Phi(s^{(k)})| \le 2 L_1(U, r, \mu_0)$. Revealing spins sequentially along each chain and maximally coupling two $P_r$-trajectories from opposite values at position $k$ gives expected total disagreements $\sum_{j \ge 0} r^j = 1/(1 - r)$, so the martingale increment $D_k := \mathbb{E}_{P_r}[\Phi \mid \mathcal{F}_k] - \mathbb{E}_{P_r}[\Phi \mid \mathcal{F}_{k-1}]$ lies in an interval of length $\Delta_k \le 2 L_1(U, r, \mu_0)/(1 - r)$. By Hoeffding's lemma ($\Delta_k^2/8 = L_1^2/(2(1 - r)^2)$), telescoping over all $b$ spins yields $\ln \mathbb{E}_{P_r}[\exp(-\lambda_0(\Phi - \mathbb{E}_{P_r}[\Phi]))] \le b\frac{\lambda_0^2 L_1^2}{2(1 - r)^2}$. Applying the Donsker--Varadhan inequality at $\lambda_0 := (\ln 2)/c$ gives
+\[
+  \mathbb{E}_Q\bigl[\Phi - \mathbb{E}_{P_r}[\Phi]\bigr] + c D_2(Q \| P_r)
+  \;\ge\; -\frac{b\,(\ln 2) L_1(U, r, \mu_0)^2}{2 c (1 - r)^2}.
+\]
+Dividing by $b$ and taking $\liminf_{m \to \infty}$ proves $p_*(U, K) \ge B_2(U; r)$ (at $x_0 = 0, \mu_0 = 1$) and $p_*(U, K) \ge B_{2, J}(U; r_J, x_0)$. Exact rational arithmetic checks $P_{\det}(1) > t_{\mathrm{crit}}(1, q_{\mathrm{rec}})$, $t_{\mathrm{crit}}(81, 2315141651/10^9) < 0$ (ruling out all $U \ge 81$ by Lemma~\ref{lem:rational-p10}(3)), and $\max(P_{\det}(U), B_{2, J}(U; r_J, x_0)) > t_{\mathrm{crit}}(U, q_{\mathrm{rec}})$ for all $U \in [2, 80] \setminus \{27, 28, 29, 30\}$ (choosing rational $r \approx J_0(U)(\ln 2)/c$, $x_0 = \max(0, c_0(U) - J_0(U) r)$, and $r_J \approx \mu_0 J_0(U)(\ln 2)/c$ rounded to $10^{-5}$ in $(0, 2/5]$).
+
+For item~2, write $d = 4q + 2$. Over $\mathbb{Q}$, Lagrange's four-square theorem gives $U\langle 1,1,1,1\rangle \cong \langle 1,1,1,1\rangle$, so $U\langle 1,\dots,1\rangle_d \cong \langle 1,\dots,1\rangle_d$ cancels by Witt's theorem to $U\langle 1,1\rangle \cong \langle 1,1\rangle$, forcing $U$ to be a sum of two rational squares. For each concrete witness $K \in \{K_{27}, K_{28}, K_{29}, K_{30}\}$, start from $Y_0(s) \ge Q_2(s) + \frac{1}{6\ln 2}\sum_{\ell=0}^{dm-1} X_\ell^4$. On interior rows ($6 \le i \le m - 5$; boundary rows contribute $O_{U, K}(1)$), truncate each stationary row angle $X^{\mathrm{stat}}_\ell$ to lags $-6 \le n \le 4$ and round its weights at scale $10^{10}$ to form $\widetilde{X}_\ell$. Because the first omitted lags are $n = -7$ (factor $\alpha\tau^7$) and $n = 5$ (factor $\alpha z \tau^5$), setting $R_{\max}(K) := \max_r \sum_c |K_{r, c}| / \sqrt{U}$ bounds the rowwise truncation-plus-rounding error by $\delta_{\mathrm{tr}} := \varepsilon_{\mathrm{round}} + \frac{\pi}{4} R_{\max}(K)\alpha\frac{\tau^7 + z\tau^5}{1 - \tau}$. With $A_{\mathrm{bd}} := \max_\ell \|\tilde{a}_\ell\|_1 + \delta_{\mathrm{tr}}$, the mean-value bound $|u^4 - \tilde{u}^4| \le 4 A_{\mathrm{bd}}^3 |u - \tilde{u}|$ yields the per-spin truncation penalty
+\[
+  e_0 \;:=\; \frac{2 A_{\mathrm{bd}}^3 \delta_{\mathrm{tr}}}{3\ln 2}, \qquad
+  \frac{1}{6\ln 2}\sum_{\ell} X_\ell^4 \;\ge\; \frac{1}{6\ln 2}\sum_{\ell} \widetilde{X}_\ell^4 - b e_0 - O_{U, K}(1).
+\]
+Expanding $\widetilde{X}_\ell^4 = (\sum_u v_u s_u)^4$ via $s_u^2 = 1$ produces constant term $3(\sum_u v_u^2)^2 - 2\sum_u v_u^4$, size-$2$ coefficients $4(3\sum_y v_y^2 - 2(v_u^2 + v_w^2)) v_u v_w$ ($u < w$), and size-$4$ coefficients $24 v_{u_1} v_{u_2} v_{u_3} v_{u_4}$ ($u_1 < u_2 < u_3 < u_4$). Summing over the $2d$-periodic interior rows and dividing by $6\ln 2$ decomposes $\frac{1}{6\ln 2}\sum_\ell \widetilde{X}_\ell^4 = b M_1(r) + (\Phi_4(s) - \mathbb{E}_{P_r}[\Phi_4]) + O_{U, K}(1)$, where $M_1(r)$ evaluates the exact $P_r$-expectation (every spin monomial with an even count in each chain contributes $\prod_{\text{chains}} (-r)^{\sum_j (k_{2j} - k_{2j-1})}$, and odd-count monomials have expectation $0$) and $\Phi_4(s)$ collects all translation-invariant degree-$2$ and degree-$4$ spin monomials $\tau = (r_c, S)$ with coefficients $w_\tau$. Defining the spin-incidence Lipschitz constant $I_1 := \max_{0 \le v_0 < 2d} \sum_{\tau \text{ containing } v_0} |w_\tau|$ (counting each distinct translate containing a fixed spin $v$ in residue class $v_0 \bmod 2d$), flipping a single spin $s_v \mapsto -s_v$ changes $\Phi_2(s) + \Phi_4(s)$ by at most $2 L_{1, 4}$, where $L_{1, 4} := L_1(U, r, 1) + I_1$ (evaluated with $c_0 := 171572/10^6 < c$). Applying the same coupling, Hoeffding lemma, and Donsker--Varadhan bound at $\lambda_0 = (\ln 2)/c_0$ yields
+\[
+  p_*(U, K) \;\ge\; c_0(U) - J_0(U) r + M_1(r) + \frac{c_0 r^2}{2\ln 2} - e_0 - \frac{(\ln 2) L_{1, 4}^2}{2 c_0 (1 - r)^2}.
+\]
+Evaluating this bound in exact rational arithmetic at $r = (86, 80, 75, 71)/10^4$ for $(K_{27}, K_{28}, K_{29}, K_{30})$ certifies the stated lower bounds (extending immediately to every pressure-equivalent matrix via the symmetry properties proved above).
+
+For item~3, partition $\mathbb{F}_2^b$ into cells $S_e$ selecting each encoding $e$ ($1 \le e \le M_{\mathrm{pool}} \le 2^{d_{\mathrm{tag}}} R_0$), with weights $w_e = |S_e|/2^b$. Because each encoding is bijective and $\cos(-X_\ell) = \cos(X_\ell)$, the image $Q_e$ of the uniform distribution on $S_e$ satisfies $D_2(Q_e \| U) = \log_2(1/w_e)$. Convexity of $D_2(\cdot \| U)$ on $Q = \sum_{w_e > 0} w_e Q_e$ yields $D_2(Q \| U) \le H_2(w) \le \log_2 M_{\mathrm{pool}} \le d_{\mathrm{tag}} + \log_2 R_0$. Since $c < 1$ and $Y_0(s(p)) \le \log_2 L_0 + o(b)$ everywhere, $b t_{\mathrm{eff}} \ge \log_2 L_0 + c(\log_2 R_0 + d_{\mathrm{tag}}) \ge \mathbb{E}_Q[Y_0] + c D_2(Q \| U) - o(b)$.
+\end{proof}
+
+\subsection{Escaping the column-norm cap: exact difference-operator floor on the \texorpdfstring{$s_{\mathrm{sh}} = 6$}{s\_sh = 6} right shear}
+\label{subsec:c6-shear}
+
+A natural question following Remark~\ref{rem:det-entropy-scope} is whether unimodular right shears or periodic recurrences that break the alternating orthogonal class or push the column norm above $1$ can beat $2.315$. Exact finite-$m$ checks on periodic recurrences outside the alternating orthogonal class, namely period-$2$ scalar $(5, 6)$ at $m = 10$ ($\max_j \|B_{\cdot, j}\|_2^2 \in [0.03855, 0.03856] < 1$), period-$3$ scalar $(5, 5, 6)$ at $m = 12$ ($\max_j \|B_{\cdot, j}\|_2^2 \in [0.03850, 0.03851] < 1$), and period-$2$ $2 \times 2$ triangular shears $\bigl(\begin{smallmatrix} 5 & 1 \\ 0 & 6 \end{smallmatrix}\bigr), \bigl(\begin{smallmatrix} 6 & 1 \\ 0 & 5 \end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix} 5 & 2 \\ 0 & 5 \end{smallmatrix}\bigr), \bigl(\begin{smallmatrix} 5 & 0 \\ 2 & 5 \end{smallmatrix}\bigr)$ at $m = 8$ ($\max_j \|B_{\cdot, j}\|_2^2 < 0.045 < 1$, $\max_i \|B_{i,\cdot}\|_1 < 0.40 < 2$), all remain well inside the column-norm cap at finite sizes (we record these strictly as finite-$m$ witness observations without claiming an unproved all-$m$ asymptotic bound). By contrast, enlarging the right-shear parameter to $s_{\mathrm{sh}} = 6$ genuinely escapes~(H1) while preserving the open-angle domain, yet still fails by a wide margin via an exact difference-operator identity.
+
+\begin{theorem}[Exact difference-operator floor on the $s_{\mathrm{sh}} = 6$ unimodular right shear]
+\label{thm:c6-right-shear}
+Let $M, \Theta, W, B$ be the scalar $U = 25, K = 5$ recurrence ($M_{i, j} = 5 M_{i+1, j} + M_{i+2, j}$), and right-multiply by the block-diagonal $2 \times 2$ unimodular shear $S = \operatorname{diag}(S_2, S_2, \dots, [1])$ with shear parameter $s_{\mathrm{sh}} = 6$ and $S_2 = \bigl(\begin{smallmatrix} 1 & s_{\mathrm{sh}} \\ 0 & 1 \end{smallmatrix}\bigr) = \bigl(\begin{smallmatrix} 1 & 6 \\ 0 & 1 \end{smallmatrix}\bigr)$, giving $M' = M S$, $B' = B S$, and $\det(M') = 1$. Then:
+\begin{enumerate}
+  \item At $m = 10$, the residual escapes~\emph{(H1)} of Theorem~\ref{thm:universal-det-entropy} while remaining in the open-angle regime:
+  \begin{align*}
+    \max_j \|B'_{\cdot, j}\|_2^2 &\;\in\; [1.4236812878,\, 1.4236812879] \;>\; 1, \\
+    \max_i \|B'_{i, \cdot}\|_1 &\;\in\; [1.3998800473,\, 1.3998800474] \;<\; 2.
+  \end{align*}
+  \item For every $m \ge 3$ and every sign vector $s \in \{-1, +1\}^m$, $\|B' s\|_2^2 \ge \frac{13}{49}(m - 3)$ deterministically. Consequently, setting $a_0 := \frac{13 \pi^2}{49 \cdot 16 \ln 2}$, over arbitrary correlated joint probability laws $Q$ on $\{-1, +1\}^m$ the limiting lower pressure obeys $p_{\lim} \ge a_0$ and, by strict monotonicity of $p \mapsto \beta(x_{25}, p)$,
+  \[
+    \beta(x_{25}, p_{\lim}) \;\ge\; \beta(x_{25}, a_0) \;\in\; [2.4603535883,\, 2.4603535884] \;>\; 2.4603.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item~1 is verified directly by exact directed rational intervals at $m = 10$. For item~2, define the linear difference operator $(D u)_i := u_i - 5 u_{i+1} - u_{i+2}$ for $0 \le i \le m - 3$. Because $\Theta_i = Q_{25}^{-i}$ satisfies $\Theta_i - 5 \Theta_{i+1} - \Theta_{i+2} = 0$ and $M$ satisfies $M_{i, j} - 5 M_{i+1, j} - M_{i+2, j} = \delta_{i, j}$ for all $0 \le i \le m - 3$ and $0 \le j < m$, applying $D$ to $B = \Theta W^\top - M$ yields the exact finite-$m$ identity
+\[
+  (D B v)_i \;=\; -v_i \qquad \text{for every } v \in \mathbb{R}^m \text{ and every } 0 \le i \le m - 3.
+\]
+Writing $u := B v$, weighted Cauchy--Schwarz with weights $(1, 5, 1)$ gives
+\[
+  v_i^2 \;=\; (u_i - 5 u_{i+1} - u_{i+2})^2 \;\le\; (1 + 5 + 1)\bigl(u_i^2 + 5 u_{i+1}^2 + u_{i+2}^2\bigr) \;=\; 7\bigl(u_i^2 + 5 u_{i+1}^2 + u_{i+2}^2\bigr).
+\]
+Summing over $0 \le i \le m - 3$, each $u_r^2$ receives total coefficient at most $7(1 + 5 + 1) = 49$, so $\sum_{i=0}^{m-3} v_i^2 \le 49 \|u\|_2^2$. Now set $v = S s$ for any $s \in \{-1, +1\}^m$. Each complete $2 \times 2$ block $\{2r, 2r+1\} \subseteq \{0, \dots, m - 3\}$ contributes
+\[
+  v_{2r}^2 + v_{2r+1}^2 \;=\; (s_{2r} + 6 s_{2r+1})^2 + s_{2r+1}^2 \;\ge\; (6 - 1)^2 + 1^2 \;=\; 26.
+\]
+Whether $m$ is even ($m = 2q \ge 4$, yielding $q - 1$ complete pairs and $26(q - 1) = 13(m - 2) > 13(m - 3)$) or odd ($m = 2q + 1 \ge 3$, yielding $q - 1$ complete pairs and $26(q - 1) = 13(m - 3)$, plus a nonnegative residual term), we obtain $\sum_{i=0}^{m-3} v_i^2 \ge 13(m - 3)$ and hence $\|B' s\|_2^2 = \|B v\|_2^2 \ge \frac{13}{49}(m - 3)$ for every $s \in \{-1, +1\}^m$. Since $Y(s) \ge \frac{\pi^2}{16\ln 2}\|B' s\|_2^2$ (dropping the nonnegative quartic and higher terms of $-2\ln\cos u$, which push $p_{\lim}$ strictly above $a_0$), dividing by $m$ and letting $m \to \infty$ gives $p_{\lim} \ge a_0$. Because $\partial \beta(x_{25}, p) / \partial p = (1 + \sqrt{2})/(1 + x_{25}) > 0$, exact directed rational-interval evaluation of $\beta(x_{25}, a_0) \in [2.4603535883, 2.4603535884]$ certifies $\beta(x_{25}, p_{\lim}) \ge \beta(x_{25}, a_0) > 2.4603$.
+\end{proof}
+
+\subsection{Correlated-support obstructions beyond \texorpdfstring{$60$}{60} strings and the sharp small-\texorpdfstring{$m$}{m} barrier}
+\label{subsec:correlated-support}
+
+We conclude Section~\ref{sec:amano-break} with a self-contained treatment of correlated-support shift-list obstructions on partitioned columns of bounded coordinate width, together with the sharp small-$m$ multi-trial barrier.
+
+\paragraph{Success criterion, fractional trials, folded sign classes, and valid partitions.}
+Fix a column angular profile $X = (X_0, \dots, X_{b-1}) \in (-\pi/2, \pi/2)^b$ arising from $X = (\pi/4) B s$ in the alternating recurrence $K_U$ ($U \in \{28, 29\}$). Set $a_\ell := |X_\ell| \in [0, \pi/2)$ and define the coordinate capacity $\kappa_\ell := 2 a_\ell / \pi \in [0, 1)$, so the full column has total mass $A(X) := \sum_{\ell=0}^{b-1} \kappa_\ell$, and any coordinate part $I \subseteq \{0, \dots, b - 1\}$ has width $w_I := |I|$ and mass $t_I := \sum_{\ell \in I} \kappa_\ell$. A list of sign shifts $s_1, \dots, s_m \in \{-1, +1\}^b$ (with coordinate entries $s_{j, \ell} \in \{-1, +1\}$) is \emph{successful} on column $X$ if there exist real column-dependent weights $w_j$ (allowing repetitions and zero weights) such that
+\begin{equation}
+  \operatorname{Re}\sum_{j=1}^m w_j \exp\bigl(i \langle X, s_j \odot y\rangle\bigr) \;>\; 0 \qquad \text{for every sign row } y \in \{-1, +1\}^b,
+  \label{eq:col-success}
+\end{equation}
+where $(s_j \odot y)_\ell := s_{j, \ell} y_\ell$. By hyperplane separation on the compact convex hull of the row cosine vectors (after reflection averaging $y \leftrightarrow -y$), failure of~\eqref{eq:col-success} is equivalent to the existence of a symmetric probability law on $\{-1, +1\}^b$ annihilating $\mathbb{E}[\exp(i\langle X, s_j \odot y\rangle)] = 0$ for every $j$. A sufficient condition for such an annihilator on a part $I$ (and hence on the entire global list, by taking an independent product law across disjoint parts) is the existence of finitely many real trial vectors $(v_{i, \ell})_{\ell \in I}$ obeying
+\begin{equation}
+  \sum_i |v_{i, \ell}| \;\le\; \kappa_\ell \quad (\forall \ell \in I), \qquad
+  \text{for each } 1 \le j \le m \text{ some trial } i \text{ has } \sum_{\ell \in I} s_{j, \ell} v_{i, \ell} = \pm 1.
+  \label{eq:fractional-trials}
+\end{equation}
+Indeed, drawing independent fair signs $\xi_i \in \{-1, +1\}$, setting $\theta_\ell := (\pi/2)\sum_i \xi_i v_{i, \ell} \in [-a_\ell, a_\ell]$, tilting the law of $\theta$ inversely proportional to $C(\theta) := \prod_{\ell \in I} (\cos a_\ell / \cos \theta_\ell) > 0$, drawing independent conditional row signs $y_\ell$ of mean $\tan\theta_\ell / \tan a_\ell$ (fair if $a_\ell = 0$), and symmetrizing $y \leftrightarrow -y$ cancels $C(\theta)$ simultaneously across all shifts and leaves $\prod_i \cos((\pi/2)\sum_{\ell \in I} s_{j, \ell} v_{i, \ell}) = 0$ for every $j$ (after absorbing the signs of $X_\ell$ into $y_\ell$).
+
+Given $r$ shifts $s_1, \dots, s_r$ on a part $I$ of mass $t = \sum_{\ell \in I} \kappa_\ell$, partition the coordinates $\ell \in I$ according to their $r$-bit sign column $(s_{1, \ell}, \dots, s_{r, \ell}) \in \{-1, +1\}^r$ modulo simultaneous negation $v \sim -v$. This produces $n := 2^{r-1}$ \emph{folded sign classes}, labeled $u \in \{0, \dots, n - 1\}$ via the canonical folding map $\operatorname{fold}(v) := \min(v, 2n - 1 - v)$ on $r$-bit integers $v \in \{0, \dots, 2n - 1\}$. Let $M_u := \sum_{\ell \in I : \text{class}(\ell) = u} \kappa_\ell \ge 0$ denote the total capacity of class $u$ ($\sum_{u=0}^{n-1} M_u = t$). A \emph{valid partition} $P = (G_1, \dots, G_g)$ of $\{1, \dots, r\}$ is a partition of the $r$ shift indices into $g = \mathrm{len}(P) \ge 3$ nonempty blocks, with \emph{partition score} $\mathrm{len}(P) - 2 = g - 2 \ge 1$. In the \emph{neighbor graph} on folded sign classes, each center $u$ and valid partition $P = (G_1, \dots, G_g)$ determine $g$ pairwise distinct neighbors $v_q := \operatorname{fold}(u \oplus \mathbf{1}_{G_q}) \neq u$ ($1 \le q \le g$) obtained by flipping the coordinates in block $G_q$. Orienting each $v_q$ to match $u$ outside $G_q$, their sum is $(g - 2) u$; hence if $M_u < 1$ has deficit $e := 1 - M_u$ and every neighbor $v_q$ has mass at least $e/(g - 2)$, placing mass $M_u$ on $u$ and $e/(g - 2)$ on each $v_q$ forms a single trial hitting all $r$ shifts at total mass cost $1 + 2e/(g - 2)$.
+
+For $r \in \{4, 5\}$ ($n = 2^{r-1}$, with $7$ valid partitions for $r = 4$ and $36$ for $r = 5$), let $H = \{u : \chi(u) = +1\}$ be any half-cube of size $n/2$ defined by a nontrivial even-weight character $\chi$ on the $r$ coordinates (weight $2$ or $4$, exhausting all nontrivial even characters for $r \in \{4, 5\}$ up to complementation). Given a bad-class mask $B \subseteq \{0, \dots, n - 1\}$ of size $k = |B|$, set $k' := |B \cap H|$. For each good class $u \notin B$, let $s_u(B)$ be the maximum of $\mathrm{len}(P) - 2$ over valid partitions $P$ whose neighbors all lie outside $B$ (and $0$ if none exists). Put $S(B) := \sum_{u \notin B} s_u(B)$, $S'(B, H) := \sum_{u \in H \setminus B} s_u(B)$, and $V_k := \min_{|B| = k} S(B)$. Exhaustive enumeration over all $2^8 = 256$ ($r = 4$) and $2^{16} = 65{,}536$ ($r = 5$) masks yields exact minima
+\begin{align*}
+  V^{(4)} &= (16, 10, 6, 2, 0, 0, 0, 0, 0), \\
+  V^{(5)} &= (48, 40, 34, 28, 20, 15, 10, 9, 6, 4, 0, 0, 0, 0, 0, 0, 0)
+\end{align*}
+(with $V_0 = n(r - 2)$), together with the exact Pareto-minimal sets $\mathcal{P}_4$ ($25$ tuples) and $\mathcal{P}_5$ ($89$ tuples) of $(k, k', S, S')$ over masks $B \neq \emptyset$.
+
+\paragraph{Baseline rules, level-integral recurrence $E_m(w)$, encoding pools, and rate conversion.}
+Define the annihilation threshold sequence $E_m(w)$ recursively for $m \ge 0$ and $w \in \mathbb{Z}_{\ge 1} \cup \{\infty\}$ starting from the exact initial value $E_0(w) := 0$. For each $m \ge 1$, $E_m(w)$ is the minimum over $1 \le r \le \min(5, m)$ (setting $n := 2^{r-1}$ and $p := 1 + E_{m-r}(w)$) of:
+\begin{enumerate}
+  \item[\emph{(R1)}] the trivial unit-class baseline $\max(n, p)$;
+  \item[\emph{(R2)}] the seven baseline grouped-flip candidates $\max\bigl(n - D_{\mathrm{r}},\, p,\, \frac{p + L_{\mathrm{r}} n}{1 + L_{\mathrm{r}}}\bigr)$ for each certified triple $(r, D_{\mathrm{r}}, L_{\mathrm{r}})$ in $\{(3, 1, \frac{1}{2}), (4, \frac{5}{3}, \frac{1}{6}), (5, 2, \frac{1}{24}), (5, 3, \frac{4}{87}), (4, \frac{200}{83}, \frac{13}{100}), (4, \frac{16}{7}, \frac{1}{8}), (5, \frac{16}{3}, \frac{1}{24})\}$ (ordinary singleton flips for the first four triples and one-pair grouped flips for the last three);
+  \item[\emph{(R3)}] for $r \in \{4, 5\}$, the width-free level-integral candidate
+  \[
+    \max\!\left(p,\; \frac{n}{r - 1},\; \max_{0 \le k \le n} \max\!\left(n - k - \frac{V_k}{r - 1},\; \frac{2(n - k) + V_k p}{2 + V_k}\right)\right);
+  \]
+  \item[\emph{(R4)}] for finite $w < \infty$ and $r \in \{4, 5\}$, the closed-form single-level-$H$ heavy-half disjunction candidate in Theorem~\ref{thm:correlated-support}(1) below.
+\end{enumerate}
+With $w = \infty$ (omitting~(R4)), exact initial values are $E_0(\infty) = 0$, $E_1(\infty) = 1$, $E_2(\infty) = E_3(\infty) = 2$, $E_4(\infty) = E_5(\infty) = 3$, and $E_{60}(\infty) = 12145571051 / 732421875$.
+
+To convert thresholds $E_m(w)$ into lower bounds on charged encoding pools at $U \in \{28, 29\}$, consider a fixed pool of at most $2^{d_{\mathrm{tag}}} R_0$ bijective encodings on $\mathbb{F}_2^b$ (with optional coordinate sign flips) and at most $L_0 \ge 1$ common shift positions per encoding, where each original column selects one encoding and succeeds on an active sublist. Define its \emph{effective rate} by $t_{\mathrm{eff}} := (\log_2 L_0 + \log_2 R_0 + c\, d_{\mathrm{tag}})/b$. Say the pool satisfies the \emph{product payment premise} at maximum part string count $m_{\max}$ if every selected column admits a partition into nonempty parts $I_1, \dots, I_q$ of widths $w_i = |I_i|$ and distinct projected shift counts $m_i \le m_{\max}$ (counting opposite strings separately) obeying $\log_2 L_0 \ge \sum_{i : m_i \ge 2} \log_2 m_i - o(b)$ uniformly across columns. For the alternating recurrence $K_U$ ($U \in \{28, 29\}$, where $K_U + K_U^\top = 10 I_d$), set
+\[
+  a_U \;:=\; \frac{5}{2\sqrt{U(U + 4)}}, \qquad q_U \;:=\; \frac{2 z_U}{1 - z_U}, \qquad
+  Z(s) \;:=\; b + 2\sum_{r \ge 1} z_U^r \sum_{0 \le i < i + 2r < m_{\mathrm{blk}}} s_i \cdot s_{i+2r}.
+\]
+Testing output block $i + 1$ against input block $s_i$ (using $(K_U + K_U^\top)/\sqrt{U} = (10/\sqrt{U}) I_d$ and $\alpha \tau = 1/\sqrt{U + 4}$) yields the uniform total-mass floor $A(X) \ge a_U Z(s) - O(1) \ge \frac{5 b}{2(U + 4)} - O(1)$, while independence along lag-$2r$ paths gives $\mathbb{E}_{\mathrm{unif}}[\exp(-v(Z(s) - b))] \le \exp(v^2 q_U^2 b / 2)$ for all $v \ge 0$. Consequently, whenever every selected column satisfies $\log_2 L_0 \ge \lambda (A(X) - 1 - \eta b) - o(b)$ for constants $\lambda > 0$ and $\eta \ge 0$, applying the exponential-moment bound at $v = (\ln 2)\lambda a_U / c$ to each encoding in the pool and averaging over columns yields the exact conversion
+\begin{equation}
+  t_{\mathrm{eff}} \;\ge\; y - \frac{(\ln 2)\, y^2 q_U^2}{2 c} - \lambda \eta - o(1), \qquad y \;:=\; \lambda a_U.
+  \label{eq:teff-conversion}
+\end{equation}
+
+\begin{theorem}[Heavy-half disjunction beyond $60$ strings, deletion tables, and $T^*(4) = T^*(5) = 3$]
+\label{thm:correlated-support}
+\leavevmode
+\begin{enumerate}
+  \item (Closed-form single-level-$H$ heavy-half disjunction.) Given $p := 1 + E_{m-r}(w)$ and the Welch correlation floor $\delta = \delta(m, w) := \lfloor 10^6 \sqrt{\max(P_m - w, 0)/(w(P_m - 1))}\rfloor / 10^6$ where $P_m := 1 + \binom{m}{2}$, every successful column part of width at most $w$ supporting $m$ distinct projected shifts has total mass $t < E_m(w)$, where candidate~\emph{(R4)} for $r \in \{4, 5\}$ is
+  \[
+    \max\!\left(p,\, \frac{n}{r - 1},\, \frac{2n + V_0 p}{2(1 + \delta) + V_0},\, \frac{n - V_0/(r - 1)}{1 + \delta},\, \max_{(k, k', S, S') \in \mathcal{P}_r} \min\bigl(t_a(k, S),\, t_b(k', S')\bigr)\right),
+  \]
+  with $v := S - k$, $t_a(k, S) := \max\bigl(p,\, n - k - \frac{v}{r - 1},\, \frac{2(n - k) + v p}{2 + v} \text{ if } v > 0\bigr)$, and $v' := 2(S' - k')$, $t_b(k', S') := \max\bigl(p,\, \frac{n - 2k' - v'/(r - 1)}{1 + \delta},\, \frac{2(n - 2k') + v' p}{2(1 + \delta) + v'} \text{ if } v' > 0\bigr)$.
+  \item (Tightened unbounded-width $m \le 60$ rates and width-bounded exclusions for $m = 61, \dots, 68$.) At $w = 90$, $E_{60}(90)$ improves from $16.43064\dots$ to $16.37061\dots$. Partitioning widths $w \ge 1$ into $13$ contiguous brackets $[v_{\mathrm{lo}}, w_{\mathrm{hi}}]$ ($[1, 90]$, $[91, 110]$, $[111, 130]$, $[131, 160]$, $[161, 200]$, $[201, 230]$, $[231, 260]$, $[261, 340]$, $[341, 460]$, $[461, 620]$, $[621, 860]$, $[861, 1200]$, and $[1201, \infty)$) with width-penalty denominator $C_w := 4500$ and $\lambda_0 := 35924/100000$, every $2 \le m \le 60$ and every bracket satisfies $\log_2 m > \lambda_0(E_m(w_{\mathrm{hi}}) - v_{\mathrm{lo}}/C_w)$. Applying~\eqref{eq:teff-conversion} with $\eta = 1/C_w$ forces every pool satisfying the product payment premise with part string counts at most $60$ (at arbitrary unbounded part widths) to obey
+  \[
+    t_{\mathrm{eff}} \;>\; 0.0289440 - o(1) \quad (U = 29), \qquad t_{\mathrm{eff}} \;>\; 0.0299149 - o(1) \quad (U = 28).
+  \]
+  Moreover, for every certified pair $(m, w_{\max})$ in Table~\ref{tab:beyond-60}, $\log_2 u > \lambda E_u(w_{\max})$ holds for all $2 \le u \le m$ in exact arithmetic, so~\eqref{eq:teff-conversion} with $\eta = 0$ applies to every pool whose parts have width at most $w_{\max}$ and string count at most $m$:
+  \begin{itemize}
+    \item at $\lambda_{\mathrm{bench}} := 35800/100000$ ($m = 60, \dots, 68$), certifying $t_{\mathrm{eff}} > 0.028921 - o(1) > 0.028914287 > t_{\mathrm{crit}}(29, q_{\mathrm{rec}})$ at $U = 29$ and $t_{\mathrm{eff}} > 0.029888 - o(1) > 0.029887021 = t_{28}^*$ at $U = 28$, excluding the constructive record slope $q_{\mathrm{rec}} = 2315141645/10^9$ at both radices (note that Proposition~\ref{prop:alternating-classification}(2) provides only a lower bound $p_*(29, K_{29}) > 0.028918134$, so we compare $t_{\mathrm{eff}}$ strictly against the upper threshold $t_{\mathrm{crit}}(29, q_{\mathrm{rec}})$ and $t_{28}^*$);
+    \item at $\lambda_{2.315} := 35558/100000$ ($m = 61, \dots, 68$), certifying $t_{\mathrm{eff}} > t_{\mathrm{crit}}(U, 2.315) - o(1)$ and excluding the $2.315$ target at both $U = 29$ and $U = 28$.
+  \end{itemize}
+  \item (Extended zero-product-premise deletion tables.) Without any product payment premise, if each part $i$ has $m_i$ distinct projected shift classes modulo negation and mass $t_i \ge E_{k_i}(w_i)$ ($0 \le k_i < m_i$), uniform random deletion of $k_i$ classes per part forces $\log_2 L_0 \ge \sum_i \log_2(m_i / (m_i - k_i))$. In particular:
+  \begin{itemize}
+    \item at single-column deterministic rate $48/125$ and unbounded width $w = \infty$, every integer $2 \le M \le 50$ ($49$ sizes) admits $1 \le j < M$ with $\log_2(M/(M - k)) > \frac{48}{125} E_{k+1}(\infty)$ for all $j \le k < M$;
+    \item at pool rate $\lambda_{\mathrm{bench}} = 35800/100000$ and unbounded width $w = \infty$, every integer $2 \le M \le 59$ ($58$ sizes) admits $1 \le j < M$ with $\log_2(M/(M - k)) > \lambda_{\mathrm{bench}} E_{k+1}(\infty)$ for all $j \le k < M$, and width-bounded deletion extends to $M = 60$ under width restriction $w \le 368$ ($j = 59$) and $M = 61$ under width restriction $w \le 90$ ($j = 60$).
+  \end{itemize}
+  \item (Exact small-$m$ multi-trial barrier.) For $m \in \{4, 5\}$, let $T^*(m)$ be the infimum total mass $t = \sum_\ell \kappa_\ell$ such that every $m$-shift capacity profile $(\kappa_\ell)$ of mass $t$ admits a finite fractional trial collection $(v_{i, \ell})$ satisfying~\eqref{eq:fractional-trials}. Then
+  \[
+    T^*(4) \;=\; T^*(5) \;=\; 3.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Certified width-bounded correlated-support exclusions for $m = 60, \dots, 68$ ($\lambda_{\mathrm{bench}} = 35800/10^5$, excluding $q_{\mathrm{rec}}$ at $U = 29$ and $t_{28}^*$ at $U = 28$) and $m = 61, \dots, 68$ ($\lambda_{2.315} = 35558/10^5$, excluding $2.315$ at both radices). Every numerical entry matches the exact verifier output directly; at $m = 60$, the $\lambda_{2.315}$ columns are omitted because the verifier checks $\lambda_{2.315}$ on $m = 61, \dots, 68$ while Theorem~\ref{thm:correlated-support}(2) already covers $m \le 60$ at the stronger rate $\lambda_0$ across unbounded width.}
+\label{tab:beyond-60}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Max distinct strings $m$ & $w_{\max}$ ($\lambda_{\mathrm{bench}}$) & $\lfloor 10^5 E_m(w_{\max})\rfloor$ & $w_{\max}$ ($\lambda_{2.315}$) & $\lfloor 10^5 E_m(w_{\max})\rfloor$ \\
+\midrule
+$60$ & $368$ & $1649937$ & -- & -- \\
+$61$ & $90$ & $1656481$ & $163$ & $1667799$ \\
+$62$ & $31$ & $1662874$ & $85$ & $1674469$ \\
+$63$ & $18$ & $1669537$ & $25$ & $1680361$ \\
+$64$ & $11$ & $1675955$ & $17$ & $1687047$ \\
+$65$ & $7$ & $1678819$ & $9$ & $1690540$ \\
+$66$ & $4$ & $1678565$ & $6$ & $1696831$ \\
+$67$ & $2$ & $1681357$ & $3$ & $1701754$ \\
+$68$ & $2$ & $1700000$ & $3$ & $1710614$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We first verify sufficiency of rules~(R1)--(R4) for fractional-trial annihilation~\eqref{eq:fractional-trials} by induction on $m \ge 0$ (base $E_0(w) = 0$ is vacuous). On a part $I$ of width $\le w$ and mass $t \ge E_m(w)$, if $t \ge n$ or some folded class has $M_u \ge 1$, allocating mass $1$ inside that class kills $r$ shifts and leaves residual mass at least $t - 1 \ge E_{m-r}(w)$ on the same width, proving~(R1); thus assume $t < n$ and $M_u < 1$ for every class $u$ below. For~(R2), assume $0 < d := n - t \le D_{\mathrm{r}}$ and $t \ge p + L_{\mathrm{r}} d$. When $r = 3$ ($n = 4, D_{\mathrm{r}} = 1, L_{\mathrm{r}} = 1/2$), pick a class $u^*$ of maximum mass $M_{\max} := \max_u M_u \ge t/4 = 1 - d/4$; its deficit $e := 1 - M_{\max}$ satisfies $0 < e \le d/4$. Because the remaining three classes sum to $t - M_{\max} = 3 - d + e$ and each has mass $< 1$, each of those three classes has mass strictly greater than $(3 - d + e) - 2 = 1 - d + e \ge e$ (using $d \le 1$), so placing mass $M_{\max}$ on $u^*$ and $e$ on each of the three singleton-flip neighbors yields one ordinary trial hitting all $3$ shifts at cost $1 + 2e \le 1 + d/2 \le t - E_{m-3}(w)$. For the six triples in~(R2) with $r \in \{4, 5\}$, set $h' := L_{\mathrm{r}} d / 2$ and call class $u$ bad if $M_u < h'$. Failure to build a trial of cost $\le 1 + L_{\mathrm{r}} d$ implies that each bad class has deficit $> 1 - h'$, each good center with all ordinary neighbors good has deficit $> (r - 2) h'$, and each additional good center with a good one-pair grouped neighborhood has deficit $> (r - 3) h'$. Exhaustive mask enumeration over all $2^n$ masks confirms $k(1 - h') + h'(a'(r - 2) + (b' - a')(r - 3)) \ge d$ (with $b' = a'$ for the three singleton-flip triples) across all six triples with $r \in \{4, 5\}$, contradicting total deficit $d$.
+
+For~(R3) at $r \in \{4, 5\}$, set $H_{\mathrm{lev}} := \min((t - p)/2, 1/(r - 1)) \ge 0$. Notice that $H_{\mathrm{lev}} = 0$ cannot occur under $t < n$: since $t \ge p$ and $1/(r - 1) > 0$, having $H_{\mathrm{lev}} = 0$ forces $t = p$, whereas the $k = 0$ term in~(R3) satisfies $t \ge \frac{2n + V_0 p}{2 + V_0} = \frac{2n + V_0 t}{2 + V_0}$ and hence $t \ge n$, a contradiction. Thus $H_{\mathrm{lev}} > 0$. For $v \in (0, H_{\mathrm{lev}}]$, let $B(v) := \{u : M_u < v\}$ be the bad-class mask of size $k(v) := |B(v)|$, and let $S_u(v)$ be the best good valid-partition score of $u$ when $u \notin B(v)$ (and $S_u(v) := 0$ when $u \in B(v)$). If $1 - M_u \le \int_0^{H_{\mathrm{lev}}} S_u(v)\, dv$ for some $u$, truncating the integral at $H' \le H_{\mathrm{lev}}$ where equality holds and allocating a scaled maximizing partition on each constant subinterval of $(0, H']$ uses every neighbor at most up to its capacity and produces one trial hitting all $r$ shifts at cost $1 + 2 H' \le 1 + 2 H_{\mathrm{lev}} \le t - E_{m-r}(w)$. Otherwise, for every class $u$ with $M_u \ge H_{\mathrm{lev}}$, we have $\mathbf{1}_{M_u < v} = 0$ on $(0, H_{\mathrm{lev}}]$ and strict failure $1 - M_u > \int_0^{H_{\mathrm{lev}}} S_u(v)\, dv = \int_0^{H_{\mathrm{lev}}} (S_u(v) + H_{\mathrm{lev}}^{-1}\mathbf{1}_{M_u < v})\, dv$; for every class $u$ with $M_u < H_{\mathrm{lev}}$, since $S_u(v) = 0$ for $v > M_u$, $S_u(v) \le r - 2$ for $v \le M_u$, and $H_{\mathrm{lev}} \le 1/(r - 1)$ implies $r - 2 \le H_{\mathrm{lev}}^{-1} - 1$, we have
+\[
+  \int_0^{H_{\mathrm{lev}}} \!\left(S_u(v) + \frac{\mathbf{1}_{M_u < v}}{H_{\mathrm{lev}}}\right) dv
+  \;=\; \int_0^{M_u} S_u(v)\, dv + \frac{H_{\mathrm{lev}} - M_u}{H_{\mathrm{lev}}}
+  \;\le\; (r - 2) M_u + 1 - \frac{M_u}{H_{\mathrm{lev}}}
+  \;\le\; 1 - M_u.
+\]
+Because $t \ge n/(r - 1) \ge n H_{\mathrm{lev}}$, at least one class obeys $M_u \ge H_{\mathrm{lev}}$ (yielding strict inequality for that class). Summing over all $u$ gives $d > \int_0^{H_{\mathrm{lev}}} (V_{k(v)} + k(v)/H_{\mathrm{lev}})\, dv$. By the definition of~(R3), every $k \in \{0, \dots, n\}$ satisfies $d = n - t \le k + V_k H_{\mathrm{lev}}$ in both branches of $H_{\mathrm{lev}}$, so the integrand is at least $d/H_{\mathrm{lev}}$ pointwise and the integral is at least $d$, giving the contradiction $d > d$.
+
+For~(R4) (item~1), normalize the capacities on part $I$ to a probability distribution $\pi_\ell := \kappa_\ell / t$ and form $P_m = 1 + \binom{m}{2}$ real unit vectors in $\mathbb{R}^{|I|}$ with coordinates $\sqrt{\pi_\ell}$ times either $1$ or a product $s_{j_1, \ell} s_{j_2, \ell}$ ($1 \le j_1 < j_2 \le m$). Their Gram matrix has trace $P_m$ and rank at most $|I| \le w$, so Cauchy--Schwarz on its eigenvalues bounds its squared Frobenius norm below by $P_m^2 / w$. Hence some off-diagonal inner product has absolute value at least $\delta(m, w)$. Its coordinate product is a nontrivial even-weight character $\chi$ of weight $2$ or $4$; if this inner product is negative ($\le -\delta(m, w)$), reversing the sign of one shift participating in $\chi$ leaves~\eqref{eq:col-success} and~\eqref{eq:fractional-trials} invariant, negates the inner product to $\ge \delta(m, w)$, and translates the half-cube $\{u : \chi(u) = -1\}$ to the positive half-cube $H = \{u : \chi(u) = +1\}$. Completing the participating shifts of $\chi$ to an $r$-tuple ($r \in \{4, 5\}$) therefore reduces to the positive-half enumeration on $H = \{u : \chi(u) = +1\}$ of size $n/2$ with $\sum_{u \in H} M_u \ge t(1 + \delta)/2$. Put $H_{\mathrm{lev}} := \min((t - p)/2, 1/(r - 1)) \ge 0$ and define the single-level bad mask $B := \{u : M_u < H_{\mathrm{lev}}\}$. Suppose no good class $u \notin B$ completes a trial of cost at most $1 + 2 H_{\mathrm{lev}}$ using only good neighbors. Then every good class $u \notin B$ with partition score $s_u$ obeys $M_u < 1 - s_u H_{\mathrm{lev}}$.
+\begin{itemize}
+  \item If $B = \emptyset$, every class in $H$ is good with $s_u = r - 2$, so summing over $H$ gives $t(1 + \delta)/2 \le \sum_{u \in H} M_u < \frac{n}{2} - \frac{n}{2}(r - 2) H_{\mathrm{lev}} = \frac{n}{2} - \frac{V_0}{2} H_{\mathrm{lev}}$, i.e., $t(1 + \delta) < n - V_0 H_{\mathrm{lev}}$. Substituting the two branches of $H_{\mathrm{lev}}$ forces $t < \max\bigl(p, \frac{n}{r-1}, \frac{2n + V_0 p}{2(1 + \delta) + V_0}, \frac{n - V_0/(r-1)}{1 + \delta}\bigr)$.
+  \item If $B \neq \emptyset$ with parameters $(k, k', S, S')$, summing over all $n$ classes gives $t = \sum_u M_u < k H_{\mathrm{lev}} + (n - k) - S H_{\mathrm{lev}} = (n - k) - (S - k) H_{\mathrm{lev}}$, forcing $t < t_a(k, S)$. Simultaneously, summing over the $n/2$ classes in $H$ gives $t(1 + \delta)/2 \le \sum_{u \in H} M_u < k' H_{\mathrm{lev}} + (\frac{n}{2} - k') - S' H_{\mathrm{lev}}$, i.e., $t(1 + \delta) < (n - 2k') - 2(S' - k') H_{\mathrm{lev}}$, forcing $t < t_b(k', S')$. Because the same mask $B$ governs both inequalities simultaneously, failure forces $t < \min(t_a(k, S), t_b(k', S'))$. Restricting to Pareto-minimal $(S, S')$ per $(k, k')$ is valid because $t_a$ and $t_b$ are nonincreasing in $S$ and $S'$.
+\end{itemize}
+Every recurrence term is nondecreasing in $p = 1 + E_{m-r}(w)$, so outward upward rounding at scale $10^9$ yields rigorous rational upper bounds on $E_m(w)$. Directed rational power tests verify item~2 across all $13$ width brackets (summing $\log_2 m_i > \lambda_0(t_i - w_i / 4500)$ over parts with $m_i \ge 2$ and merging literal singleton parts into mass $< 1$ before applying~\eqref{eq:teff-conversion}) and across every $(m, w_{\max})$ pair in Table~\ref{tab:beyond-60}.
+
+For item~3, choosing $k_i$ projected classes uniformly without replacement on each part $i$ independently across parts yields a common annihilator if every global shift position hits a chosen class on at least one part; success therefore forces the expected number of surviving positions $L_0 \prod_i (1 - k_i/m_i)$ to be at least $1$, giving $\log_2 L_0 \ge \sum_i \log_2(m_i / (m_i - k_i))$. Directed rational power checks verify the stated inequalities across all $49$ single-column sizes $2 \le M \le 50$, all $58$ unbounded-width pool sizes $2 \le M \le 59$, and the width-bounded extensions $M = 60$ ($w \le 368, j = 59$) and $M = 61$ ($w \le 90, j = 60$).
+
+For item~4, the upper bound $T^*(4) \le T^*(5) \le 3$ follows inductively: on any $2$ shifts there are $2$ folded classes, so mass $2$ gives one class of mass at least $1$, eliminating both shifts at cost $1$ and leaving mass at least $1$ for a third shift, whence $T^*(2) \le T^*(3) \le 2$. At total mass $3$ on $4$ or $5$ shifts, one of the $2$ folded classes on the first $2$ shifts has mass at least $3/2 \ge 1$, eliminating those $2$ shifts at cost $1$ and leaving mass at least $2 \ge T^*(3)$ for the remaining $2$ or $3$ shifts.
+
+For the lower bound at $m = 4$, place capacity $c_{\mathrm{cap}} := 1 - \varepsilon$ ($0 < \varepsilon < 1$) on the three even-coset classes $u_1 = (1, 1, 1, 1)$, $u_2 = (-1, -1, 1, 1)$, $u_3 = (1, -1, -1, 1)$ (total mass $3 - 3\varepsilon$) and capacity $0$ on the remaining five classes. The $4 \times 3$ shift sign matrix on $\{u_1, u_2, u_3\}$ has rows $s_0 = (1, -1, 1)$, $s_1 = (1, -1, -1)$, $s_2 = (1, 1, -1)$, $s_3 = (1, 1, 1)$. Every $3 \times 3$ submatrix has determinant $\pm 4$, and checking all $4 \times 8 = 32$ triples and target sign vectors shows that every solution $v \in \mathbb{R}^3$ hitting at least $3$ shifts satisfies $\max(|v_1|, |v_2|, |v_3|) = 1 > c_{\mathrm{cap}}$. Hence any feasible trial obeys $|v_a| < 1$ for $a \in \{1, 2, 3\}$ and hits at most $2$ shifts.
+
+Suppose a finite collection $(v_i)$ hits all four shifts with $\sum_i |v_{i, a}| \le 1 - \varepsilon$ for $a \in \{1, 2, 3\}$. Choose one hitting trial per shift; at least $2$ distinct trials must be chosen.
+\begin{itemize}
+  \item \emph{Case 1 (exactly $2$ distinct trials $v, w$, each hitting a disjoint pair of shifts).} Consider the three pair partitions of $\{0, 1, 2, 3\}$:
+  \begin{itemize}
+    \item $\{0, 1\}$ and $\{2, 3\}$: since $(s_0 - s_1)/2 = (0, 0, 1)$ and $|v_3| < 1$, hitting $\{0, 1\}$ forces $s_0 \cdot v = s_1 \cdot v = \pm 1$, hence $|((s_0 + s_1)/2)\cdot v| = |v_1 - v_2| = 1$ and $|v_1| + |v_2| \ge 1$. Likewise $\{2, 3\}$ forces $|w_1 + w_2| = 1$, hence $|w_1| + |w_2| \ge 1$. Summing gives $\sum_i(|v_{i,1}| + |v_{i,2}|) \ge 2 > 2 - 2\varepsilon$, a contradiction.
+    \item $\{0, 3\}$ and $\{1, 2\}$: since $(s_0 - s_3)/2 = (0, -1, 0)$ and $|v_2| < 1$, $\{0, 3\}$ forces $|v_1 + v_3| = 1$ and $\{1, 2\}$ forces $|w_1 - w_3| = 1$, giving $\sum_i(|v_{i,1}| + |v_{i,3}|) \ge 2 > 2 - 2\varepsilon$.
+    \item $\{0, 2\}$ and $\{1, 3\}$: since $(s_0 + s_2)/2 = (1, 0, 0)$ and $|v_1| < 1$, $\{0, 2\}$ forces $|v_2 - v_3| = 1$ and $\{1, 3\}$ forces $|w_2 + w_3| = 1$, giving $\sum_i(|v_{i,2}| + |v_{i,3}|) \ge 2 > 2 - 2\varepsilon$.
+  \end{itemize}
+  \item \emph{Case 2 (at least $3$ distinct trials).} Each trial hitting some shift $j$ satisfies $|v_1| + |v_2| + |v_3| \ge |s_j \cdot v| = 1$, so at least $3$ distinct trials require total capacity at least $3 > 3 - 3\varepsilon$, a contradiction.
+\end{itemize}
+Thus $T^*(4) = 3$. Adjoining a fourth coordinate of capacity $0$ on which a fifth shift $s_4$ differs from $s_3$ while agreeing on $\{u_1, u_2, u_3\}$ gives $5$ distinct shifts modulo negation with the identical contradiction, proving $T^*(5) = 3$. This directly explains why unbounded-width $E_4$ and $E_5$ reductions cannot improve $E_4 = E_5 = 3$ and therefore stall before crossing $m = 61$.
+\end{proof}

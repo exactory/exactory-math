@@ -1,0 +1,816 @@
+\section{Even-Dimension Schur-Complement Obstructions and Finite Crofton Exclusions}
+\label{sec:even-schur-crofton}
+
+In contrast to the odd-dimension separation of Theorem~\ref{thm:odd-sign-rank}, the asymptotic behavior of $\operatorname{rk}_{\pm}(H_{2h})/2^h$ for even $k = 2h$ remains open between Forster's lower bound $\sqrt{N} = 2^h$ \cite{forster2002linear} and Amano's upper bound $2\sqrt{N} - 1$ (\texttt{hexagon:2612.00218v1}, December 2026). The first half of this section analyzes even-dimension strict signings through paired perpendicular $h$-cosets, shared-pivot Schur complements, and coupled rank-$1$ cycle equations: Theorem~\ref{thm:even-schur} proves a conditional Schur-complement rank floor $r \ge \frac{3}{2}T$ at full coverage $b_0 = T$ (sharp at $k = 2$, where $r = 3$ is realized, and strengthening to $r \ge \frac{3}{2}T + 1$ for every even $k \ge 4$ when the block-mean pivot $M$ is invertible and the Schur complement strictly signs all entries outside the matched blocks) alongside three coupled rank-$(T+1)$ exclusions (degree-$2$ four-cycles, cross-matching six-cycles with zero-branching collapse, and different-shift half-block leakage), while Theorem~\ref{thm:w4-barrier} constructs an explicit rank-$(T+1)$ integer separating family $W_4 = W_{\mathrm{coupled}}$ that satisfies all of those relaxation invariants simultaneously yet fails pointwise Walsh signs on half of every unmatched block.
+
+The second half of this section develops finite Crofton lower bounds on the opposite-cut decomposition cost $A_{\mathrm{sum}} = \sum_{i=1}^s \sqrt{R_i S_i}$ for arbitrary exact real decompositions $C_X = \sum_{i=1}^s V_i$ of the four-corner tensor $C_X$ associated with a strict signing $X$ of $H_k$ (motivated by the planar spectral-price framework of \cite{shiroshita2026effective}; see \cite{tomar2026lower} for related inner-product, Kronecker-power, and threshold-circuit lower bounds). Proving an unsplit masked selection rule with effective $\sqrt{\min(N, hP)/N}$ charges (Proposition~\ref{prop:thm3a}), uniform group bounds across rank floors $t_0 \in \{3, 7, 10, 11, 12, 14\}$ (Proposition~\ref{prop:gen-thm3b}), and explicit rank-$1$ and rank-$2$ error-rank tails (Lemma~\ref{lem:rank12-tails}), feeding in Theorem~\ref{thm:odd-sign-rank} for odd copy counts, and running a deterministic depth-$4$ subdivision tree with Bernstein polynomial and concavity vertex certificates, Theorem~\ref{thm:crofton-exclusions} establishes unconditional exclusions above $2^{2759k/2500}$ at $k = 20$ (arbitrary finite length), $k = 21$ ($s \le 9$), $k = 43$ ($s \le 3$), and $k = 44$ ($s = 1, 2$), while quantifying the exact remaining finite gaps at $k = 21$ ($s \ge 10$) and $k = 44$ ($s = 3$).
+
+\subsection{Even-\texorpdfstring{$k$}{k} paired perpendicular cosets and cross-block expansions}
+\label{subsec:even-cosets}
+
+Throughout Subsections~\ref{subsec:even-cosets}--\ref{subsec:even-barriers}, let $k = 2h \ge 2$ be even, $N = 2^k$, and $T = 2^h = \sqrt{N}$. Let $X \in \mathbb{R}^{N \times N}$ be any strict signing of $H_k$ with $r = \operatorname{rank}(X)$ and $w = T/r$, normalized via Lemma~\ref{lem:radial-isotropy} to row-isotropic unit frames $U, V \in \mathbb{R}^{N \times r}$ with $U^{\mathsf T} U = (N/r) I_r$ and $x_{ij} = H_k(i, j)\langle u_i, v_j\rangle > 0$.
+
+Let $(I_1, J_1), \dots, (I_{b_0}, J_{b_0})$ be $b_0 \in \{1, \dots, T\}$ pairs of affine $h$-cosets in $\mathbb{F}_2^{2h}$ such that $I_1, \dots, I_{b_0}$ are pairwise disjoint, $J_1, \dots, J_{b_0}$ are pairwise disjoint, and for each $b \in \{1, \dots, b_0\}$, $I_b = i_b + W_b$ and $J_b = j_b + W_b^\perp$ for an $h$-dimensional linear subspace $W_b \subseteq \mathbb{F}_2^{2h}$. Put $B := \bigcup_{b=1}^{b_0} (I_b \times J_b)$ and covered fraction $\rho := b_0 / T \in (0, 1]$. For $i = i_b + w \in I_b$ and $j = j_b + w' \in J_b$, orthogonality $w \cdot w' = 0$ gives $H_k(i, j) = (-1)^{i_b \cdot j_b + (i + i_b) \cdot j_b}(-1)^{i_b \cdot (j + j_b)}$. Defining row signs $\sigma_i := (-1)^{i_b \cdot j_b + (i + i_b) \cdot j_b}$ on $I_b$ ($1$ outside $\bigcup_b I_b$) and column signs $\tau_j := (-1)^{i_b \cdot (j + j_b)}$ on $J_b$ ($1$ outside $\bigcup_b J_b$), and replacing $u_i \mapsto \sigma_i u_i$, $v_j \mapsto \tau_j v_j$, preserves unit norms, row isotropy, rank $r$, and strict scores $x_{ij} = H'_{ij}\langle u_i, v_j\rangle > 0$, while producing the oriented orthogonal Walsh matrix $H'_{ij} := \sigma_i H_k(i, j)\tau_j$ ($H'(H')^{\mathsf T} = N I_N$) satisfying $H'_{ij} = +1$ identically on $B$.
+
+In the \emph{standard aligned partition} ($b_0 = T$), write row indices as $(a, b) \in \mathbb{F}_2^h \times \mathbb{F}_2^h$ and column indices as $(c, d) \in \mathbb{F}_2^h \times \mathbb{F}_2^h$, grouped into row blocks $I_a := \{(a, b) : b \in \mathbb{F}_2^h\}$ and column blocks $J_d := \{(c, d) : c \in \mathbb{F}_2^h\}$ (which we denote in block-offset order as $(d, c)$ when indexing entries). Since $(a, b) \cdot (c, d) = a \cdot c + b \cdot d$, flipping rows by $(-1)^{a \cdot b}$ and columns by $(-1)^{d \cdot c}$ yields
+\begin{equation}
+  H'\bigl((a, b), (d, c)\bigr) = (-1)^{(a + d) \cdot (b + c)}
+  \qquad (a, b, d, c \in \mathbb{F}_2^h).
+  \label{eq:aligned-H-prime}
+\end{equation}
+Thus $H' = +1$ identically on all $T$ diagonal blocks ($a = d$), and on every off-diagonal block ($a \ne d$) it factors as $s_{a+d}(b)\, s_{a+d}(c)$ with the balanced sign character $s_\delta(b) := (-1)^{\delta \cdot b}$.
+
+For general disjoint perpendicular pairs $(I_1, J_1), \dots, (I_{b_0}, J_{b_0})$, let $P := T^{-1}\sum_{b=1}^{b_0} \mathbf{1}_{I_b}\mathbf{1}_{I_b}^{\mathsf T}$ and $Q := T^{-1}\sum_{b=1}^{b_0} \mathbf{1}_{J_b}\mathbf{1}_{J_b}^{\mathsf T}$ be the orthogonal projections onto the row and column block-indicator spaces, $O := H'/T$, and $J_B := \sum_{b=1}^{b_0} \mathbf{1}_{I_b}\mathbf{1}_{J_b}^{\mathsf T}$.
+
+\begin{proposition}[Centered-energy inequality and two-pair cross-block expansion]
+\label{prop:even-coset-expansion}
+For any $b_0$ disjoint perpendicular $h$-coset pairs $(I_b, J_b)$ with $\rho = b_0/T$:
+\begin{enumerate}
+  \item $H'\mathbf{1}_{J_b} = T\mathbf{1}_{I_b}$ and $(H')^{\mathsf T}\mathbf{1}_{I_b} = T\mathbf{1}_{J_b}$ for every $b$, so $O_0 := O - J_B/T = (I - P)O(I - Q)$ satisfies $O_0 O_0^{\mathsf T} = I - P$ and $\|O_0\|_{\mathrm{op}} = 1$. Setting $\widetilde{U} := (I - P)U$ and $\widetilde{V} := (I - Q)V$, we have
+  \[
+    0 < \frac{1}{T}\sum_{(i, j) \notin B} x_{ij} = \langle O_0, \widetilde{U}\widetilde{V}^{\mathsf T}\rangle \le \|\widetilde{U}\|_F \|\widetilde{V}\|_F,
+  \]
+  together with the isotropy lower bound $\|\widetilde{U}\|_F^2 \ge N(1 - \rho w)$ and the leftover budget $\|\widetilde{U}\|_F^2 + \|\widetilde{V}\|_F^2 \le 2N\bigl(1 - (NT)^{-1}\sum_{(i, j) \in B} x_{ij}\bigr)$.
+  \item Fix two distinct pairs $(I_a, J_a)$ and $(I_d, J_d)$ ($a \ne d$), and decompose $u_i = \bar{u}_a + \tilde{u}_i$ ($i \in I_a$, $\sum_{i \in I_a} \tilde{u}_i = 0$) and $v_j = \bar{v}_d + \tilde{v}_j$ ($j \in J_d$, $\sum_{j \in J_d} \tilde{v}_j = 0$). Then on $I_a \times J_d$:
+  \begin{enumerate}
+    \item $G_{ij} := \langle u_i, v_j\rangle = \langle \bar{u}_a, \bar{v}_d\rangle + \langle \tilde{u}_i, \bar{v}_d\rangle + \langle \bar{u}_a, \tilde{v}_j\rangle + \langle \tilde{u}_i, \tilde{v}_j\rangle$.
+    \item Putting $w_d(i) := T^{-1}\sum_{j \in J_d} H'_{ij} \tilde{v}_j$, strictness gives $|\langle u_i, \bar{v}_d\rangle| < \langle u_i, w_d(i)\rangle = T^{-1}\sum_{j \in J_d} x_{ij}$ for all $i \in I_a$, and averaging squares yields $\langle \bar{v}_d, \Sigma_a \bar{v}_d\rangle < T^{-1}\sum_{i \in I_a}\langle u_i, w_d(i)\rangle^2$ for $\Sigma_a := T^{-1}\sum_{i \in I_a} u_i u_i^{\mathsf T}$.
+    \item If $W_a = W_d$ (aligned subspaces), then $H'|_{I_a \times J_d} = s_a(i) t_d(j)$ with balanced signs $s_a, t_d \in \{-1, +1\}^T$. Setting $\mu_a := T^{-1}\sum_{i \in I_a} s_a(i)\tilde{u}_i$, $\nu_d := T^{-1}\sum_{j \in J_d} t_d(j)\tilde{v}_j$, $\alpha := \langle \bar{u}_a, \bar{v}_d\rangle$, $\beta := \langle \mu_a, \bar{v}_d\rangle$, $\gamma := \langle \bar{u}_a, \nu_d\rangle$, and $\zeta := \langle \mu_a, \nu_d\rangle$, strictness on the four sign quadrants forces
+    \[
+      \zeta > \max\bigl(-\alpha + |\beta + \gamma|,\; \alpha + |\beta - \gamma|\bigr) \ge \max(|\alpha|, |\beta|, |\gamma|).
+    \]
+    \item If $W_a \ne W_d$ with $d_{a,d} := \dim(W_a / (W_a \cap W_d)) \ge 1$, then $H'|_{I_a \times J_d}$ is (up to row and column permutations and sign flips) a Kronecker repeat of $H_{d_{a,d}}$ of rank $2^{d_{a,d}}$ and operator norm $T\, 2^{-d_{a,d}/2}$, so $\sum_{i \in I_a}\|w_d(i)\|_2^2 \le 2^{-d_{a,d}}\sum_{j \in J_d}\|\tilde{v}_j\|_2^2$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~(1), if $i \in I_b$ then $\sum_{j \in J_b} H'_{ij} = T$. If $i \notin I_b$, then $i + i_b \notin (W_b^\perp)^\perp = W_b$, so the linear character $w' \mapsto (i + i_b) \cdot w'$ is nontrivial on $W_b^\perp$ and $\sum_{j \in J_b} H'_{ij} = 0$. Hence $H'\mathbf{1}_{J_b} = T\mathbf{1}_{I_b}$ and symmetrically $(H')^{\mathsf T}\mathbf{1}_{I_b} = T\mathbf{1}_{J_b}$, which gives $O Q = J_B/T = P O$, $O_0 = (I - P)O(I - Q)$, and $O_0 O_0^{\mathsf T} = I - P$. Because $\operatorname{rank}(I - P) = N - b_0 \ge T(T - 1) > 0$, $\|O_0\|_{\mathrm{op}} = 1$. Since $x_{ij} = H'_{ij}(UV^{\mathsf T})_{ij} > 0$, summing outside $B$ yields $0 < T^{-1}\sum_{(i,j)\notin B} x_{ij} = \langle O_0, U V^{\mathsf T}\rangle = \langle O_0, \widetilde{U}\widetilde{V}^{\mathsf T}\rangle \le \|\widetilde{U}\|_F\|\widetilde{V}\|_F$. Row isotropy gives $\|U U^{\mathsf T}\|_{\mathrm{op}} = N/r$, hence $\operatorname{tr}(P U U^{\mathsf T}) \le b_0 N/r = \rho N w$ and $\|\widetilde{U}\|_F^2 = N - \operatorname{tr}(P U U^{\mathsf T}) \ge N(1 - \rho w)$. For the leftover budget, $\sum_{I_b \times J_b} x_{ij} = T^2\langle \bar{u}_b, \bar{v}_b\rangle \le \frac{T^2}{2}(\|\bar{u}_b\|_2^2 + \|\bar{v}_b\|_2^2)$, so summing over $b$ gives $T^{-1}\sum_B x_{ij} \le \frac{1}{2}(\|P U\|_F^2 + \|Q V\|_F^2)$ and subtracting from $2N$ completes item~(1).
+
+For item~(2), (a) is bilinear expansion. In (b), splitting $J_d$ into $J_d^\pm(i) := \{j \in J_d : H'_{ij} = \pm 1\}$ (each of size $T/2$ since $(H'\mathbf{1}_{J_d})_i = 0$), strictness gives $T^{-1}\sum_{J_d^+(i)} \langle u_i, v_j\rangle > 0$ and $T^{-1}\sum_{J_d^-(i)} (-\langle u_i, v_j\rangle) > 0$; their sum is $\langle u_i, w_d(i)\rangle$ and their difference is $\langle u_i, \bar{v}_d\rangle$, yielding $|\langle u_i, \bar{v}_d\rangle| < \langle u_i, w_d(i)\rangle$ and the covariance bound upon squaring and averaging over $I_a$. In (c), when $W_a = W_d$, every $w \in W_a$ and $w' \in W_a^\perp$ satisfy $w \cdot w' = 0$, so $H'|_{I_a \times J_d}$ factors as $s_a(i) t_d(j)$ with balanced signs by item~(1). Averaging $s_a(i) t_d(j) G_{ij} > 0$ over the four quadrants $I_a^\pm \times J_d^\pm$ yields the four strict inequalities $\alpha + \beta + \gamma + \zeta > 0$, $\alpha - \beta - \gamma + \zeta > 0$, $-\alpha - \beta + \gamma + \zeta > 0$, and $-\alpha + \beta - \gamma + \zeta > 0$, which combine directly into $\zeta > \max(-\alpha + |\beta + \gamma|,\, \alpha + |\beta - \gamma|)$; pairwise averages give $\zeta > \max(|\alpha|, |\beta|, |\gamma|)$. In (d), passing to the quotients $W_a / (W_a \cap W_d)$ and $W_d^\perp / (W_a^\perp \cap W_d^\perp)$ induces a nondegenerate bilinear pairing on spaces of dimension $d_{a,d}$, so $H'|_{I_a \times J_d}$ is a Kronecker product of the all-ones $2^{h - d_{a,d}} \times 2^{h - d_{a,d}}$ matrix with $H_{d_{a,d}}$ up to sign diagonals and permutations, giving rank $2^{d_{a,d}}$ and operator norm $2^{h - d_{a,d}} 2^{d_{a,d}/2} = T\, 2^{-d_{a,d}/2}$.
+\end{proof}
+
+\subsection{Shared-pivot Schur complements, pivot transitions, and coupled cycle exclusions}
+\label{subsec:even-schur}
+
+Let $X \in \mathbb{R}^{N \times N}$ have rank $r$, and let $A$ be either an invertible $T \times T$ submatrix pivot $X[R_1, C_1]$ or the invertible $b_0 \times b_0$ block-mean pivot $M = \bar{U}\bar{V}^{\mathsf T}$ formed from the block-average rows $\bar{u}_b, \bar{v}_b \in \mathbb{R}^r$ of a rank-$r$ factorization $X = U V^{\mathsf T}$. Define the pivot lift $L$ and Schur complement $S := X - L$ by $L = X[:, C_1] A^{-1} X[R_1, :]$ for a submatrix pivot and $L = (U \bar{V}^{\mathsf T}) M^{-1} (\bar{U} V^{\mathsf T})$ for the block-mean pivot. Because the bordered matrix $\bigl(\begin{smallmatrix} M & \bar{U} V^{\mathsf T} \\ U \bar{V}^{\mathsf T} & X \end{smallmatrix}\bigr)$ factors through $\mathbb{R}^r$ and block elimination transforms it to $\operatorname{diag}(M, S)$ (and identically for a submatrix pivot), Guttman's rank additivity gives
+\begin{equation}
+  \operatorname{rank}(A) + \operatorname{rank}(S) \le \operatorname{rank}(X).
+  \label{eq:guttman}
+\end{equation}
+When $A$ has size $T$ and $\operatorname{rank}(X) \le T + 1$, \eqref{eq:guttman} forces $\operatorname{rank}(S) \le 1$, so $S = p q^{\mathsf T}$ for vectors $p, q \in \mathbb{R}^N$. Consequently:
+\begin{itemize}
+  \item For the block-mean pivot $M$ ($b_0 = T$), every row-block and column-block mean of $S$ vanishes identically: $\sum_{b \in \mathbb{F}_2^h} S_{(a, b), j} = 0$ and $\sum_{c \in \mathbb{F}_2^h} S_{i, (d, c)} = 0$ for all $a, d, i, j$.
+  \item The nonzero support $\{(i, j) : S_{ij} \ne 0\}$ is a Cartesian rectangle $I_* \times J_*$.
+  \item Every bipartite $2m$-cycle $(j_1, i_1, j_2, i_2, \dots, j_m, i_m)$ (with edges $(i_t, j_t)$ and $(i_t, j_{t+1})$, indices modulo $m$) satisfies the alternating product identity $\prod_{t=1}^m S_{i_t, j_t} = \prod_{t=1}^m S_{i_t, j_{t+1}}$.
+\end{itemize}
+
+Moving between invertible size-$T$ submatrix pivots preserves exact control over both the pivot determinant sign and the rank-$1$ Schur complement factorization.
+
+\begin{proposition}[Exact elementary pivot-transition formula]
+\label{prop:pivot-transition}
+Let $A_1 = X[R_1, C_1]$ be an invertible $T \times T$ submatrix of a real matrix $X$ with Schur complement $S_1$, and let $A_2 = X[R_2, C_2]$ be formed by replacing row $r_0$ of $R_1$ with $i_0 \notin R_1$ and column $c_0$ of $C_1$ with $j_0 \notin C_1$. Put $b := X[R_1, j_0]$, $c^{\mathsf T} := X[i_0, C_1]$, $u := A_1^{-1} b$, $v^{\mathsf T} := c^{\mathsf T} A_1^{-1}$, $\alpha := (A_1^{-1})_{c_0, r_0}$, $\beta := u_{c_0}$, $\gamma := v_{r_0}$, and $\delta := S_1[i_0, j_0] = X[i_0, j_0] - c^{\mathsf T} u$. Then:
+\begin{enumerate}
+  \item $\det(A_2) = \det(A_1)\,(\beta\gamma + \alpha\delta)$.
+  \item Whenever $A_2$ is invertible ($\beta\gamma + \alpha\delta \ne 0$) and $\operatorname{rank}(X) \le T + 1$ (so $S_1 = p q^{\mathsf T}$), for every external pair $(i_1, j_1)$ with $v_{i_1, r_0} := (X[i_1, C_1] A_1^{-1})_{r_0}$ and $u_{j_1, c_0} := (A_1^{-1} X[R_1, j_1])_{c_0}$, the new Schur complement $S_2$ satisfies
+  \begin{align}
+    S_2[i_1, j_1]
+    &= \frac{1}{\beta\gamma + \alpha\delta}\Bigl(S_1[i_1, j_1]\beta\gamma - S_1[i_1, j_0]\gamma u_{j_1, c_0} - S_1[i_0, j_1]\beta v_{i_1, r_0} + \delta v_{i_1, r_0} u_{j_1, c_0}\Bigr) \nonumber \\
+    &= \frac{(\gamma p_{i_1} - p_{i_0} v_{i_1, r_0})(\beta q_{j_1} - q_{j_0} u_{j_1, c_0})}{\beta\gamma + \alpha\delta},
+    \label{eq:pivot-schur-update}
+  \end{align}
+  valid including the boundary case $\delta = 0$ (where $\beta\gamma \ne 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Identify $R_1, C_1$ with $\{1, \dots, T\}$. Write $A_2 = A_1 + P Q^{\mathsf T}$ as a rank-$2$ update with
+\[
+  P := \begin{bmatrix} e_{r_0} & b - A_1 e_{c_0} + s e_{r_0} \end{bmatrix},
+  \quad
+  Q^{\mathsf T} := \begin{bmatrix} c^{\mathsf T} - e_{r_0}^{\mathsf T} A_1 \\ e_{c_0}^{\mathsf T} \end{bmatrix},
+  \quad
+  s := X[i_0, j_0] - c_{c_0} - b_{r_0} + (A_1)_{r_0, c_0}.
+\]
+Checking entries on $\{r = r_0, r \ne r_0\} \times \{c = c_0, c \ne c_0\}$ confirms $A_1 + P Q^{\mathsf T} = A_2$. Direct multiplication gives
+\[
+  M_2 := I_2 + Q^{\mathsf T} A_1^{-1} P = \begin{pmatrix} \gamma & s\gamma - \delta \\ \alpha & \beta + s\alpha \end{pmatrix},
+\]
+so the matrix determinant lemma yields $\det(A_2)/\det(A_1) = \det(M_2) = \gamma(\beta + s\alpha) - \alpha(s\gamma - \delta) = \beta\gamma + \alpha\delta$, proving item~(1).
+
+For item~(2), set $\Delta := \beta\gamma + \alpha\delta \ne 0$, $\tilde{c}_1^{\mathsf T} := X[i_1, C_1]$, $\tilde{b}_1 := X[R_1, j_1]$, $\xi := X[i_1, j_0] - (\tilde{c}_1)_{c_0}$, and $\eta := X[i_0, j_1] - (\tilde{b}_1)_{r_0}$, so $X[i_1, C_2] = \tilde{c}_1^{\mathsf T} + \xi e_{c_0}^{\mathsf T}$ and $X[R_2, j_1] = \tilde{b}_1 + \eta e_{r_0}$. By the Woodbury matrix identity, $A_2^{-1} = A_1^{-1} - A_1^{-1} P M_2^{-1} Q^{\mathsf T} A_1^{-1}$. Since $e_{c_0}^{\mathsf T} = (0, 1) Q^{\mathsf T}$ and $e_{r_0} = P \binom{1}{0}$, we obtain
+\[
+  e_{c_0}^{\mathsf T} A_2^{-1} = (0, 1) M_2^{-1} Q^{\mathsf T} A_1^{-1},
+  \quad
+  A_2^{-1} e_{r_0} = A_1^{-1} P M_2^{-1}\binom{1}{0},
+  \quad
+  e_{c_0}^{\mathsf T} A_2^{-1} e_{r_0} = -(0, 1) M_2^{-1}\binom{1}{0} = \frac{\alpha}{\Delta}.
+\]
+Setting $w_L^{\mathsf T} := \tilde{c}_1^{\mathsf T} A_1^{-1} P = (v_{i_1, r_0},\, \xi - S_1[i_1, j_0] + s v_{i_1, r_0})$ and $w_R := Q^{\mathsf T} A_1^{-1} \tilde{b}_1 = \binom{\eta - S_1[i_0, j_1]}{u_{j_1, c_0}}$, expanding $X[i_1, C_2] A_2^{-1} X[R_2, j_1]$ collects all four update terms into the single bilinear form
+\[
+  S_2[i_1, j_1] = S_1[i_1, j_1] + \bigl(w_L^{\mathsf T} - (0, \xi)\bigr) M_2^{-1} \left(w_R - \binom{\eta}{0}\right).
+\]
+Using $M_2^{-1} = \Delta^{-1}\bigl(\begin{smallmatrix} \beta + s\alpha & \delta - s\gamma \\ -\alpha & \gamma \end{smallmatrix}\bigr)$, the row-matrix product evaluates to
+\begin{align*}
+  &\bigl(v_{i_1, r_0},\; -S_1[i_1, j_0] + s v_{i_1, r_0}\bigr) \begin{pmatrix} \beta + s\alpha & \delta - s\gamma \\ -\alpha & \gamma \end{pmatrix} \\
+  &\qquad = \bigl(\beta v_{i_1, r_0} + \alpha S_1[i_1, j_0],\; \delta v_{i_1, r_0} - \gamma S_1[i_1, j_0]\bigr),
+\end{align*}
+canceling $s$ identically. Multiplying on the right by $\binom{-S_1[i_0, j_1]}{u_{j_1, c_0}}$ gives, for any real matrix $X$,
+\begin{align*}
+  S_2[i_1, j_1] &= \frac{1}{\beta\gamma + \alpha\delta}\Bigl((\beta\gamma + \alpha\delta)S_1[i_1, j_1] - \alpha S_1[i_1, j_0] S_1[i_0, j_1] \\
+  &\qquad\qquad\qquad - \gamma u_{j_1, c_0} S_1[i_1, j_0] - \beta v_{i_1, r_0} S_1[i_0, j_1] + \delta v_{i_1, r_0} u_{j_1, c_0}\Bigr).
+\end{align*}
+When $\operatorname{rank}(X) \le T + 1$, $\operatorname{rank}(S_1) \le 1$ forces $S_1 = p q^{\mathsf T}$ and $\delta S_1[i_1, j_1] = S_1[i_1, j_0] S_1[i_0, j_1]$, canceling the two $\alpha$ terms identically and factoring the remaining numerator into $(\gamma p_{i_1} - p_{i_0} v_{i_1, r_0})(\beta q_{j_1} - q_{j_0} u_{j_1, c_0})$. This holds whether $\delta \ne 0$ or $\delta = 0$.
+\end{proof}
+
+Under a shared invertible pivot with Schur complement $S$, we call an off-diagonal entry $(i, j)$ (or off-diagonal block $I_a \times J_d$, $a \ne d$, in the aligned orientation \eqref{eq:aligned-H-prime}) \emph{residual-forced} if $H'_{ij} S_{ij} > 0$ (which holds automatically whenever $H'_{ij} X_{ij} > 0$ and $H'_{ij} L_{ij} \le 0$).
+
+\begin{theorem}[Schur-complement rank floor and coupled rank-$(T+1)$ cycle exclusions]
+\label{thm:even-schur}
+Let $k = 2h \ge 2$, $N = 2^k$, and $T = 2^h = \sqrt{N}$.
+\begin{enumerate}
+  \item \emph{(Conditional Schur-complement rank floor.)} Let $(I_1, J_1), \dots, (I_{b_0}, J_{b_0})$ be $b_0 \in \{1, \dots, T\}$ disjoint perpendicular $h$-coset pairs with oriented matrix $H'$ and $B = \bigcup_{b=1}^{b_0}(I_b \times J_b)$. Assume that $X = U V^{\mathsf T} \in \mathbb{R}^{N \times N}$ is a rank-$r$ strict signing of $H'$ whose block-mean pivot $M = \bar{U}\bar{V}^{\mathsf T} \in \mathbb{R}^{b_0 \times b_0}$ is invertible, and let $S = X - (U \bar{V}^{\mathsf T}) M^{-1} (\bar{U} V^{\mathsf T})$ be its Schur complement. Assume further that $S$ satisfies the strict residual-sign condition $H'_{ij} S_{ij} > 0$ on every entry $(i, j) \notin B$ outside the matched blocks (which holds in particular if $M$ is diagonal while $(I - P)U \perp \operatorname{rowspan}(\bar{V})$ and $(I - Q)V \perp \operatorname{rowspan}(\bar{U})$, in which case $L_{ij} = 0$ and $S_{ij} = X_{ij}$ identically on all $(i, j) \notin B$). Then $s := \operatorname{rank}(S)$ satisfies
+  \[
+    s \le r - b_0, \qquad s \ge \frac{T}{1 + b_0/T}, \qquad r \ge b_0 + \frac{T}{1 + b_0/T}.
+  \]
+  At full coverage $b_0 = T$, this gives $r \ge \frac{3}{2}T$ (which is sharp at $k = 2$, where $T = 2$ and $r = 3$ is realized). Moreover, for every even $k = 2h \ge 4$ ($T = 2^h = \sqrt{N} \ge 4$), under the same hypotheses ($b_0 = T$, invertible block-mean pivot $M$, and $H'_{ij} S_{ij} > 0$ on all $(i, j) \notin B$), strictness forbids equality and forces $s \ge \frac{T}{2} + 1$ and $r \ge \frac{3}{2}T + 1$.
+  \item \emph{(Degree-$2$ four-cycle block exclusion.)} Let $k = 2h \ge 4$ ($T \ge 4$) in the aligned partition \eqref{eq:aligned-H-prime}, and let $X$ have an invertible size-$T$ pivot with Schur complement $S$. If there exist one row block $a$ and two distinct off-diagonal column blocks $d_1 \ne d_2$ ($d_1, d_2 \ne a$), or symmetrically one column block and two distinct off-diagonal row blocks, such that both $I_a \times J_{d_1}$ and $I_a \times J_{d_2}$ are residual-forced, then $\operatorname{rank}(X) \ge T + 2$.
+  \item \emph{(Cross-matching six-cycle $\mathbb{F}_2$-parity exclusion with zero-branching.)} Let $k = 2h \ge 4$ ($T \ge 4$) in \eqref{eq:aligned-H-prime} with an invertible size-$T$ pivot and Schur complement $S$. Suppose three pairwise-disjoint off-diagonal blocks $(a_1, d_1)$, $(a_2, d_2)$, $(a_3, d_3)$ (with $a_1, a_2, a_3$ distinct, $d_1, d_2, d_3$ distinct, and all six blocks $(a_m, d_m)$ and $(a_m, d_{m+1})$ off-diagonal, indices modulo $3$) are residual-forced, and suppose three cross-coupling entries $((a_1, b_1), (d_2, y_2))$, $((a_2, b_2), (d_3, y_3))$, $((a_3, b_3), (d_1, y_1))$ satisfy the odd $\mathbb{F}_2$-parity condition
+  \begin{align*}
+    P_6 &:= (d_1 + d_2) \cdot b_1 + (d_2 + d_3) \cdot b_2 + (d_3 + d_1) \cdot b_3 \\
+        &\quad + (a_1 + a_3) \cdot y_1 + (a_1 + a_2) \cdot y_2 + (a_2 + a_3) \cdot y_3 \equiv 1 \pmod 2.
+  \end{align*}
+  Then: (a) if all three cross-coupling entries are residual-forced, then $\operatorname{rank}(X) \ge T + 2$; and (b) no rank-$(T+1)$ matrix can evade~(a) by setting any of the three cross-coupling entries of $S$ to zero.
+  \item \emph{(Different-shift half-block leakage.)} Under $\operatorname{rank}(X) \le T + 1$ and a shared invertible size-$T$ pivot with Schur complement $S$, suppose two disjoint off-diagonal blocks $(a_1, d_1)$ and $(a_2, d_2)$ with distinct shifts $\delta_1 := a_1 + d_1 \ne a_2 + d_2 =: \delta_2$ and $a_1 \ne d_2$ are residual-forced. Then $S$ is nowhere zero on $I_{a_1} \times J_{d_2}$ and disagrees in sign with $H'$ on exactly $T^2/2$ entries of $I_{a_1} \times J_{d_2}$. Consequently, any strict signing of $H'$ of rank at most $T + 1$ must satisfy $H'_{ij} L_{ij} > |S_{ij}| > 0$ on all $T^2/2$ disagreeing entries.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} By \eqref{eq:guttman}, $b_0 + s \le r$. Since $S$ is strictly nonzero on all $N - T > 0$ entries outside $B$ in every row and column, no row or column of $S$ vanishes. If $s = N$ the claim is immediate; otherwise perturb a rank-$s$ factorization of $S$ slightly (preserving all strict signs outside $B$) so every $s$ rows are independent, and apply the radial-isotropy argument of Lemma~\ref{lem:radial-isotropy} to obtain unit frames $\widehat{U}, \widehat{V} \in \mathbb{R}^{N \times s}$ with $\widehat{U}^{\mathsf T}\widehat{U} = (N/s) I_s$ and $H'_{ij}\langle \hat{u}_i, \hat{v}_j\rangle > 0$ for all $(i, j) \notin B$. By Proposition~\ref{prop:even-coset-expansion}(1), $H' - J_B = T O_0$ vanishes on $B$ and has operator norm $T$, so
+\[
+  \sum_{(i, j) \notin B} \langle \hat{u}_i, \hat{v}_j\rangle^2
+  \le \sum_{(i, j) \notin B} H'_{ij}\langle \hat{u}_i, \hat{v}_j\rangle
+  = \langle H' - J_B, \widehat{U}\widehat{V}^{\mathsf T}\rangle
+  \le T \|\widehat{U}\|_F \|\widehat{V}\|_F = NT.
+\]
+By row isotropy, $\sum_{i, j}\langle \hat{u}_i, \hat{v}_j\rangle^2 = N^2/s$, whereas $\sum_{(i, j) \in B}\langle \hat{u}_i, \hat{v}_j\rangle^2 \le |B| = b_0 N$. Subtracting yields $N^2/s - b_0 N \le NT$, hence $s \ge N/(T + b_0) = T/(1 + b_0/T)$ and $r \ge b_0 + T/(1 + b_0/T)$. At $b_0 = T$, this gives $s \ge T/2$ and $r \ge \frac{3}{2}T$. Sharpness at $k = 2$ ($T = 2$, $r = 3$) is witnessed by $u_{a, b} = v_{a, b} = \sqrt{2/3}\, e_a + \sqrt{1/3}(-1)^b e_3 \in \mathbb{R}^3$ ($a, b \in \{0, 1\}$), which strictly signs $H'_2$. For even $k \ge 4$ ($T \ge 4$), equality $s = T/2$ would force both $\langle \hat{u}_i, \hat{v}_j\rangle^2 = 1$ on $B$ and $|\langle \hat{u}_i, \hat{v}_j\rangle| = \langle \hat{u}_i, \hat{v}_j\rangle^2$ outside $B$; by strictness outside $B$, $|\langle \hat{u}_i, \hat{v}_j\rangle| = 1$ for every $(i, j) \in \mathbb{F}_2^k \times \mathbb{F}_2^k$, making all rows of $\widehat{U}$ and $\widehat{V}$ collinear with a single unit vector and giving $s = 1 < 2 \le T/2$, a contradiction. Integrality of $T/2 = 2^{h-1}$ then forces $s \ge T/2 + 1$ and $r \ge \frac{3}{2}T + 1$.
+
+\emph{Proof of~(2).} Suppose $\operatorname{rank}(X) \le T + 1$, so $S = p q^{\mathsf T}$. Since $d_1 + d_2 \ne 0$ in $\mathbb{F}_2^h$, choose $b_2 \in \mathbb{F}_2^h$ with $(d_1 + d_2) \cdot b_2 = 1 \pmod 2$. All four entries of the bipartite $4$-cycle $((a, 0), (d_1, 0), (a, b_2), (d_2, 0))$ lie in $(I_a \times J_{d_1}) \cup (I_a \times J_{d_2})$, where $H' S > 0$. By \eqref{eq:aligned-H-prime}, the sign of the product of the four $S$-entries equals the product of their $H'$-signs:
+\[
+  (-1)^{(a+d_1)\cdot 0 + (a+d_2)\cdot b_2 + (a+d_1)\cdot b_2 + (a+d_2)\cdot 0} = (-1)^{(d_1 + d_2)\cdot b_2} = -1.
+\]
+Yet in $S = p q^{\mathsf T}$, $S_{i_1, j_1} S_{i_2, j_2} S_{i_2, j_1} S_{i_1, j_2} = (p_{i_1} p_{i_2} q_{j_1} q_{j_2})^2 > 0$, a contradiction. The column-block case is identical by transposition.
+
+\emph{Proof of~(3).} Suppose $\operatorname{rank}(X) \le T + 1$, so $S = p q^{\mathsf T}$. Put $i_m := (a_m, b_m)$ and $j_m := (d_m, y_m)$ for $m \in \{1, 2, 3\}$. Under the hypothesis of~(a), all six edges $(i_m, j_m)$ and $(i_m, j_{m+1})$ (indices modulo $3$) along the bipartite $6$-cycle $(j_1, i_1, j_2, i_2, j_3, i_3)$ satisfy $H' S > 0$, so the sign of $\prod_{m=1}^3 S_{i_m, j_m} S_{i_m, j_{m+1}}$ equals the product of the six $H'$-signs:
+\[
+  \prod_{m=1}^3 (-1)^{(a_m + d_m)\cdot(b_m + y_m) + (a_m + d_{m+1})\cdot(b_m + y_{m+1})} = (-1)^{P_6} = -1,
+\]
+since the $b_m$ and $y_m$ coefficients simplify modulo $2$ to $P_6$ (expanding $(a_m + d_m)\cdot b_m + (a_m + d_{m+1})\cdot b_m = (d_m + d_{m+1})\cdot b_m$ and $(a_m + d_m)\cdot y_m + (a_{m-1} + d_m)\cdot y_m = (a_{m-1} + a_m)\cdot y_m$). Yet in $S = p q^{\mathsf T}$, the six-entry product equals $(p_{i_1} p_{i_2} p_{i_3} q_{j_1} q_{j_2} q_{j_3})^2 > 0$, a contradiction. For~(b), if $S_{i_m, j_{m+1}} = 0$ for some $m$, then $p_{i_m} = 0$ or $q_{j_{m+1}} = 0$, forcing $S_{i_m, j_m} = 0$ or $S_{i_{m+1}, j_{m+1}} = 0$, which contradicts strictness $H' S > 0$ on the residual-forced matched blocks $(a_m, d_m)$ and $(a_{m+1}, d_{m+1})$.
+
+\emph{Proof of~(4).} Because $S$ is nowhere zero on $I_{a_1} \times J_{d_1}$ and $I_{a_2} \times J_{d_2}$ and $S = p q^{\mathsf T}$, we have $p_{a_1, b} \ne 0$, $q_{d_1, 0} \ne 0$, $p_{a_2, 0} \ne 0$, and $q_{d_2, c} \ne 0$ for all $b, c \in \mathbb{F}_2^h$. Hence $S_{(a_1, b), (d_2, c)} \ne 0$ for all $b, c$ and $\sigma_{\mathrm{ref}} := \operatorname{sgn}(S_{(a_2, 0), (d_1, 0)}) \in \{-1, +1\}$ is well defined. By the rank-$1$ $4$-cycle identity on $((a_1, b), (d_1, 0), (a_2, 0), (d_2, c))$ and residual-forced signs on $(a_1, d_1)$ and $(a_2, d_2)$,
+\[
+  \operatorname{sgn}\bigl(S_{(a_1, b), (d_2, c)}\bigr)
+  = \sigma_{\mathrm{ref}}\, H'\bigl((a_1, b), (d_1, 0)\bigr)\, H'\bigl((a_2, 0), (d_2, c)\bigr)
+  = \sigma_{\mathrm{ref}}\, (-1)^{\delta_1 \cdot b + \delta_2 \cdot c}.
+\]
+Multiplying by $H'((a_1, b), (d_2, c)) = (-1)^{(a_1 + d_2)\cdot(b + c)}$ produces $\sigma_{\mathrm{ref}}(-1)^{(d_1 + d_2)\cdot b + (a_1 + a_2)\cdot c}$. Since $\delta_1 \ne \delta_2$ implies $(d_1 + d_2, a_1 + a_2) \ne (0, 0)$ in $\mathbb{F}_2^{2h}$, this linear character equals $-\sigma_{\mathrm{ref}}$ on exactly $T^2/2$ pairs $(b, c)$ regardless of $\sigma_{\mathrm{ref}}$. On each disagreeing entry, strictness $H'_{ij}(L_{ij} + S_{ij}) > 0$ forces $H'_{ij} L_{ij} > -H'_{ij} S_{ij} = |S_{ij}| > 0$.
+\end{proof}
+
+\subsection{Explicit rank-\texorpdfstring{$(T+1)$}{(T+1)} obstruction barriers \texorpdfstring{$W_1$--$W_4$}{W1--W4}}
+\label{subsec:even-barriers}
+
+To delineate which relaxation families can or cannot force a uniform separation $\operatorname{rank}(X) \ge (1 + \delta) T$ for even $k = 2h$, we first record three baseline rank-$(T+1)$ vector obstructions $W_1, W_2, W_3$ and then construct the coupled separating family $W_4 = W_{\mathrm{coupled}}$.
+
+\begin{proposition}[Baseline rank-$(T+1)$ obstructions $W_1, W_2, W_3$]
+\label{prop:w1-w3-barriers}
+Let $k = 2h \ge 2$ and $T = 2^h$, and let $e_0, \dots, e_{T-1}, e_T$ be an orthonormal basis of $\mathbb{R}^{T+1}$ (with $e_1 = (1, 0, \dots, 0) \in \mathbb{F}_2^h$ as a shift vector in the aligned partition \eqref{eq:aligned-H-prime}).
+\begin{enumerate}
+  \item \emph{($W_1$: double-isotropic matching witness.)} Setting
+  \[
+    u_{a, b} = v_{a, b} := \sqrt{\frac{T}{T+1}}\, e_a + \sqrt{\frac{1}{T+1}} (-1)^{e_1 \cdot b}\, e_T
+    \qquad (a, b \in \mathbb{F}_2^h)
+  \]
+  gives unit vectors of rank $T + 1$ with exact double isotropy $U^{\mathsf T} U = V^{\mathsf T} V = \frac{N}{T+1} I_{T+1}$, strictly positive diagonal blocks ($\ge (T-1)/(T+1) > 0$), exact pointwise Walsh signs on all $T$ matched cross-blocks ($d = a + e_1$), centered energy $\|(I - P)U\|_F^2 = \|(I - Q)V\|_F^2 = N/(T+1)$, and pointwise sign failure on exactly $T^2/2$ entries of each of the $T(T - 2)$ unmatched off-diagonal blocks.
+  \item \emph{($W_2$: all-$T(T-1)$-cross-block four-quadrant witness.)} Define the exact rationals
+  \[
+    x := \frac{T^2 - T - 1}{T^2 - 1},
+    \qquad
+    y := \frac{1}{(T - 1)^2 (T + 1)},
+  \]
+  and set $u_{a, 0} = v_{a, 0} := \sqrt{1 - x}\, e_a + \sqrt{x}\, e_T$ and $u_{a, b} = v_{a, b} := \sqrt{1 - y}\, e_a - \sqrt{y}\, e_T$ for $b \in \mathbb{F}_2^h \setminus \{0\}$. Then $0 < y \le x < 1$ (with $y < x$ for $T \ge 4$), every vector has unit norm, exact double isotropy $U^{\mathsf T} U = V^{\mathsf T} V = \frac{N}{T+1} I_{T+1}$ holds, every diagonal block is strictly positive (since $1 - x - y = \frac{T^2 - T - 1}{(T-1)^2(T+1)} > 0$), all four quadrant averages of $H' (UV^{\mathsf T})$ are strictly positive simultaneously on every one of the $T(T-1)$ off-diagonal blocks, and the centered energy satisfies $\|(I - P)U\|_F^2 = \frac{2(T - 1)}{T^2}\bigl(1 - (T - 1)\sqrt{xy}\bigr) N < 2N/T$. On every off-diagonal block, $W_2$ fails pointwise Walsh signs on exactly $(T^2 - 4)/2$ entries ($0$ at $T = 2$, where $W_2$ is exact).
+  \item \emph{($W_3$: spread-covering obstruction.)} Let $W_0, \dots, W_T$ be a regular spread of $\mathbb{F}_2^{2h}$ (lines $\{(x, mx)\}$ and $\{(0, y)\}$ in $\mathbb{F}_{2^h}^2$) with dual spread $W_0^\perp, \dots, W_T^\perp$. Setting $u_x = e_m$ for $x \in W_m \setminus \{0\}$ and $v_y = e_m$ for $y \in W_m^\perp \setminus \{0\}$ (with $u_0 = v_0 = 0$, or an arbitrarily small perturbation in $\mathbb{R}^{T+1}$) achieves rank $T + 1$ with $(T + 1)(T - 1)^2 = NT - N - T + 1$ entries at $x_{ij} = 1$ (all matching $H_k(i, j) = +1$), yet every pair of distinct subspaces satisfies $W_a \cap W_d = \{0\}$, so any disjoint collection of paired $h$-cosets inside $\bigcup_m (W_m \times W_m^\perp)$ has size $b_0 \le 1$ ($\rho = 1/T \to 0$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Item~(1) follows immediately from $\sum_{b \in \mathbb{F}_2^h} (-1)^{e_1 \cdot b} = 0$: on diagonal blocks $a = d$, $\langle u_{a,b}, v_{a,c}\rangle = (T + (-1)^{e_1\cdot(b+c)})/(T+1) > 0$; on off-diagonal blocks $a \ne d$, $\langle u_{a,b}, v_{d,c}\rangle = (-1)^{e_1\cdot(b+c)}/(T+1)$, which matches \eqref{eq:aligned-H-prime} pointwise when $a + d = e_1$ and disagrees on exactly $T^2/2$ entries when $a + d \notin \{0, e_1\}$ because $(a + d + e_1)\cdot(b + c)$ is a nontrivial linear functional.
+
+For item~(2), direct rational arithmetic gives $x + (T - 1)y = T/(T + 1)$, $1 - x = T/((T - 1)(T + 1))$, $1 - y = T(T^2 - T - 1)/((T - 1)^2(T + 1))$, and $(1 - x)x = (T - 1)^2(1 - y)y$, so $\sqrt{(1 - x)x} = (T - 1)\sqrt{(1 - y)y}$ cancels the $(e_a, e_T)$ off-diagonal Gram sum identically and proves exact double isotropy. Diagonal entries are at least $\sqrt{(1-x)(1-y)} - \sqrt{xy} > 0$, equivalent to $1 - x - y = (T^2 - T - 1)/((T - 1)^2(T + 1)) > 0$. On any off-diagonal block $a \ne d$, $s_{a+d}(0) = +1$, so $I_a^+$ contains $0$ and $T/2 - 1$ nonzero indices while $I_a^-$ contains $T/2$ nonzero indices; the $e_T$-mean on $I_a^+$ is $(\sqrt{x} - (T/2 - 1)\sqrt{y})/(T/2) > 0$ because $(T - 2)^2 y < 1/(T+1) < 4/3 \le 4x$, and the $e_T$-mean on $I_a^-$ is $-\sqrt{y} < 0$, so all four signed quadrant sums are strictly positive. Using $(1 - x)(1 - y) = T^2 xy$ yields $\|\bar{u}_a\|_2^2 = 1 - \frac{2(T - 1)}{T^2}(1 - (T - 1)\sqrt{xy})$, hence $\|(I - P)U\|_F^2 < 2N/T$. Pointwise failures on an off-diagonal block occur at $(0, c)$ with $c \ne 0, s_{a+d}(c) = +1$ ($T/2 - 1$ entries), $(b, 0)$ with $b \ne 0, s_{a+d}(b) = +1$ ($T/2 - 1$ entries), and $(b, c)$ with $b, c \ne 0, s_{a+d}(b) s_{a+d}(c) = -1$ ($2(T/2 - 1)(T/2)$ entries), totaling $(T^2 - 4)/2$ entries.
+
+For item~(3), the $T + 1$ subspaces $W_m$ (and likewise their duals $W_m^\perp$, since $W_a \cap W_d = \{0\}$ implies $W_a^\perp \cap W_d^\perp = (W_a + W_d)^\perp = \{0\}$) partition $\mathbb{F}_2^{2h} \setminus \{0\}$, each has size $T$, and every $(x, y) \in W_m \times W_m^\perp$ has $H_k(x, y) = 1$, giving $(T + 1)(T - 1)^2$ unit-score pairs. For any $h$-coset product $I \times J \subseteq \bigcup_{m=0}^T (W_m \times W_m^\perp)$ (with $|I| = |J| = T \ge 2$), choosing a nonzero $x \in I$ fixes the unique $m$ with $x \in W_m$ and forces $J \subseteq W_m^\perp$ (hence $J = W_m^\perp$), after which choosing a nonzero $y \in J$ forces $I \subseteq W_m$ (hence $I = W_m$); thus every such affine product equals a single spread block $W_m \times W_m^\perp$, and since $0 \in W_a \cap W_d$ for all $a, d$, any disjoint collection has size $b_0 \le 1$.
+\end{proof}
+
+Proposition~\ref{prop:w1-w3-barriers} rules out disjoint matching bounds ($W_1$), quadrant-averaged cross-block moments ($W_2$), and spread-covering arguments ($W_3$). The next theorem combines the matched-block sign condition of $W_1$, the all-$T(T-1)$-block four-quadrant strict-average condition of $W_2$, a shared invertible block-mean pivot $M$, exact zero-mean conservation, and every rank-$1$ Schur $4$-cycle and $6$-cycle identity simultaneously at exact rank $T + 1$ (note that the displayed integer Gram matrix $X^{(T)}$ has varying diagonal entries $3T + z_b^2$ rather than unit-vector double isotropy).
+
+\begin{theorem}[Consistent coupled rank-$(T+1)$ separating family $W_4 = W_{\mathrm{coupled}}$]
+\label{thm:w4-barrier}
+For every even $k = 2h \ge 4$ ($T = 2^h \ge 4$), define the integer vector $z \in \mathbb{Z}^T$ by
+\[
+  z_0 := T,
+  \qquad
+  z_b := \begin{cases}
+    1 & \text{if } b \ne 0 \text{ and } e_1 \cdot b = 0, \\
+    -2 & \text{if } e_1 \cdot b = 1,
+  \end{cases}
+\]
+and define the symmetric $N \times N$ integer matrix $X^{(T)}$ in the aligned partition \eqref{eq:aligned-H-prime} by
+\begin{equation}
+  X^{(T)}_{(a, b), (d, c)} := 3 T\,\mathbf{1}_{[a = d]} + z_b z_c
+  \qquad (a, b, d, c \in \mathbb{F}_2^h).
+  \label{eq:w4-definition}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item \emph{(Exact rank and PSD structure.)} $\operatorname{rank}(X^{(T)}) = T + 1$, and $X^{(T)}$ is positive semidefinite.
+  \item \emph{(Simultaneous matched-block and four-quadrant sign compliance.)} Every diagonal block ($a = d$) is strictly positive with all entries at least $T > 0$; every one of the $T$ matched cross-blocks ($d = a + e_1$) satisfies $H' X^{(T)} > 0$ pointwise ($T^2$ of $T^2$ entries matched); and every one of the $T(T - 1)$ off-diagonal blocks ($a \ne d$) has all four quadrant averages of $H' X^{(T)}$ strictly positive simultaneously.
+  \item \emph{(Shared invertible pivot and coupled Schur rank-$1$ consistency.)} The $T \times T$ block-mean pivot $M = 3T I_T + \bar{z}^2 J_T$ (where $\bar{z} := T^{-1}\sum_b z_b = \frac{T/2 - 1}{T} > 0$ and $J_T = \mathbf{1}_T\mathbf{1}_T^{\mathsf T}$) is invertible with $\det(M) = (3T)^{T - 1}(3T + T\bar{z}^2) > 0$. Its Schur complement
+  \begin{equation}
+    S_{(a, b), (d, c)} = \frac{3}{3 + \bar{z}^2}\,(z_b - \bar{z})(z_c - \bar{z})
+    \label{eq:w4-schur}
+  \end{equation}
+  has exact rank $1$, satisfies exact zero-mean conservation on every row block and column block, has full Cartesian nonzero support $\mathbb{F}_2^k \times \mathbb{F}_2^k$, and satisfies every bipartite $4$-cycle and $6$-cycle alternating product identity identically.
+  \item \emph{(Separation from Walsh liftability.)} On every one of the $T(T - 2)$ unmatched off-diagonal blocks ($a + d \notin \{0, e_1\}$), $X^{(T)}$ matches $H'$ on exactly $T^2/2$ entries and fails $H' X^{(T)} > 0$ on exactly $T^2/2$ entries.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For item~(1), write $X^{(T)} = 3T\sum_{a \in \mathbb{F}_2^h} (e_a \otimes \mathbf{1}_T)(e_a \otimes \mathbf{1}_T)^{\mathsf T} + (\mathbf{1}_T \otimes z)(\mathbf{1}_T \otimes z)^{\mathsf T}$, which is manifestly symmetric positive semidefinite. Because $z_0 = T > -2 = z_{e_1}$, the vector $z$ is not a multiple of $\mathbf{1}_T$, so $\mathbf{1}_T \otimes z$ is linearly independent of the $T$ orthogonal block-indicator vectors $\{e_a \otimes \mathbf{1}_T\}_{a \in \mathbb{F}_2^h}$, giving $\operatorname{rank}(X^{(T)}) = T + 1$.
+
+For item~(2), on any diagonal block ($a = d$), $\min_{b, c} z_b z_c = -2T$, so $X^{(T)}_{(a,b),(a,c)} \ge 3T - 2T = T > 0$. On any matched block ($d = a + e_1$), $z_b > 0$ if and only if $e_1 \cdot b = 0$ and $z_b < 0$ if and only if $e_1 \cdot b = 1$, hence $\operatorname{sgn}(z_b z_c) = (-1)^{e_1\cdot(b+c)} = H'((a,b),(a+e_1,c))$ pointwise. On any unmatched off-diagonal block with $\delta := a + d \notin \{0, e_1\}$, linear independence of $\delta$ and $e_1$ in $\mathbb{F}_2^h$ partitions $I^+ := \{b : \delta \cdot b = 0\}$ into $\{0\}$ (value $T$), $T/4 - 1$ elements with $e_1 \cdot b = 0$ (value $1$), and $T/4$ elements with $e_1 \cdot b = 1$ (value $-2$), yielding
+\[
+  S_+ := \sum_{b \in I^+} z_b = T + \left(\frac{T}{4} - 1\right) - 2\left(\frac{T}{4}\right) = \frac{3}{4}T - 1 > 0
+  \qquad (\forall T \ge 4).
+\]
+Similarly, $I^- := \{b : \delta \cdot b = 1\}$ splits evenly into $T/4$ entries of value $1$ and $T/4$ entries of value $-2$, giving $S_- := \sum_{b \in I^-} z_b = -T/4 < 0$. The four signed quadrant sums of $H' X^{(T)}$ on $I_a \times J_d$ are therefore $S_+^2, S_-^2, -S_+ S_-, -S_- S_+$, all strictly positive (and on matched blocks every entry is already strictly positive).
+
+For item~(3), $\bar{z} = T^{-1}\bigl(T + (T/2 - 1) - 2(T/2)\bigr) = (T/2 - 1)/T \in (0, 1/2)$ for all $T \ge 4$. Averaging \eqref{eq:w4-definition} over $b, c \in \mathbb{F}_2^h$ gives $M = 3T I_T + \bar{z}^2 J_T$, whose eigenvalues are $3T$ (multiplicity $T - 1$) and $3T + T\bar{z}^2 > 0$ (multiplicity $1$), hence $\det(M) = (3T)^{T-1}(3T + T\bar{z}^2) > 0$ (for example $\det(M) = 21{,}168$ at $T = 4$ and $\det(M) = 115{,}235{,}094{,}528$ at $T = 8$) and $\mathbf{1}_T^{\mathsf T} M^{-1}\mathbf{1}_T = T/(3T + T\bar{z}^2) = 1/(3 + \bar{z}^2)$. The row and column block averages are
+\[
+  \mathrm{row\_avg}_{(a, b), d} = M_{a, d} + (z_b - \bar{z})\bar{z},
+  \qquad
+  \mathrm{col\_avg}_{a, (d, c)} = M_{a, d} + \bar{z}(z_c - \bar{z}).
+\]
+Using $M^{-1}\mathbf{1}_T = \frac{1}{T(3 + \bar{z}^2)}\mathbf{1}_T$, the pivot lift $L = \mathrm{row\_avg}\, M^{-1} \mathrm{col\_avg}$ expands to
+\[
+  L_{(a, b), (d, c)} = 3T\mathbf{1}_{[a = d]} + \bar{z}^2 + \bar{z}(z_b - \bar{z}) + \bar{z}(z_c - \bar{z}) + \frac{\bar{z}^2}{3 + \bar{z}^2}(z_b - \bar{z})(z_c - \bar{z}).
+\]
+Subtracting $L$ from $X^{(T)}_{(a,b),(d,c)} = 3T\mathbf{1}_{[a=d]} + (\bar{z} + (z_b - \bar{z}))(\bar{z} + (z_c - \bar{z}))$ gives \eqref{eq:w4-schur}. Because $\bar{z} \in (0, 1/2)$ is non-integral while $z_b \in \mathbb{Z}$, $z_b - \bar{z} \ne 0$ for all $b$, so $S$ has exact rank $1$, full nonzero support, zero row-block and column-block means, and satisfies every bipartite $4$-cycle and $6$-cycle product identity identically.
+
+For item~(4), on any unmatched block with $\delta = a + d \notin \{0, e_1\}$, $H'((a, b), (d, c))\operatorname{sgn}(z_b z_c) = (-1)^{(\delta + e_1)\cdot(b + c)}$, which is a nontrivial linear character on $\mathbb{F}_2^h \times \mathbb{F}_2^h$ since $\delta + e_1 \ne 0$, taking each of $+1$ and $-1$ on exactly $T^2/2$ pairs $(b, c)$.
+\end{proof}
+
+Table~\ref{tab:even-barriers} summarizes the four rank-$(T+1)$ obstruction families. Overcoming $W_4$ to prove a uniform even-$k$ separation $\operatorname{rank}(X) \ge (1 + \delta)\sqrt{N}$ remains open; any proof bypassing $W_4$ must couple pointwise unmatched-block signs directly with the pivot lift $L$, controlling $H' L > |S|$ across unmatched blocks simultaneously rather than relying on matching blocks, quadrant averages, or rank-$1$ Schur cycle identities alone.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Exact rank-$(T+1)$ separating obstructions for even $k = 2h$ ($T = 2^h$). Matched and unmatched counts refer to the $T$ blocks $d = a + e_1$ and $T(T-2)$ blocks $d \notin \{a, a+e_1\}$ in \eqref{eq:aligned-H-prime}. At $h = 1$ ($T = 2$), there are no unmatched blocks and both $W_1$ and $W_2$ are exact rank-$3$ strict signings of $H_2$; for $W_2$ at $T \ge 4$, the $(T^2 - 4)/2$ pointwise failure count applies to every off-diagonal block.}
+\label{tab:even-barriers}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Family & Range & Structure & Matched blocks & Off-diagonal blocks & Unmatched fail / block \\
+\midrule
+$W_1$ & $h \ge 1$ & Double-isotropic & All $T$ pointwise & Fail 4-quad.\ ($T \ge 4$) & $T^2/2$ ($T \ge 4$; exact at $T = 2$) \\
+$W_2$ & $h \ge 1$ & Double-isotropic & 4-quad.\ ($T \ge 4$) & All $T(T-1)$ 4-quad. & $(T^2-4)/2$ (exact at $T = 2$) \\
+$W_3$ & $h \ge 1$ & Spread ($b_0 \le 1$) & $(T+1)(T-1)^2$ ones & No $b_0 \ge 2$ cover & N/A (spread) \\
+$W_4$ & $h \ge 2$ & PSD, Schur $4$/$6$-cyc. & All $T$ pointwise & All $T(T-1)$ 4-quad. & $T^2/2$ of $T^2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite Crofton compression theorems}
+\label{subsec:crofton-theorems}
+
+We now turn to finite decompositions of the four-corner tensor associated with a strict signing $X$ of $H_k$:
+\[
+  C_X(x, y, x', y') := \mathbf{1}_{[x = x']}\mathbf{1}_{[y = y']} X_{xy}
+  \qquad (x, y, x', y' \in \mathbb{F}_2^k).
+\]
+For any real four-index tensor $V$ on $(\mathbb{F}_2^k)^4$, denote by $R(V)$ its matrix rank across the cut $xx' \mid yy'$ and by $S(V)$ its matrix rank across the cut $xy \mid x'y'$. Deleting zero rows and columns gives $R(C_X) = \operatorname{rank}(X)$, while the invertible diagonal gives $S(C_X) = N^2$. For any exact finite real decomposition $C_X = \sum_{i=1}^s V_i$ into nonzero summands (allowing arbitrary real interference and cancellation), set $R_i := R(V_i)$, $S_i := S(V_i)$, and define the Crofton cost
+\[
+  A_{\mathrm{sum}} := \sum_{i=1}^s \sqrt{R_i S_i}.
+\]
+The target benchmark $2^{2759k/2500}$ strictly exceeds $2^{(3 + \sqrt{2})k/4}$ because $(4 \cdot 2759 - 3 \cdot 2500)^2 = 3536^2 = 12{,}503{,}296 > 12{,}500{,}000 = 2 \cdot 2500^2$. As emphasized in the planar spectral-price framework of \cite{shiroshita2026effective} (building on Euclidean tensor geometry for the four-corner tensor $C_X$), lower bounds on $A_{\mathrm{sum}}$ at finite $k$ concern exact finite real decompositions of $C_X$ and do not by themselves imply unrestricted asymptotic lower bounds on the sign-preserving planar spectral price $\sigma_2(H_k)$ (nor on the inner-product, Kronecker-power, or threshold-circuit complexity measures studied in \cite{tomar2026lower}).
+
+We first assemble the self-contained compression, tail-envelope, and selection primitives.
+
+\begin{lemma}[Opposite-cut compression packing and uncapped chord minimization]
+\label{lem:crofton-packing-copies}
+Let $X$ strictly sign $H_k$, and let $C_X = \sum_{i=1}^s V_i$ be any exact finite real decomposition with nonzero summands, $R_i = R(V_i)$, and $S_i = S(V_i)$.
+\begin{enumerate}
+  \item For any integers $1 \le g, p \le N$ and any $g$ pairwise-disjoint row groups $G_1, \dots, G_g \subseteq \mathbb{F}_2^k$ (possibly empty), define
+  \[
+    f_p(G) := \min_{C \subseteq \mathbb{F}_2^k}\bigl(N - |C| + p\operatorname{rank} X[G, C]\bigr),
+    \qquad
+    L(d) := \sum_{i=1}^s \min(S_i, d R_i).
+  \]
+  Then $L(g p) \ge \sum_{j=1}^g f_p(G_j)$.
+  \item Let $M := \sum_{i=1}^s R_i \ge \operatorname{rank}(X) \ge J$ for a certified rank lower bound $J$, form $M$ numerical copies consisting of $R_i$ copies of $S_i / R_i$ sorted in nonincreasing order $z_1 \ge z_2 \ge \cdots \ge z_M$ (padded by $z_t = 0$ for $t > M$), and put $B_j^* := \sum_{t > j} z_t$ ($j \ge 0$). Then $B_0^* \ge N^2$, $B_j^* \ge L(d) - j d$ for every $d \ge 0$ and every $j \ge 0$, and for every nonnegative nonincreasing convex sequence $B_0 \ge B_1 \ge \cdots \ge B_J = 0$ satisfying $B_j \le B_j^*$ for $0 \le j \le J$ (extended by $B_j = 0$ for $j > J$),
+  \begin{equation}
+    A_{\mathrm{sum}} = \sum_{t \ge 1} \sqrt{z_t} \ge \sum_{j=1}^J \sqrt{B_{j-1} - B_j}
+    \label{eq:uncapped-crofton}
+  \end{equation}
+  holds unconditionally for every finite $s \ge 1$ and $M \ge J$. Moreover, if the decomposition has at most $s$ summands and $B$ is linearly interpolated between its convex-hull knots, then
+  \begin{equation}
+    A_{\mathrm{sum}} \ge \min_{0 = i_0 \le i_1 \le \cdots \le i_s = J} \sum_{r=1}^s \sqrt{(i_r - i_{r-1})(B_{i_{r-1}} - B_{i_r})},
+    \label{eq:s-step-chords}
+  \end{equation}
+  where the minimum ranges only over the knots of the lower convex polygon $B$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For item~(1), compress $C_X$ in the $xy \mid x'y'$ cut by sending the $j$-th coordinate of a $g$-dimensional input to $\sum_{x \in G_j} e_x$ on the $x'$ leg and sending $e_y$ on the $y$ output leg to a vector $v_y \in \mathbb{R}^p$. The compressed matrix has entry $\mathbf{1}_{[x \in G_j]} X_{xy} v_y(u)$ at row $(x, u)$ and column $(j, y)$, separating into $g$ disjoint row blocks whose $j$-th block has columns $X[G_j, y] \otimes v_y$. Under this compression, each summand $V_i$ has compressed rank at most $S_i$, and writing $V_i$ as a sum of $R_i$ Kronecker products in the $xx' \mid yy'$ cut gives compressed rank at most $g p R_i$; hence the total compressed rank is at most $L(gp)$.
+
+For any fixed group $G$, we claim $f_p(G)$ equals the maximum total cardinality of $p$ pairwise-disjoint linearly independent subsets of columns of $X[G, :]$. Any packing puts at most $\operatorname{rank} X[G, C]$ columns per list inside $C$ and at most $N - |C|$ outside, proving the upper bound. Conversely, starting from a maximum packing, build a directed graph from all unused column labels by adding an edge from a label outside a list to each member of that list it can replace without destroying linear independence; call a label terminal if it can be added directly to some list not containing it. A shortest path to a terminal would augment the packing by simultaneously replacing each displaced member by its predecessor (preserving every list's span by triangularity of the shortest-path replacement coefficients) and inserting the terminal, a contradiction. Letting $C$ be the set of labels reachable from the unused labels, every label outside $C$ is packed, while within each list its reachable members span all columns in $C$ (otherwise an unspanned column would be terminal), proving equality. Assigning $v_y$ to the coordinate vector of the list containing $y$ realizes a nonzero minor of size $f_p(G_j)$ in block $j$; the product of these $g$ minor polynomials in the shared variables $\{v_y\}$ is a nonzero real polynomial, hence nonvanishing at some real choice $\{v_y\}$, proving $L(gp) \ge \sum_{j=1}^g f_p(G_j)$.
+
+For item~(2), subadditivity of $R$ and $S$ gives $M \ge \operatorname{rank}(X) \ge J$ and $B_0^* = \sum_i S_i \ge N^2$, while $\sum_{t \ge 1} \min(z_t, d) = L(d)$ gives $B_j^* + j d \ge L(d)$. Because $z_t \ge 0$, $B_j^* \ge 0 = B_j$ holds automatically for all $j > J$. Putting $b_j := B_{j-1} - B_j$ (nonincreasing by convexity of $B$), splitting at where a sorted list crosses $t > 0$ gives
+\[
+  \sum_{a \ge 1} \min(z_a, t) = \min_{l \ge 0}(l t + B_l^*) \ge \min_{l \ge 0}(l t + B_l) = \sum_{j=1}^J \min(b_j, t).
+\]
+Integrating both sides against $\frac{1}{4} t^{-3/2}\,dt$ on $(0, \infty)$ using $\frac{1}{4}\int_0^\infty \min(x, t) t^{-3/2}\,dt = \sqrt{x}$ yields \eqref{eq:uncapped-crofton}. For at most $s$ summands, let $0 = r_0 \le r_1 \le \cdots \le r_s = M$ be the cumulative rank endpoints (padded at $M$ if fewer than $s$ summands exist) and define the clamped endpoints $i_m := \min(r_m, J)$ ($0 = i_0 \le i_1 \le \cdots \le i_s = J$). Because all $R_m$ numerical copies of summand $m$ equal $S_m / R_m$, the piecewise-linear extension of $B^*$ is affine on each summand interval $[r_{m-1}, r_m]$, and hence also on the clamped subinterval $[r_{m-1}, J]$ straddling $J$; since $B_{i_m} \le B^*_{i_m}$ at every endpoint (with $B_J = 0 \le B^*_J$), the chord polygon $\widehat{B}$ linearly interpolating $B$ across each $[i_{m-1}, i_m]$ remains nonincreasing, convex (by convexity of $B$), and $\le B^*$ at every integer $0 \le j \le J$. Applying \eqref{eq:uncapped-crofton} to $\widehat{B}$ yields $A_{\mathrm{sum}} \ge \sum_{m=1}^s \sqrt{(i_m - i_{m-1})(B_{i_{m-1}} - B_{i_m})}$. Allowing real intermediate endpoints and moving any coincident block of off-knot endpoints within a single affine piece of $B$ changes only the two adjacent terms, each a geometric mean $\sqrt{u v}$ of nonnegative affine functions and hence concave by Cauchy--Schwarz; therefore an extreme position (hitting a knot or merging with a neighbor) does no worse. Inductively, the minimum is attained on knots of $B$, proving \eqref{eq:s-step-chords}.
+\end{proof}
+
+To bound $f_p(G)$ from below during greedy row selection, we collect four elementary analytical ingredients: the rectangle predictor inequality, row-extension submodularity, projected column frames, and iterated Gaussian masks with hyperplane-region rank floors.
+
+\begin{lemma}[Rectangle predictor, row extension, Gaussian masks, and hyperplane regions]
+\label{lem:crofton-primitives}
+Let $X$ strictly sign $H_k$ ($N = 2^k$).
+\begin{enumerate}
+  \item \emph{(Basic rectangle predictor.)} On any $\ell$ distinct rows and $b$ distinct columns ($A_0 := \ell b$), any real rank-$\le t$ predictor ($t \ge 1$) with at most $E$ wrong, zero, or numerical-disagreement entries satisfies $A_0 \le 2 t E + t \sqrt{N A_0}$.
+  \item \emph{(Single-step and iterated Gaussian masks.)} For every prediction dimension $d \ge 1$, the rectangle predictor bound improves in one Gaussian-mask step to
+  \begin{equation}
+    A_0\!\left(1 - \frac{1}{2d}\right) \le \frac{13}{10} d E + \frac{3}{2} d \sqrt{N A_0},
+    \label{eq:single-gaussian-mask}
+  \end{equation}
+  yielding in particular the rank-$2$ Gaussian mask $(K, L) = (17334/10000,\, 2)$ (since $\frac{13}{10}\cdot\frac{4}{3} = \frac{26}{15} \le \frac{17334}{10000}$ and $\frac{3}{2}\cdot\frac{4}{3} = 2$) valid for all $d \ge 2$. More generally, suppose $A_0 \le K d E + L d \sqrt{N A_0}$ holds at every prediction dimension $d \ge t_0 \ge 2$ ($K > 0$, $L \ge 1$). For any weight $\eta \in (0, 1)$, if $U_0$ is an upper bound on
+  \[
+    (1 - \eta)(x^2 + x) + \eta K\!\left(1 - \frac{226}{355}\sum_{i=0}^{8}\frac{\binom{2i}{i} x^{4i+2}}{4^i(2i+1)}\right)
+    \qquad (x \in [0, 1]),
+  \]
+  then $A_0 \le K_{\mathrm{new}} d E + L_{\mathrm{new}} d \sqrt{N A_0}$ holds for all $d \ge t_0$ with
+  \[
+    K_{\mathrm{new}} = \frac{U_0}{1 - \eta/t_0},
+    \qquad
+    L_{\mathrm{new}} = \frac{1 - \eta + 2\eta L}{1 - \eta/t_0}.
+  \]
+  \item \emph{(Row extension, missing rank, and projected frame.)} For a nonempty row set $G$ with $f_{\mathrm{act}} := f_p(G) < N$, write $r(C) := \operatorname{rank} X[G, C]$ and $F_b(C) := N - |C| + b\, r(C)$. Let $C_0$ be the unique smallest minimizer of $F_p$, with $h_{\mathrm{act}} := r(C_0) \ge 1$, $q_{\mathrm{act}} := (N - f_{\mathrm{act}})/h_{\mathrm{act}}$, and $P_{\mathrm{act}} := p + q_{\mathrm{act}} = |C_0|/h_{\mathrm{act}}$. Let $C_* \subseteq C_0$ be the largest minimizer of $F_{P_{\mathrm{act}}}$ inside $C_0$, with $t := r(C_*) \ge 1$ and $|C_*| \ge P_{\mathrm{act}} t$. For any unused row $x$, let $C_x, h_x, g_x$ denote the new smallest minimizer, new rank, and gain $f_p(G \cup \{x\}) - f_{\mathrm{act}}$; then $C_x \subseteq C_0$, $0 \le g_x \le p$, and if $g_x < p$ (nonfull gain) then $a_x := t - r(C_* \cap C_x)$ and $D_x := |C_* \setminus C_x|$ satisfy
+  \begin{equation}
+    P_{\mathrm{act}} a_x \le D_x \le p a_x + g_x,
+    \qquad
+    g_x \ge a_x q_{\mathrm{act}},
+    \qquad
+    h_x \le h_{\mathrm{act}} - a_x.
+    \label{eq:missing-rank}
+  \end{equation}
+  Moreover, for every $0 < \lambda < P_{\mathrm{act}}$, the columns of $X[G, C_*]$ can be represented by unit vectors $\{v_y\}_{y \in C_*} \subset \mathbb{R}^t$ satisfying $\sum_{y \in C_*} v_y v_y^{\mathsf T} \succeq \lambda I_t$; for every nonfull row $x$ with $a_x < t$, projecting the row combination on $C_* \cap C_x$ gives a unit vector $u_x \in \mathbb{R}^t$ and orthogonal-complement projection $Q_x$ of rank $a_x$ such that $K_{xy} := \langle u_x, v_y\rangle (1 - \langle Q_x v_y, v_y\rangle)$ satisfies
+  \begin{equation}
+    \lambda \le \sum_{y \in C_*} H_k(x, y) K_{xy} + 2(D_x - a_x \lambda).
+    \label{eq:projected-frame}
+  \end{equation}
+  \item \emph{(Hyperplane-region counting.)} On $l$ affinely independent binary row labels in $\mathbb{F}_2^k$, column sign patterns modulo global sign are uniform across $2^{l-1}$ classes, while any column set of real rank at most $t'$ realizes at most $B(l, t') := \sum_{i=0}^{t'-1}\binom{l-1}{i}$ strict sign patterns modulo global sign, hence has cardinality at most $N B(l, t')/2^{l-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For item~(1), if $\ell \le t$ or $A_0 = 0$ the bound is trivial. Otherwise perturb a rank-$t$ factorization preserving all strictly correct signs and avoiding zero column factors, and apply row-isotropic normalization (Lemma~\ref{lem:radial-isotropy}) on the $\ell$ rows to obtain unit inner products $G_{ij}$ with $\sum G_{ij}^2 = A_0/t$ and $\sum H_k(i, j) G_{ij} \le \sqrt{N A_0}$. Since $G_{ij}^2 \le H_k(i, j) G_{ij} + 2\mathbf{1}_{\text{error}}$, summing yields $A_0/t \le \sqrt{N A_0} + 2E$, proving item~(1).
+
+For item~(2), if $\ell \le d$ then $L_{\mathrm{new}} \ge 1$ (and $\frac{3}{2} d \sqrt{N A_0} \ge A_0$ in \eqref{eq:single-gaussian-mask}) suffices immediately. Otherwise, using the row-isotropic normalized predictor magnitudes $x = |G_{ij}|$ and error set $\mathcal{E}$ (of size $E$), item~(1)'s proof gives $A_0 \le d\sqrt{N A_0} + d\sum_{\mathcal{E}}(x^2 + x)$. Draw a standard Gaussian vector $g$ in the tensor-square space and assign signs $\operatorname{sgn}\langle g, u_i^{\otimes 2}\rangle$ and $\operatorname{sgn}\langle g, v_j^{\otimes 2}\rangle$. By rotational invariance (Grothendieck's $\arcsin$ identity; cf.~\cite{shiroshita2026approximate}), the expected sign product on cell $(i, j)$ is $Z(x) = \frac{2}{\pi}\arcsin(x^2) \in [0, x^2]$. Using \eqref{eq:machin-enclosure} ($\frac{2}{\pi} > \frac{226}{355} > \frac{7}{11}$) and termwise integration of $(1 - y^2)^{-1/2} = \sum_{i=0}^\infty \binom{2i}{i} 4^{-i} y^{2i}$ gives both $\arcsin(y) \ge y + y^3/6$ and $Z(x) \ge \frac{226}{355}\sum_{i=0}^8 \frac{\binom{2i}{i} x^{4i+2}}{4^i(2i+1)}$ on $[0, 1]$. The opposite-sign set $Q$ is a disjoint union of two rectangles $Q_1 \sqcup Q_2$, and summing $1 - Z(x_{ij}) \ge 1 - x_{ij}^2$ over all $A_0$ cells via row isotropy $\sum x_{ij}^2 = A_0 / d$ gives $A_0(1 - 1/d) \le 2\mathbb{E}|Q| \le A_0$ for every $d \ge 1$. Applying the induction hypothesis at rank $d$ to $Q_1$ and $Q_2$, taking expectations, doubling, and using $\sqrt{|Q_1|} + \sqrt{|Q_2|} \le \sqrt{2|Q|}$ and Jensen's inequality yields $A_0(1 - 1/d) \le K d\sum_{\mathcal{E}}(1 - Z(x)) + 2 L d\sqrt{N A_0}$. Taking the convex combination $(1 - \eta)$ times the unmasked bound plus $\eta$ times the opposite-sign bound gives the general iteration via $1 - \eta/d \ge 1 - \eta/t_0$ for $d \ge t_0 \ge 2$. In particular, starting from $(K, L) = (2, 1)$ (item~(1), valid for all $d \ge 1$) with $\eta = 1/2$ yields
+\[
+  A_0\!\left(1 - \frac{1}{2d}\right)
+  \le \frac{d}{2}\sum_{\mathcal{E}}\bigl(x^2 + x + 2(1 - Z(x))\bigr) + \frac{3}{2} d\sqrt{N A_0}.
+\]
+Using $\frac{2}{\pi} > \frac{7}{11}$ and $\arcsin(x^2) \ge x^2 + x^6/6$ bounds the summand above by the concave polynomial $p(x) := 2 + x - \frac{3}{11}x^2 - \frac{7}{33}x^6$ on $[0, 1]$. Its derivative at $x = 4/5$ is $p'(4/5) = 5039/34375 > 0$, so by concavity $p(x) \le p(4/5) + p'(4/5)(1 - 4/5) = 268039/103125 < 13/5$ on $[0, 1]$, proving \eqref{eq:single-gaussian-mask} for all $d \ge 1$. Dividing \eqref{eq:single-gaussian-mask} by $1 - 1/(2d) \ge 3/4$ for $d \ge 2$ yields the rank-$2$ mask $(K, L) = (17334/10000,\, 2)$.
+
+For item~(3), submodularity of matrix rank closes minimizers of $F_b$ under unions and intersections, ensuring unique smallest and largest minimizers and $C_x \subseteq C_0$ (as intersecting $C_x$ with $C_0$ cannot increase cost). Comparing $C_* \cap C_x$ with $C_*$ at penalty $P_{\mathrm{act}}$ gives $D_x \ge P_{\mathrm{act}} a_x$; comparing $C_* \cup C_x$ with $C_x$ at penalty $p$ gives $D_x \le p a_x + g_x$, and $D_x \le |C_0 \setminus C_x| = p(h_{\mathrm{act}} - h_x) + g_x$ with $g_x < p$ yields \eqref{eq:missing-rank} by integrality. For the frame, every subspace of codimension $a$ in $\mathbb{R}^t$ misses at least $P_{\mathrm{act}} a$ columns of $C_*$ by optimality of $C_*$, so minimizing $\sum_{y \in C_*} \ln(b_y^{\mathsf T} M b_y) - \lambda\ln\det M$ over $M \succeq I_t$ has compact sublevels for $\lambda < P_{\mathrm{act}}$ and its minimizer produces unit vectors $v_y = M^{1/2} b_y / \|M^{1/2} b_y\|_2$ satisfying $\sum_{y \in C_*} v_y v_y^{\mathsf T} \succeq \lambda I_t$. For $a_x < t$, transforming the linear relation on $C_* \cap C_x$ inversely, projecting onto the retained span, and normalizing gives a unit vector $u_x$ preserving retained signs. On $C_* \cap C_x$, $z_{xy} := \langle Q_x v_y, v_y\rangle = 0$ and $s_{xy}^2 \le H_k(x, y) K_{xy}$ ($s_{xy} := \langle u_x, v_y\rangle$); on $C_* \setminus C_x$, orthogonality gives $s_{xy}^2 \le 1 - z_{xy}$ and $|K_{xy}| \le 1 - z_{xy}$, while $\sum_{y \in C_* \setminus C_x} z_{xy} = \operatorname{tr}(Q_x \sum_{y \in C_*} v_y v_y^{\mathsf T}) \ge a_x \lambda$. Summing $s_{xy}^2$ over $C_*$ gives $\lambda \le \sum_{y \in C_*} s_{xy}^2 \le \sum_{y \in C_*} H_k(x, y) K_{xy} + 2(D_x - a_x \lambda)$, proving \eqref{eq:projected-frame}.
+
+For item~(4), dividing by the first row sign uses linear independence of the $l - 1$ row differences in $\mathbb{F}_2^k$ to establish uniformity over $2^{l-1}$ sign classes, while strict sign patterns of a rank-$\le t'$ matrix correspond to chambers of $l$ central hyperplanes in $\mathbb{R}^{t'}$, of which there are at most $2 B(l, t')$ (equivalently $B(l, t')$ antipodal pairs) by Pascal induction.
+\end{proof}
+
+We now prove two strengthened Crofton group-selection propositions: Proposition~\ref{prop:thm3a} (an unsplit masked ordinary selection rule with effective $\sqrt{\min(N, hP)/N}$ charges and exact Pareto-frontier monotonicity) and Proposition~\ref{prop:gen-thm3b} (unequal-dimension and equal-dimension uniform group bounds across rank floors $t_0 \in \{3, 7, 10, 11, 12, 14\}$).
+
+\begin{proposition}[Unsplit masked ordinary rule, effective charges, and Pareto pruning]
+\label{prop:thm3a}
+Let $G$ be a row group selected greedily up to length $m \le N$ at column budget $p$, enforcing affine independence on its first $v$ rows (reserving at most $2^{v-2}$ labels from the unused pool before each constrained step). At step $j \ge 1$ with $f_{\mathrm{act}} = f_p(G) < N$, $h_{\mathrm{act}} = r(C_0) \ge 1$, $q_{\mathrm{act}} = (N - f_{\mathrm{act}})/h_{\mathrm{act}}$, and $P_{\mathrm{act}} = p + q_{\mathrm{act}} = |C_0|/h_{\mathrm{act}}$, put $l := \min(j, v)$ and let $t_j$ be the least integer $1 \le d \le j$ satisfying $j B(l, d) \ge d 2^{l-1}$ and $N B(l, d) > p d 2^{l-1}$ (or $j + 1$ if none exists). Suppose the eligible unreserved pool has size at least $q_{\mathrm{pool}} > 0$ and full gain $p$ is unavailable ($g_x < p$ and $h_x \le h_{\mathrm{act}}$ for every eligible row $x$).
+\begin{enumerate}
+  \item \emph{(Unsplit masked ordinary rule.)} Define $c_{\mathrm{eff}}^{\mathrm{real}}(h_{\mathrm{act}}, f_{\mathrm{act}}) := \sqrt{N \min(N, h_{\mathrm{act}} P_{\mathrm{act}})/q_{\mathrm{pool}}}$ and its integer ceiling $c_{\mathrm{eff}}(h_{\mathrm{act}}, f_{\mathrm{act}}) := \lceil c_{\mathrm{eff}}^{\mathrm{real}}(h_{\mathrm{act}}, f_{\mathrm{act}})\rceil$. Then either some eligible row achieves a rank drop $h_x \le h_{\mathrm{act}} - 1$ with $g_x \ge q_{\mathrm{act}}$ (hence $g_x \ge \lceil q_{\mathrm{act}}\rceil$), or else for every certified Gaussian mask $(K, L)$ valid at rank floor $t_j$ (Lemma~\ref{lem:crofton-primitives}(1)--(2), including the rank-$2$ single-step mask $(17334/10000, 2)$ at $t_j = 2$, $K t_j \ge 1$, $L \ge 1$), some eligible row satisfies $h_x \le h_{\mathrm{act}}$ and the unrounded predictor inequality $P_{\mathrm{act}} \le K g_x + L c_{\mathrm{eff}}^{\mathrm{real}}(h_{\mathrm{act}}, f_{\mathrm{act}})$, giving $g_x \ge \max\bigl(0, (P_{\mathrm{act}} - L c_{\mathrm{eff}}^{\mathrm{real}}(h_{\mathrm{act}}, f_{\mathrm{act}}))/K\bigr)$ and in particular $g_x \ge \max\bigl(0, \lceil(P_{\mathrm{act}} - L c_{\mathrm{eff}}(h_{\mathrm{act}}, f_{\mathrm{act}}))/K\rceil\bigr)$.
+  \item \emph{(Effective $\sqrt{\min(N, hP)/N}$ split charges.)} For any split percentage $s \in (0, 100)$, setting
+  \begin{align*}
+    c_0(h_{\mathrm{act}}, f_{\mathrm{act}}) &:= \left\lceil\sqrt{\frac{100 N \min(N, h_{\mathrm{act}} P_{\mathrm{act}})}{q_{\mathrm{pool}}\, s}}\right\rceil, \\
+    c_+(h_{\mathrm{act}}, f_{\mathrm{act}}) &:= \left\lceil\sqrt{\frac{100 N \min(N, h_{\mathrm{act}} P_{\mathrm{act}})}{q_{\mathrm{pool}}(100 - s)}}\right\rceil,
+  \end{align*}
+  preserves validity of both the $a_x = 0$ masked step (using $c_0$) and the positive-drop $1 \le a_x < t_j$ projected step (using $c_+$), yielding an eligible row with either $h_x \le h_{\mathrm{act}}$ and $g_x \ge \max(0, \lceil(P_{\mathrm{act}} - L c_0)/K\rceil)$ or $h_x \le h_{\mathrm{act}} - a_x$ ($1 \le a_x < t_j$) and $g_x \ge \lceil a_x q_{\mathrm{act}} + \max(0, P_{\mathrm{act}}/2 - (3 + a_x) c_+/4)\rceil$ (or $h_x \le h_{\mathrm{act}} - t_j$ with $g_x \ge \lceil t_j q_{\mathrm{act}}\rceil$ if some $a_x \ge t_j$).
+  \item \emph{(Actual-to-virtual freezing and Pareto-frontier monotonicity.)} In both the unsplit and split dynamic programs, tracking a lower value $f \le f_{\mathrm{act}}$ and an upper rank $h \ge h_{\mathrm{act}}$ ($t_j \le h \le j$, $p h \le f < N$) with virtual $|C_0|$-cap $h P = N - f + p h$ dominates every actual transition, and every virtual next value $f + \mathrm{gain}(h, f)$ is nondecreasing in $f$ and nonincreasing in $h$. Consequently, Pareto-frontier rank pruning is exact.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~(1), let $g := \max_x g_x$ over the eligible pool and let $d$ be the maximum gain on an eligible row with $h_x \le h_{\mathrm{act}} - 1$ (or $d = 0$ if none drops rank). If $d \ge q_{\mathrm{act}} > 0$, a rank-dropping row attains $g_x \ge \lceil q_{\mathrm{act}}\rceil$. Assume instead $d < q_{\mathrm{act}}$, and choose $C' \subseteq C_0$ minimizing $F_{p + d + 1/(2N)}$ within $C_0$, with $t' := r(C') \le h_{\mathrm{act}}$. Comparing $C'$ with $C_0$ and using integrality (since $(h_{\mathrm{act}} - t')/(2N) < 1$) gives $N - |C'| \le f_{\mathrm{act}} - p t' + d(h_{\mathrm{act}} - t')$. Substituting $N - f_{\mathrm{act}} = q_{\mathrm{act}} h_{\mathrm{act}}$ and $P_{\mathrm{act}} = p + q_{\mathrm{act}}$ yields
+\[
+  |C'| \ge (q_{\mathrm{act}} - d)(h_{\mathrm{act}} - t') + P_{\mathrm{act}} t' \ge P_{\mathrm{act}} t'.
+\]
+If $t' = 0$, then $|C'| \ge (q_{\mathrm{act}} - d) h_{\mathrm{act}} > 0$, contradicting strictness of $X$. Hence $t' \ge 1$. Moreover, $P_{\mathrm{act}} > p$ (as $f_{\mathrm{act}} < N$) and $P_{\mathrm{act}} \ge N/j$ (since $f_{\mathrm{act}} \le p j$ and $h_{\mathrm{act}} \le j$ when $p j \le N$, and $P_{\mathrm{act}} > p \ge N/j$ otherwise). Combining $|C'| \ge P_{\mathrm{act}} t'$ with Lemma~\ref{lem:crofton-primitives}(4) gives $j B(l, t') \ge t' 2^{l-1}$ and $N B(l, t') > p t' 2^{l-1}$, forcing $t' \ge t_j$ by minimality of $t_j$. For every eligible row $x$, comparing $C' \cap C_x$ with $C'$ and $C' \cup C_x$ with $C_x$ yields $|C' \setminus C_x| \le g_x$ (for drops, the missing rank in $C'$ vanishes because $d \ge g_x$; for non-drops, $|C_0 \setminus C_x| = g_x$). Extending the row combinations from $C_x$ to $C'$ defines a single rank-$\le t'$ predictor on the $\ell \times |C'|$ rectangle ($\ell \ge q_{\mathrm{pool}}$, area $A_0 = \ell |C'|$) with at most $\ell g$ numerical errors. Applying the certified mask $(K, L)$ at dimension $t' \ge t_j$ gives $\ell |C'| \le K t'(\ell g) + L t' \sqrt{N \ell |C'|}$. Since $|C'| \le |C_0| = \min(N, h_{\mathrm{act}} P_{\mathrm{act}})$, we have $\sqrt{N |C'|/\ell} \le c_{\mathrm{eff}}^{\mathrm{real}}(h_{\mathrm{act}}, f_{\mathrm{act}}) \le c_{\mathrm{eff}}(h_{\mathrm{act}}, f_{\mathrm{act}})$. Dividing by $\ell t'$ and using $|C'|/t' \ge P_{\mathrm{act}}$ yields the unrounded predictor inequality $P_{\mathrm{act}} \le K g + L c_{\mathrm{eff}}^{\mathrm{real}}$ and hence $g \ge \max(0, \lceil(P_{\mathrm{act}} - L c_{\mathrm{eff}})/K\rceil)$ by integrality of $g$, proving item~(1).
+
+For item~(2), take $C_* \subseteq C_0$ from Lemma~\ref{lem:crofton-primitives}(3), where $t = r(C_*) \ge t_j$ by the same hyperplane-region test and $|C_*| \le |C_0| = \min(N, h_{\mathrm{act}} P_{\mathrm{act}})$. On the $a_x = 0$ subpool (if its size $\ell_0 \ge q_{\mathrm{pool}} s/100$), extending row combinations from $C_x$ to $C_*$ and applying $(K, L)$ replaces $N/\sqrt{\ell_0}$ by $\sqrt{N |C_*|/\ell_0} \le c_0(h_{\mathrm{act}}, f_{\mathrm{act}})$. On the complementary positive-drop subpool $1 \le a_x < t_j \le t$ (of size $\ell_+ \ge q_{\mathrm{pool}}(100 - s)/100$, assuming no row has $a_x \ge t_j$), both column matrices $[v_y]_{y \in C_*}$ and $[v_y^{\otimes 3}]_{y \in C_*}$ have Frobenius norm exactly $\sqrt{|C_*|}$. Contracting $K_{xy} = \langle u_x, v_y\rangle - \langle u_x \otimes Q_x, v_y^{\otimes 3}\rangle$ against $H_k$ on the $\ell_+ \times |C_*|$ submatrix (operator norm at most $\sqrt{N}$) via Frobenius Cauchy--Schwarz bounds the mean signed sum of $K_{xy}$ over the subpool by
+\[
+  \frac{\sqrt{N}\sqrt{|C_*|}}{\ell_+}\Bigl(\sqrt{\ell_+} + \sqrt{\ell_+ \mathbb{E}[a_x]}\Bigr)
+  = \sqrt{\frac{N |C_*|}{\ell_+}}\bigl(1 + \sqrt{\mathbb{E}[a_x]}\bigr)
+  \le c_+(h_{\mathrm{act}}, f_{\mathrm{act}})\bigl(1 + \sqrt{\mathbb{E}[a_x]}\bigr).
+\]
+Averaging \eqref{eq:projected-frame}, substituting \eqref{eq:missing-rank}, letting $\lambda \uparrow P_{\mathrm{act}}$, and applying $\sqrt{\mathbb{E}[a_x]} \le (1 + \mathbb{E}[a_x])/2$ proves that some row in the subpool satisfies $h_x \le h_{\mathrm{act}} - a_x$ and $g_x \ge a_x q_{\mathrm{act}} + \max(0, P_{\mathrm{act}}/2 - (3 + a_x) c_+/4)$.
+
+For item~(3), passing from $(h_{\mathrm{act}}, f_{\mathrm{act}})$ to $(h, f)$ with $h \ge h_{\mathrm{act}}$ and $f \le f_{\mathrm{act}}$ enlarges $h P = N - f + p h \ge N - f_{\mathrm{act}} + p h_{\mathrm{act}} = |C_0|$, so freezing the charges at $(h, f)$ only increases them. With charges frozen, every unrounded gain formula has $q_{\mathrm{act}}$-slope at most $h_{\mathrm{act}}$ (slopes $0$ for full gain, $1/K \le t_j \le h_{\mathrm{act}}$ for $a = 0$, $a + 1/2 < h_{\mathrm{act}}$ for $1 \le a \le t_j - 1 \le h_{\mathrm{act}} - 1$, and $1$ or $t_j$ for direct drops) and is nonincreasing in $h_{\mathrm{act}}$, so virtual transitions dominate actual transitions. For the variable-charge virtual transitions themselves, increasing $h$ at fixed $f$ decreases $q$ and $P$ while increasing $h P$ (hence not decreasing $c_{\mathrm{eff}}, c_0, c_+$), so $f + \mathrm{gain}(h, f)$ is nonincreasing in $h$. Increasing $f$ by $1$ at fixed $h$ decreases $z = N - f$ and $h P$ by $1$ (so $\Delta c \le 0$); full gain increases $f + p$ by $1$, direct drops decrease unrounded gain by $a/h \le 1$, masked zero-drop decreases $(P - L c)/K$ by at most $1/(K h) \le 1/(K t_j) \le 1$, and split positive drops $1 \le a \le t_j - 1 \le h - 1$ decrease unrounded gain by at most $(a + 1/2)/h < 1$. Hence the ceiling gain drops by at most $1$, so $f + \mathrm{gain}(h, f)$ is nondecreasing in $f$, certifying exact Pareto-frontier pruning.
+\end{proof}
+
+\begin{proposition}[Uniform group bounds across rank floors $t_0 \in \{3, 7, 10, 11, 12, 14\}$]
+\label{prop:gen-thm3b}
+Let $N = 2^k$, $J_0 := \lfloor\sqrt{N}\rfloor + 1$, and for any column budget $p \ge 1$ define the prefix integers $m_0 := \lceil N/p \rceil$, $u := 1 + \lceil\log_2 m_0\rceil$, and $v_0 := \min\{j \ge u : 2^{j-1} \ge m_0 j\}$.
+\begin{enumerate}
+  \item \emph{(Unequal-dimension high-rank group bound.)} Let $(t_0, a_{\mathrm{num}}, r_{\mathrm{num}})$ be any of the seven exact triples listed in Table~\ref{tab:gen-thm3b}. Let $m \ge 64$, $g := \lfloor N/m \rfloor$, and $p := \lfloor a_{\mathrm{num}} N / (100 m) \rfloor$, with actual ratio $\alpha := p m / N \le a_{\mathrm{num}}/100$, and put $v := \min\{j \ge t_0 : p 2^{j-1} \ge N B(j, t_0 - 1)\}$. Assume
+  \[
+    \begin{gathered}
+      9 p(v - 1) \le 4 N,\quad v \le m,\quad 2^{v-1} \le N, \\
+      2 p(u - 1) \le N,\quad 4 p(v_0 - 1) \le 3 N,\quad
+      v_0 \le \lfloor N/p \rfloor,\quad v \ge v_0,
+    \end{gathered}
+  \]
+  and $(1000 a_{\mathrm{num}} - 1)/100000 \le \alpha \le a_{\mathrm{num}}/100$. From any unused row pool leaving at least $q_{\mathrm{pool}} > 0$ eligible rows after reserving at most $2^{v-2}$ labels at each constrained step (with common upper charge $c \ge N/\sqrt{q_{\mathrm{pool}}}$), there exists a selectable group $G$ of $m$ rows satisfying
+  \[
+    f_p(G) \ge \frac{r_{\mathrm{num}}}{10000}\, N - 2 m c.
+  \]
+  \item \emph{(Unequal-dimension compression line.)} Under the hypotheses of item~(1), greedily selecting $g$ disjoint groups of size $m$ with reserve $T_0 := 2^{v-2}$ yields
+  \begin{equation}
+    L(g p) \ge \left\lfloor\frac{r_{\mathrm{num}}\, g N}{10000}\right\rfloor - \left\lceil\frac{N(T_0 + 2m)}{m}\right\rceil - 2N(2J_0 + 1).
+    \label{eq:gen-3b-line}
+  \end{equation}
+  \item \emph{(Equal-dimension lower-rank uniform lines at $t_0 \in \{3, 7\}$.)} Set $p := \lfloor N/m\rfloor$ (so $p m \le N$) and assume $m_0 \ge 2$, $2 p(u - 1) \le N$, and $4 p(v_0 - 1) \le 3 N$.
+  \begin{enumerate}
+    \item \emph{(Rank floor $t_0 = 3$, rate $913/1000$.)} If $m \ge 32$, $3 p(v_0 - 1) \le N$, $v_0 \le m$, and $2^{v_0 - 1} \le N$, then setting $T_0 := 2^{v_0 - 2}$ yields a group bound $f_p(G) \ge \frac{913}{1000} p m - \frac{3}{4} m c$ and compression line
+    \[
+      L(p^2) \ge \left\lfloor\frac{913}{1000}\, m p^2\right\rfloor - \left\lceil\frac{N(T_0 + 2m)}{m}\right\rceil - \left(\left\lceil\frac{3 N J_0}{2}\right\rceil + 2 N\right).
+    \]
+    \item \emph{(Rank floor $t_0 = 7$, rate $948/1000$.)} Putting $v := \min\{j \ge 7 : p 2^{j-1} \ge N B(j, 6)\}$, if $m \ge 64$, $9 p(v - 1) \le 4 N$, $v_0 \le v \le m$, and $2^{v - 1} \le N$, then setting $T_0 := 2^{v - 2}$ yields a group bound $f_p(G) \ge \frac{948}{1000} p m - \frac{19}{20} m c$ and compression line
+    \[
+      L(p^2) \ge \left\lfloor\frac{948}{1000}\, m p^2\right\rfloor - \left\lceil\frac{N(T_0 + 2m)}{m}\right\rceil - \left\lceil\frac{19 N(2 J_0 + 1)}{20}\right\rceil.
+    \]
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\caption{Certified two-step Gaussian mask constants $(K_2, L_2)$ (rates $(51/100, 65/100)$, Machin constant $226/355$) and exact rational configurations $(t_0, a_{\mathrm{num}}, r_{\mathrm{num}})$ for Proposition~\ref{prop:gen-thm3b}(1)--(2).}
+\label{tab:gen-thm3b}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rank floor $t_0$ & Ratio cap $a_{\mathrm{num}}/100$ & Certified $K_2$ & Certified $L_2$ & Group rate $r_{\mathrm{num}}/10000$ \\
+\midrule
+$10$ & $104/100$ & $10766/10000$ & $25867/10000$ & $9720/10000$ \\
+$11$ & $104/100$ & $10666/10000$ & $25599/10000$ & $9736/10000$ \\
+$11$ & $105/100$ & $10666/10000$ & $25599/10000$ & $9778/10000$ \\
+$12$ & $104/100$ & $10584/10000$ & $25377/10000$ & $9739/10000$ \\
+$12$ & $106/100$ & $10584/10000$ & $25377/10000$ & $9825/10000$ \\
+$14$ & $106/100$ & $10458/10000$ & $25035/10000$ & $9837/10000$ \\
+$14$ & $108/100$ & $10458/10000$ & $25035/10000$ & $9898/10000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We first establish the shared large-charge fallback bound used in both item~(1) and item~(3): for any $m'$ satisfying $p m' \le N$, $m_0 \ge 2$, $2 p(u - 1) \le N$, $4 p(v_0 - 1) \le 3 N$, and affine independence enforced on a prefix of length $v \ge v_0$ (with common eligible-pool charge $c \ge N/\sqrt{q_{\mathrm{pool}}}$), there exists a selectable group $G'$ of $m'$ rows satisfying
+\begin{equation}
+  f_p(G') \ge \frac{8834}{10000}\, p m' - \frac{1}{2} m' c.
+  \label{eq:rank3-fallback}
+\end{equation}
+To prove \eqref{eq:rank3-fallback}, consider any unsaturated state after $j \ge 1$ selected rows ($f_{\mathrm{act}} < N$, $h_{\mathrm{act}} = r(C_0)$, $q_{\mathrm{act}} = (N - f_{\mathrm{act}})/h_{\mathrm{act}}$, $P_{\mathrm{act}} = p + q_{\mathrm{act}}$, and $C_* \subseteq C_0$ the largest minimizer of $F_{P_{\mathrm{act}}}$ with $t = r(C_*) \ge 1$ and $|C_*| \ge P_{\mathrm{act}} t > p t$). By Lemma~\ref{lem:crofton-primitives}(4), once $j \ge u$ any rank-$1$ column set has size at most $N/2^{u-1} \le N/m_0 \le p < P_{\mathrm{act}}$, forcing $t \ge 2$; once $j \ge v_0$ any rank-$\le 2$ column set has size at most $N v_0 / 2^{v_0 - 1} \le N/m_0 \le p < 2 P_{\mathrm{act}}$, forcing $t \ge 3$. Moreover, $f_{\mathrm{act}} \le p j$ and $h_{\mathrm{act}} \le j$ imply $q_{\mathrm{act}} \ge N/j - p$, so for $1 \le j < u$ we have $q_{\mathrm{act}} \ge N/(u - 1) - p \ge p$, hence $t q_{\mathrm{act}} \ge q_{\mathrm{act}} \ge P_{\mathrm{act}}/2$; for $u \le j < v_0$ we have $t \ge 2$ and $q_{\mathrm{act}} \ge N/(v_0 - 1) - p \ge p/3$, hence $t q_{\mathrm{act}} \ge 2 q_{\mathrm{act}} \ge P_{\mathrm{act}}/2$; and for $j \ge v_0$ we have $t \ge 3$, hence $t q_{\mathrm{act}} \ge 3 q_{\mathrm{act}} \ge \min(3, h_{\mathrm{act}}) q_{\mathrm{act}}$. Thus $t q_{\mathrm{act}} \ge \min(P_{\mathrm{act}}/2,\, \min(3, h_{\mathrm{act}}) q_{\mathrm{act}})$ holds at every unsaturated state.
+
+Take a full gain $p$ whenever available. Otherwise ($g_x < p$ for all eligible rows $x$), if some eligible row has $a_x = t$, \eqref{eq:missing-rank} gives $g_x \ge t q_{\mathrm{act}} \ge \min(P_{\mathrm{act}}/2,\, \min(3, h_{\mathrm{act}}) q_{\mathrm{act}})$. If instead $a_x < t$ for every eligible row, take the frame $\{v_y\}_{y \in C_*}$ ($\sum v_y v_y^{\mathsf T} \succeq \lambda I_t$, $0 < \lambda < P_{\mathrm{act}}$) and unit vectors $u_x$ from Lemma~\ref{lem:crofton-primitives}(3) with $s_{xy} := \langle u_x, v_y\rangle$. On $C_* \cap C_x$, $s_{xy}^2 \le H_k(x, y) s_{xy}$; on $C_* \setminus C_x$ (of cardinality $D_x$), orthogonality to the $a_x$-dimensional complement gives $\sum_{C_* \setminus C_x} s_{xy}^2 \le D_x - a_x \lambda$ and hence $\sum_{C_* \setminus C_x} |s_{xy}| \le \sqrt{D_x(D_x - a_x \lambda)}$ by Cauchy--Schwarz. Thus $\lambda \le \sum_{y \in C_*} s_{xy}^2 \le \sum_{y \in C_*} H_k(x, y) s_{xy} + (D_x - a_x \lambda) + \sqrt{D_x(D_x - a_x \lambda)}$. Averaging over the eligible pool (where $\mathbb{E}_x[\sum_{y \in C_*} H_k(x, y) s_{xy}] \le c$ by Frobenius Cauchy--Schwarz and $\|H_k\|_{\mathrm{op}} = \sqrt{N}$), substituting $D_x \le p a_x + g_x$ from \eqref{eq:missing-rank}, and letting $\lambda \uparrow P_{\mathrm{act}}$ produces an eligible row $x$ with $a := a_x$ and $y_0 := g_x - a q_{\mathrm{act}} \ge 0$ satisfying $P_{\mathrm{act}} - c \le y_0 + \sqrt{(a P_{\mathrm{act}} + y_0) y_0}$. Putting $z := (P_{\mathrm{act}} - c)_+$ yields $y_0 \ge z^2/(2z + a P_{\mathrm{act}})$ (immediate if $z \le y_0$, and by squaring $z - y_0 \le \sqrt{(a P_{\mathrm{act}} + y_0) y_0}$ if $z > y_0$; read $0/0$ as $0$). Since $\frac{d}{dz}\bigl(z^2/(2z + a P_{\mathrm{act}})\bigr) = \frac{2z(z + a P_{\mathrm{act}})}{(2z + a P_{\mathrm{act}})^2} \le \frac{1}{2}$ for $z > 0$, lowering $z$ from $P_{\mathrm{act}}$ by $c$ decreases this function by at most $c/2$, giving
+\begin{equation}
+  g_x \ge a q_{\mathrm{act}} + \frac{P_{\mathrm{act}}}{a + 2} - \frac{c}{2}.
+  \label{eq:unsplit-projected-row}
+\end{equation}
+Comparing $a q_{\mathrm{act}} + P_{\mathrm{act}}/(a + 2)$ across $q_{\mathrm{act}} = P_{\mathrm{act}}/6$ for $a \in \{0, 1, 2\}$ (and directly for $a \ge 3$) shows $a q_{\mathrm{act}} + P_{\mathrm{act}}/(a + 2) \ge \min(P_{\mathrm{act}}/2, 3 q_{\mathrm{act}})$. Hence in every nonfull step, some eligible row satisfies $h_x \le h_{\mathrm{act}}$ and $g_x \ge \bigl(\min(P_{\mathrm{act}}/2,\, \min(3, h_{\mathrm{act}}) q_{\mathrm{act}}) - c/2\bigr)_+$.
+
+Tracking the cumulative count $H$ of full gains as an upper rank, lowering capacity $N$ to $p m' \le N$, and dropping the $c/2$ term (which loses at most $(m' - H) c/2 \le \frac{1}{2} m' c$ because the unrounded next-value map is nondecreasing and $1$-Lipschitz in $F$ and nonincreasing in upper rank), moving full gains left decreases subsequent gains and minimizes the terminal value. In units of $p$, put $s_0 := (m' - H)/H$ and $y := (m' - F)/H$, starting at $y = s_0$ after the $H$ full gains. Each of the $m' - H$ nonfull steps updates $y$ to $\max\bigl\{(1 - \frac{1}{2H})(1 + y) - 1,\, (1 - \frac{\min(3, H)}{H}) y\bigr\}$. As $y$ decreases, the first branch precedes the second with at most one switch, and if $H < 3$ and the final deficiency is positive, no second-branch step occurred. Letting $j_1$ count first-branch steps and putting $z := j_1/H \in [0, s_0]$, applying $1 - x \le e^{-x}$ yields $1 + y \le (1 + s_0) e^{-z/2}$ after the first branch and then multiplies $y$ by at most $e^{-3(s_0 - z)}$ (with $H \ge 3$ whenever $s_0 - z > 0$), giving fractional deficiency
+\[
+  \frac{m' - F}{m'} \le e^{-3(s_0 - z)}\left(e^{-z/2} - \frac{1}{1 + s_0}\right)
+  \le \frac{5^5}{6^6}(1 + s_0)^5 e^{-3 s_0}.
+\]
+The second inequality maximizes over $z \in \mathbb{R}$ at $e^{z/2} = 5(1 + s_0)/6$, and the right-hand side peaks at $s_0 = 2/3$, where $\frac{5^5}{6^6}(5/3)^5 / \sum_{i=0}^{10} (2^i/i!) < 1166/10000$. Restoring the charge loss $\frac{1}{2} m' c$ proves \eqref{eq:rank3-fallback}.
+
+We now prove item~(1). Two iterations of Lemma~\ref{lem:crofton-primitives}(2) at weights $\eta \in \{51/100, 65/100\}$ certify the rational upper bounds $(K_2, L_2)$ in Table~\ref{tab:gen-thm3b} for each $t_0 \in \{10, 11, 12, 14\}$. Put $b := 1/K_2$.
+
+\emph{Case 1: $c \le p/4$.} Take full gains $p$ whenever available. Before the first nonfull step (after $H_0$ full gains), the unrounded predictor inequality of Proposition~\ref{prop:thm3a}(1) with $(K, L) = (2, 1)$ (since $c_{\mathrm{eff}}^{\mathrm{real}} \le N/\sqrt{q_{\mathrm{pool}}} \le c$) implies $N/H_0 - p \le q_{\mathrm{act}} \le p + c \le 5p/4$, so $H_0 \ge 4N/(9p) \ge v - 1$. Since $9$ does not divide $N = 2^k$, equality $9p(v - 1) = 4N$ is impossible, forcing $H_0 \ge v$. All $v$ affinely independent prefix rows are therefore placed before any nonfull step, and by Lemma~\ref{lem:crofton-primitives}(4) every column set of rank at most $t_0 - 1$ has size at most $N B(v, t_0 - 1)/2^{v-1} \le p < P_{\mathrm{act}} t$, maintaining rank floor $h_{\mathrm{act}} \ge t \ge t_0$ on every unsaturated state. The fraction of nonfull steps is at most $\varphi_{\mathrm{nf}} := 1 - \frac{4}{9}\frac{100}{a_{\mathrm{num}}}$.
+
+At each nonfull step (while $f_{\mathrm{act}} < N$, where $h_{\mathrm{act}} \ge t_0$), if some $a_x \ge t_0$ take the direct drop $h_x \le h_{\mathrm{act}} - t_0 \le h_{\mathrm{act}} - 1$ with $g_x \ge t_0 q_{\mathrm{act}}$; otherwise split the eligible pool into two halves (multiplying $c$ by $\sqrt{2}$). On the $a_x = 0$ half, the unrounded predictor inequality of Proposition~\ref{prop:thm3a}(1) with $(K_2, L_2)$ gives $h_x \le h_{\mathrm{act}}$ and $g_x \ge b P_{\mathrm{act}} - (L_2/K_2)\sqrt{2}\,c$. On the $1 \le a_x < t_0$ half, multiplying \eqref{eq:projected-frame} by $\gamma_{a_x} := (t_0 - a_x)/(t_0 - 1)$ and substituting $D_x \le p a_x + g_x$ from \eqref{eq:missing-rank} gives $\gamma_{a_x}\lambda \le \sum_{y \in C_*} H_k(x, y) \gamma_{a_x} K_{xy} + 2\gamma_{a_x}(D_x - a_x \lambda)$; because $0 < \gamma_{a_x} \le 1$ and $D_x - a_x \lambda \ge (P_{\mathrm{act}} - \lambda) a_x \ge 0$ (approaching $g_x - a_x q_{\mathrm{act}} \ge 0$ by \eqref{eq:missing-rank} as $\lambda \uparrow P_{\mathrm{act}}$), we have $\gamma_{a_x}(g_x - a_x q_{\mathrm{act}}) \le g_x - a_x q_{\mathrm{act}}$, justifying dropping $\gamma_{a_x}$ on $g_x - a_x q_{\mathrm{act}}$. Averaging over this half bounds the mean signed sum of $\gamma_{a_x} K_{xy}$ by $\sqrt{2}\,c(\sqrt{\mathbb{E}\gamma_{a_x}^2} + \sqrt{\mathbb{E} a_x \gamma_{a_x}^2}) \le (1 + r_g)\sqrt{2}\,c$ for a rational $r_g > \sqrt{\max_{1 \le a < t_0} \gamma_a^2 a}$, yielding in the limit $\lambda \uparrow P_{\mathrm{act}}$ a row with $h_x \le h_{\mathrm{act}} - a_x \le h_{\mathrm{act}} - 1$ and gain at least $a_x q_{\mathrm{act}} + \gamma_{a_x} P_{\mathrm{act}}/2 - \frac{1 + r_g}{2}\sqrt{2}\,c$. Setting the common per-step charge cap $\Delta_c := \max\bigl((L_2/K_2)\sqrt{2}\,c,\, \frac{1 + r_g}{2}\sqrt{2}\,c\bigr)$, exact rational squaring certifies both $2(L_2 \varphi_{\mathrm{nf}})^2 < 4 K_2^2$ and $2\bigl(\frac{1 + r_g}{2}\varphi_{\mathrm{nf}}\bigr)^2 < 4$ for all seven triples, so $\varphi_{\mathrm{nf}} m \Delta_c < 2 m c$.
+
+Relaxing every multi-rank drop $h_x \le h_{\mathrm{act}} - a_x$ ($a_x \ge 1$) to a unit upper-rank drop $h \mapsto h - 1$ and replacing $a_x q_{\mathrm{act}} + \gamma_{a_x} P_{\mathrm{act}}/2$ by its lower bound $p\,G((N - F)/(p h))$ where $G(y) := \min(t_0 y,\, (1 + 3y)/2)$, we separate the charge loss inductively before sorting. In unscaled units, while $f_{\mathrm{act}} < N$ every state after the initial $H_0 \ge v \ge t_0$ full gains obeys $h \ge h_{\mathrm{act}} \ge t_0$. For each move type (full, constant-rank, or drop), the zero-charge step map $\Phi_h(F) := \min(N, F + \mathrm{gain}_0(h, F))$ is nonincreasing in upper rank $h \ge t_0$, and since $b/h < 1$ and $G'(y)/h \in [3/(2h), t_0/h] \subseteq (0, 1]$, $\Phi_h$ is nondecreasing and $1$-Lipschitz in $F \le N$. Coupled with $\min(N, u - \Delta_c) \ge \min(N, u) - \Delta_c$, induction along the actual move sequence shows that after $j$ steps containing $n_j$ nonfull steps, the actual value satisfies $f_{\mathrm{act}, j} \ge F_{0, j} - n_j \Delta_c$ relative to the zero-charge virtual state $F_{0, j}$ along the same sequence (and if saturation $f_{\mathrm{act}, j} = N$ occurs early, the bound $f_p(G) = N \ge F_{0, m} - 2 m c$ is immediate). At step $m$, $n_m \le m - H_0 \le \varphi_{\mathrm{nf}} m$ gives $f_p(G) \ge F_{0, m} - 2 m c$. It remains to minimize $F_{0, m}$ in the zero-charge virtual game in units of $p$ with capacity $C := N/p = m/\alpha$, full-gain step $+1$ (rank $+1$), constant-rank step $B(y) = b(1 + y)$ (rank $0$), and drop step $G(y) = \min(t_0 y,\, (1 + 3y)/2)$ (rank $-1$) at $y = (C - F)/h$ ($h \ge t_0$). To verify that $G(y)$ bounds every weighted drop $g_a(y) := a y + \frac{t_0 - a}{2(t_0 - 1)}(1 + y)$ ($1 \le a \le t_0 - 1$) from below, note that at the switch point $y_* := 1/(2t_0 - 3)$ we have $1 + y_* = 2(t_0 - 1)/(2t_0 - 3)$, so $g_a(y_*) = \frac{a + (t_0 - a)}{2t_0 - 3} = \frac{t_0}{2t_0 - 3} = t_0 y_* = (1 + 3y_*)/2$ independently of $a$; meanwhile the slope $g_a'(y) = a + \frac{t_0 - a}{2(t_0 - 1)}$ lies in $[3/2, t_0]$ for every $1 \le a \le t_0 - 1$, proving $g_a(y) \ge G(y)$ for all $y \ge 0$. Moving full steps left lowers subsequent arguments, and moving $B$ before $G$ cannot increase the final value: if neither first step saturates, the new two-step gain $B(y) + G(y - B(y)/h)$ is at most the old gain $G(y) + B(y) - b(G(y) - y)/(h - 1)$ because $G$ has slopes at least $3/2$, $0 \le G(y) - y \le (1 + y)/2$, and $\frac{3}{2h} \ge \frac{1}{2(h - 1)}$; under saturation at $C = m/\alpha < m$, if $B$ saturates first ($B(y) \ge h y$) while $G(y) < h y$, then the old order gives $G(y) + B(y - (G(y) - y)/(h - 1)) = B(y) + y + (1 - b/(h - 1))(G(y) - y) \ge B(y) \ge h y$ since $b/(h - 1) < 1$ for $h \ge t_0 + 1$, so the old order also saturates.
+
+Thus the minimum final value is achieved by a sorted path of $H$ full gains, $s$ constant-rank steps at height $H$, and $H - h$ unit drops down to rank $h \ge t_0$. Put $u := s/H \ge 0$, $q' := h/H$, $M' := m/H = 2 + u - q'$, and $A_{\mathrm{exp}} := 2(t_0 - 1)$, and assume positive final deficiency $C - F > 0$. After the $H$ full gains, $1 + y = C/H = M'/\alpha$. Each of the $s$ constant-rank steps multiplies $1 + y$ by $1 - b/H \le e^{-b/H}$, leaving $1 + y_{\mathrm{mid}} \le (M'/\alpha) e^{-b u}$. Each drop from rank $l$ to $l - 1$ updates $y$ to $y_{\mathrm{new}} = \frac{l y - G(y)}{l - 1} = y - \frac{G(y) - y}{l - 1} \le y$, so $y$ is nonincreasing across the drop phase and crosses $y_* = 1/(2t_0 - 3)$ at most once: above $y_*$, $G(y) - y = (1 + y)/2$, so $1 + y_{\mathrm{new}} = \bigl(1 - \frac{1}{2(l - 1)}\bigr)(1 + y)$; at or below $y_*$, $G(y) - y = (t_0 - 1) y$, so $y_{\mathrm{new}} = \bigl(1 - \frac{t_0 - 1}{l - 1}\bigr) y$. Let $j \in \{h, \dots, H\}$ be the switch rank (taking $j = H$ or $j = h$ if one branch is empty) and set $t' := j/H \in [q', 1]$. Applying $1 - x \le e^{-x}$ together with the left-Riemann-sum harmonic bounds $\sum_{l = j + 1}^H \frac{1}{l - 1} \ge \int_j^H \frac{dx}{x} = \ln(H/j)$ and $\sum_{l = h + 1}^j \frac{1}{l - 1} \ge \ln(j/h)$ yields
+\[
+  \prod_{l = j + 1}^H \left(1 - \frac{1}{2(l - 1)}\right) \le (t')^{1/2},
+  \qquad
+  \prod_{l = h + 1}^j \left(1 - \frac{t_0 - 1}{l - 1}\right) \le \left(\frac{q'}{t'}\right)^{t_0 - 1},
+\]
+with empty products equal to $1$. Hence at the switch rank $y_j \le (M'/\alpha) e^{-b u} (t')^{1/2} - 1$, and multiplying by $(q'/t')^{t_0 - 1}$ and by $h/C = q'/(M'/\alpha)$ bounds the fractional deficiency by
+\[
+  \frac{C - F}{C}
+  \le (q')^{t_0}\left((t')^{-(t_0 - 3/2)} e^{-b u} - \frac{(t')^{-(t_0 - 1)}}{M'/\alpha}\right)
+  = (q')^{t_0} x^{A_{\mathrm{exp}} - 1}\left(e^{-b u} - \frac{x}{M'/\alpha}\right),
+\]
+where $x := (t')^{-1/2} > 0$. Maximizing $x^{A_{\mathrm{exp}} - 1}(e^{-b u} - \frac{x}{M'/\alpha})$ over all $x \ge 0$ at $x = \frac{A_{\mathrm{exp}} - 1}{A_{\mathrm{exp}}}(M'/\alpha) e^{-b u}$ gives
+\[
+  \frac{C - F}{C}
+  \le \frac{(A_{\mathrm{exp}} - 1)^{A_{\mathrm{exp}} - 1}}{A_{\mathrm{exp}}^{A_{\mathrm{exp}}}} (q')^{t_0} \left(\frac{M'}{\alpha}\right)^{A_{\mathrm{exp}} - 1} e^{-A_{\mathrm{exp}} b u}.
+\]
+Maximizing $(q')^{t_0}(2 + u - q')^{2t_0 - 3}$ over $q' \in [0, 2 + u]$ at $q_c(u) = t_0(2 + u)/(3t_0 - 3)$ leaves the $u$-dependence proportional to $(2 + u)^{3t_0 - 3} e^{-A_{\mathrm{exp}} b u}$, whose logarithmic derivative is
+\[
+  \frac{3t_0 - 3}{2 + u} - A_{\mathrm{exp}} b
+  \le \frac{3(t_0 - 1)}{2} - \frac{2(t_0 - 1)}{K_2}
+  = (t_0 - 1)\frac{3 K_2 - 4}{2 K_2} < 0
+\]
+for all $u \ge 0$, because $3 K_2 < 4$ across all four values of $t_0$ in Table~\ref{tab:gen-thm3b}. Hence the deficiency attains its global maximum strictly at $u = 0$, with no exponential series required, and exact rational arithmetic verifies
+\[
+  \frac{(A_{\mathrm{exp}} - 1)^{A_{\mathrm{exp}} - 1}}{A_{\mathrm{exp}}^{A_{\mathrm{exp}}}} \left(\frac{2 t_0}{3 t_0 - 3}\right)^{t_0} \left(\frac{2 - 2t_0/(3t_0 - 3)}{\alpha_{\mathrm{lb}}}\right)^{A_{\mathrm{exp}} - 1}
+  < 1 - \frac{r_{\mathrm{num}}}{10000}
+\]
+at $\alpha_{\mathrm{lb}} = (1000 a_{\mathrm{num}} - 1)/100000$ for all seven triples. This yields $f_p(G) \ge (r_{\mathrm{num}}/10000) N - 2 m c$.
+
+\emph{Case 2: $c > p/4$.} Restrict greedy selection to $m' := \lfloor N/p \rfloor \le m$ rows (valid since $\alpha \ge 1$ and $v_0 \le m'$), and pad arbitrarily to $m$ rows (which cannot decrease $f_p$). By \eqref{eq:rank3-fallback}, $f_p(G) \ge f_p(G') \ge (8834/10000) p m' - \frac{1}{2} m' c$. Since $N - p m' < p \le (a_{\mathrm{num}}/6400) N$ (as $m \ge 64$) and $c > p/4 \ge N/(4m)$ gives $\frac{3}{2} m c > \frac{3}{8} N$, we obtain
+\[
+  f_p(G) \ge \left(\frac{8834}{10000} - \frac{a_{\mathrm{num}}}{6400} + \frac{3}{8}\right) N - 2 m c > \frac{r_{\mathrm{num}}}{10000}\, N - 2 m c
+\]
+across all seven triples, completing item~(1).
+
+For item~(2), greedily select group $j$ while $\ell_j := N + 1 - T_0 - j m \ge m$, leaving remaining groups empty. The used count $q_0 := \max(0, \lfloor(N + 1 - T_0)/m\rfloor - 1)$ satisfies $(g - q_0) m \le T_0 + 2m$ (costing at most $\lceil N(T_0 + 2m)/m\rceil$ in group mass), and integrating the decreasing function $N/\sqrt{x}$ over the disjoint intervals $[\ell_j - m, \ell_j] \subset [0, N]$ gives $m \sum_{j=1}^{q_0} \lceil N/\sqrt{\ell_j}\rceil \le 2N\sqrt{N} + N \le N(2J_0 + 1)$. Applying Lemma~\ref{lem:crofton-packing-copies}(1) proves \eqref{eq:gen-3b-line}.
+
+For item~(3), set $p = \lfloor N/m\rfloor$ ($p m \le N$, $\alpha \le 1$) and $g = p$.
+\begin{itemize}
+  \item For~(3)(a) ($t_0 = 3$, rate $913/1000$): if $c > p/4$, then \eqref{eq:rank3-fallback} at $m' = m$ gives $f_p(G) \ge \frac{8834}{10000} p m + \frac{1}{4} m c - \frac{3}{4} m c > (\frac{8834}{10000} + \frac{1}{16}) p m - \frac{3}{4} m c > \frac{913}{1000} p m - \frac{3}{4} m c$. If $c \le p/4$, full gains continue until $H_0 \ge 4N/(9p) \ge 4m/9$, and $3 p(v_0 - 1) \le N$ forces $H_0 > v_0 - 1$, hence $H_0 \ge v_0$, keeping $t \ge 3$ and actual minimizing rank $\ge 3$ on all unsaturated states. At each nonfull step: if some $a_x \ge 3$ take $g_x \ge 3 q_{\mathrm{act}}$; else if at least $21/25$ of the eligible rows have $a_x = 0$, applying \eqref{eq:single-gaussian-mask} at $t \ge 3$ ($1 - 1/(2t) \ge 5/6$) gives gain at least $\frac{10}{13}\cdot\frac{5}{6} P_{\mathrm{act}} - \frac{15}{13}\sqrt{25/21}\, c \ge \frac{16}{25} P_{\mathrm{act}} - \frac{13}{10} c$; else more than $4/25$ of the eligible rows have $a_x \in \{1, 2\}$, and \eqref{eq:unsplit-projected-row} on that subpool ($c' \le \frac{5}{2} c$, so $c'/2 \le \frac{5}{4} c < \frac{13}{10} c$) gives a rank drop with gain at least $\min(q_{\mathrm{act}} + P_{\mathrm{act}}/3,\, 2 q_{\mathrm{act}} + P_{\mathrm{act}}/4) - \frac{13}{10} c$. Across the at most $m - H_0 \le \frac{5}{9} m$ nonfull steps, total charge loss is at most $\frac{13}{10}\cdot\frac{5}{9} m c = \frac{13}{18} m c < \frac{3}{4} m c$. Decreasing capacity $N/p$ to $m$, setting $b := 16/25$, $B(y) := b(1 + y)$, and $G(y) := \min(3y,\, (1 + 4y)/3)$ (using $2y + (1 + y)/4 \ge G(y)$ across the switch $y = 1/5$), sorting steps by adjacent exchange (using $G$'s slopes $\ge 4/3$, $G(y) - y \le (1 + y)/3$, and $\frac{4}{3h} B(y) \ge \frac{b}{h - 1}(G(y) - y)$ for $h \ge 4$), and applying the same discrete-to-continuous comparison across $y = 1/5$ (upper factor $1 - \frac{1}{3(l - 1)}$, lower factor $1 - \frac{2}{l - 1}$) gives
+  \[
+    \frac{m - F}{m} \le (q')^3\left((t')^{-5/3} e^{-b u} - \frac{(t')^{-2}}{M'}\right)
+    \le \frac{5^5}{6^6} (q')^3 (M')^5 e^{-6 b u}.
+  \]
+  Maximizing at $q' = \frac{3}{8}(2 + u)$ and $u = \frac{1}{12}$ ($6 b u = 8/25$) and bounding $e^{8/25}$ below by its first $11$ Taylor terms yields deficiency $< 87/1000 = 1 - 913/1000$, proving $f_p(G) \ge \frac{913}{1000} p m - \frac{3}{4} m c$. Summing over $q_0$ eligible groups as in item~(2) and using $\frac{3}{4} N(2 J_0 + 1) \le \lceil\frac{3}{2} N J_0\rceil + 2 N$ gives the stated line for $L(p^2)$.
+  \item For~(3)(b) ($t_0 = 7$, rate $948/1000$): if $c > p/4$, then \eqref{eq:rank3-fallback} gives $f_p(G) \ge (\frac{8834}{10000} + \frac{9}{80}) p m - \frac{19}{20} m c > \frac{948}{1000} p m - \frac{19}{20} m c$. If $c \le p/4$, $H_0 \ge 4N/(9p) > v - 1$ (since $9 \nmid 2^k$) forces $H_0 \ge v$, maintaining $t \ge 7$ on all unsaturated states. Splitting the pool in half ($c' \le \sqrt{2}\,c$) when no $a_x \ge 7$ occurs, the single-step mask \eqref{eq:single-gaussian-mask} at $t \ge 7$ ($1 - 1/(2t) \ge 13/14$) gives $b = \frac{10}{13}\cdot\frac{13}{14} = \frac{5}{7}$ and charge $\frac{15}{13}\sqrt{2}\,c < \frac{17}{10} c$ on the $a_x = 0$ half, while weighting \eqref{eq:projected-frame} by $\gamma_a = (7 - a)/6$ on the $1 \le a_x \le 6$ half gives $\max_{1 \le a \le 6} \gamma_a^2 a = 25/18 < (6/5)^2$ and charge $\frac{1 + 6/5}{2}\sqrt{2}\,c = \frac{11}{10}\sqrt{2}\,c < \frac{17}{10} c$. Total charge loss over at most $\frac{5}{9} m$ nonfull steps is at most $\frac{17}{10}\cdot\frac{5}{9} m c = \frac{17}{18} m c < \frac{19}{20} m c$. Decreasing $N/p$ to $m$ yields the zero-charge game of item~(1) at $t_0 = 7$, $\alpha = 1$, $b = 5/7$, $A_{\mathrm{exp}} = 12$ (switch $y_* = 1/11$), bounding the fractional deficiency by $\frac{11^{11}}{12^{12}}(q')^7 (M')^{11} e^{-12 b u}$, which maximizes at $q' = \frac{7}{18}(2 + u)$ and $u = \frac{1}{10}$ ($q' = 49/60$, $M' = 77/60$, $12 b u = 6/7$) and is strictly below $52/1000 = 1 - 948/1000$ via $\sum_{i=0}^{19} (6/7)^i/i! < e^{6/7}$. Summing over eligible groups as in item~(2) gives the stated line for $L(p^2)$. \qedhere
+\end{itemize}
+\end{proof}
+
+For the first two tails at $k = 20$ and $k = 21$, we also prove explicit rank-$1$ and rank-$2$ error-rank lower bounds.
+
+\begin{lemma}[Explicit rank-$1$ and rank-$2$ error-rank tails]
+\label{lem:rank12-tails}
+Let $X$ strictly sign $H_k$ ($N = 2^k$), and put $e := S(C_X - V)$ for a real (or complex) four-index tensor $V$.
+\begin{enumerate}
+  \item If $R_{\mathbb{C}}(V) \le 1$, then $e \ge \lceil(N^2 - \lfloor N\sqrt{N}\rfloor)/2\rceil$, hence for every exact finite real decomposition of $C_X$ we have $B_1^* \ge \lceil(N^2 - \lfloor N\sqrt{N}\rfloor)/2\rceil$. At $k = 21$, $B_1^* \ge 2{,}197{,}504{,}755{,}303$.
+  \item For every positive integer $s$ with batch size $b := s^2$, if $V$ is a real tensor with $R(V) \le 2$, then
+  \[
+    e \ge \min\!\left\{
+      \left\lceil\frac{2(s - 1) N^2 - s^2(1 + 6s) N}{8 s}\right\rceil,\;
+      \left\lceil\frac{N^2 - 2 N(\lfloor\sqrt{N}\rfloor + 1)}{4}\right\rceil
+    \right\}.
+  \]
+  At $k = 21$ and $s = 70$ ($b = 4900$), this certifies $B_2^* \ge 1{,}076{,}078{,}935{,}128$ (improving on $\lceil 6 N^2/25\rceil = 1{,}055{,}531{,}162{,}665$); at $k = 20$ and $s = 45$ ($b = 2025$), it certifies $B_2^* \ge \lceil 6 N^2/25\rceil = 263{,}882{,}790{,}667$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first note two elementary tools used in both parts.
+\begin{itemize}
+  \item \emph{Rank-$1$ Walsh sign discrepancy:} On any subset of $\ell$ rows $R \subseteq \mathbb{F}_2^k$ and any column subset $J \subseteq \mathbb{F}_2^k$, any rank-$1$ sign pattern $r_x c_y \in \{-1, +1\}$ disagrees with $H_k(x, y)$ on at least $\frac{1}{2}\ell|J| - \frac{1}{2} N\sqrt{\ell}$ entries. Indeed, writing $D := \{(x, y) \in R \times J : H_k(x, y) r_x c_y = -1\}$ and $c_J \in \{-1, 0, +1\}^N$ for the vector supported on $J$, Cauchy--Schwarz and $H_k^{\mathsf T} H_k = N I_N$ give
+  \[
+    \ell|J| - 2|D| = \sum_{x \in R} r_x (H_k c_J)_x \le \sqrt{\ell}\,\|H_k c_J\|_2 = \sqrt{N \ell |J|} \le N\sqrt{\ell}.
+  \]
+  Across $q$ disjoint row batches of sizes $\ell_1, \dots, \ell_q$ summing to $\ell$ (with possibly different column subsets $J_r$), Cauchy--Schwarz bounds the summed discrepancy subtractions by $\sum_{r=1}^q \frac{N}{2}\sqrt{\ell_r} \le \frac{N}{2}\sqrt{\ell q}$.
+  \item \emph{Maximal disjoint pivot and diagonal Schur complement:} For any $N \times N$ matrix $A$ over a field $\mathbb{K}$, choose disjoint index subsets $I, J \subseteq \mathbb{F}_2^k$ of equal size $t \ge 0$ maximizing the size of an invertible pivot $A_{I, J}$ (with empty determinant $1$ when $t = 0$), and put $L := \mathbb{F}_2^k \setminus (I \cup J)$ ($|L| = N - 2t$). The Schur complement $M_A := A_{L, L} - A_{L, J} A_{I, J}^{-1} A_{I, L}$ is diagonal: if $(M_A)_{x, y} \ne 0$ for distinct $x, y \in L$, then $I \cup \{x\}$ and $J \cup \{y\}$ remain disjoint with $\det A_{I \cup \{x\}, J \cup \{y\}} = \det(A_{I, J})(M_A)_{x, y} \ne 0$, contradicting maximality of $t$. Writing $f_x := (M_A)_{x, x}$ ($x \in L$), block elimination on $(I, K) \times (J, K)$ for any $K \subseteq L$ (using disjointness of $I$ and $J$, so any diagonal matrix $\operatorname{diag}(d)$ vanishes on $I \times J$, $I \times K$, and $K \times J$) yields
+  \begin{equation}
+    \det\bigl((A - \operatorname{diag} d)_{(I, K), (J, K)}\bigr) = \det(A_{I, J}) \prod_{x \in K} (f_x - d_x).
+    \label{eq:schur-det-diag}
+  \end{equation}
+\end{itemize}
+
+\emph{Proof of~(1).} If $V = 0$, then $e = N^2$ exceeds the bound. Otherwise write $V = A \otimes B$ with nonzero $A, B \in \mathbb{C}^{N \times N}$ (working over $\mathbb{C}$ leaves the rank of any real matrix unchanged). Choose maximal disjoint invertible pivots $A_{I, J}$ of size $t$ (with remaining set $L$, $|L| = N - 2t$, and diagonal Schur entries $f_x \in \mathbb{C}$) and $B_{I', J'}$ of size $t'$ (with remaining set $L'$, $|L'| = N - 2t'$, and diagonal Schur entries $f'_y \in \mathbb{C}$). In the $xy \mid x'y'$ flattening, $C_X - A \otimes B$ is a block $N \times N$ matrix whose $(x, x')$-block is $\mathbf{1}_{[x = x']} D_x - A_{x, x'} B$, where $D_x := \operatorname{diag}(X_{x, :})$. Restricting to outer rows $I \cup L$ and outer columns $J \cup L$ (where $C_X$ vanishes on $I \times J$, $I \times L$, and $L \times J$ by disjointness) and performing invertible outer block elimination on $A_{I, J}$ transforms this submatrix into $\operatorname{diag}\bigl(-A_{I, J} \otimes B,\, \bigoplus_{x \in L}(D_x - f_x B)\bigr)$, of rank $t\operatorname{rank}(B) + \sum_{x \in L} \operatorname{rank}(D_x - f_x B)$. Now restore the outer columns $I$: on the outer output rows $I$, every column from $J \cup L$ lies in $(\operatorname{im} B)^I$, whereas modulo $(\operatorname{im} B)^I$ the restored outer columns $I$ act as $\bigoplus_{i \in I} D_i$, which is surjective onto $(\mathbb{C}^N / \operatorname{im} B)^I$ because every $D_i$ is invertible by strictness. Hence restoring columns $I$ adds at least $t(N - \operatorname{rank} B)$ to the rank, giving $e \ge t N + \sum_{x \in L}\operatorname{rank}(D_x - f_x B)$.
+
+For each $x \in L$ with $f_x = 0$, $\operatorname{rank}(D_x) = N$ (replace $f_x$ by $1$ for a lower bound). For $f_x \ne 0$, write $D_x - f_x B = -f_x(B - f_x^{-1} D_x)$ and apply \eqref{eq:schur-det-diag} to $B$ on $K_x := \{y \in L' : f_x f'_y \ne X_{x, y}\}$ to get $\operatorname{rank}(D_x - f_x B) \ge t' + |K_x|$. To pass from complex agreements to a single real rank-$1$ sign pattern, pick a unit phase $e^{i\theta}$ such that $\operatorname{Re}(e^{i\theta} f_x) \ne 0$ for all nonzero $f_x$ ($x \in L$) and $\operatorname{Re}(e^{-i\theta} f'_y) \ne 0$ for all nonzero $f'_y$ ($y \in L'$), and set $\tilde{f}_x := e^{i\theta} f_x$, $\tilde{f}'_y := e^{-i\theta} f'_y$. Whenever $\tilde{f}_x \tilde{f}'_y = X_{x, y} \in \mathbb{R} \setminus \{0\}$, multiplying by $\overline{\tilde{f}_x}$ gives $\tilde{f}'_y = (X_{x, y} / |\tilde{f}_x|^2)\overline{\tilde{f}_x}$, so taking real parts yields $\operatorname{sgn}(X_{x, y}) = \operatorname{sgn}(\operatorname{Re}\tilde{f}_x)\operatorname{sgn}(\operatorname{Re}\tilde{f}'_y)$. Setting $r_x := \operatorname{sgn}(\operatorname{Re}\tilde{f}_x)$ ($+1$ if $f_x = 0$) and $c_y := \operatorname{sgn}(\operatorname{Re}\tilde{f}'_y)$ ($+1$ if $f'_y = 0$), every Walsh sign disagreement $H_k(x, y) r_x c_y = -1$ forces $y \in K_x$. By the rank-$1$ Walsh sign discrepancy bound,
+\[
+  e \ge t N + |L| t' + \frac{|L|(N - 2t')}{2} - \frac{N\sqrt{|L|}}{2}
+  = \frac{N^2 - N\sqrt{|L|}}{2} \ge \frac{N^2 - N\sqrt{N}}{2}.
+\]
+Because $2e$ and $N^2$ are integers, $N^2 - 2e \le N\sqrt{N}$ implies $N^2 - 2e \le \lfloor N\sqrt{N}\rfloor$, hence $e \ge \lceil(N^2 - \lfloor N\sqrt{N}\rfloor)/2\rceil$. For $B_1^*$ in any exact real decomposition $C_X = \sum_{i=1}^s V_i$ ordered by nonincreasing $S_i/R_i$: if $R_1 = 1$, subadditivity of $S$ yields $B_1^* = \sum_{i=2}^s S_i \ge S(\sum_{i=2}^s V_i) = S(C_X - V_1) \ge e$; if $R_1 \ge 2$, then $z_1 = z_2 \le \frac{1}{2} B_0^*$, so $B_1^* = B_0^* - z_1 \ge \frac{1}{2} B_0^* \ge N^2/2 \ge \lceil(N^2 - \lfloor N\sqrt{N}\rfloor)/2\rceil$. At $k = 21$ ($N = 2^{21}$), $\lfloor N\sqrt{N}\rfloor = 3{,}037{,}000{,}499$, giving $B_1^* \ge 2{,}197{,}504{,}755{,}303$.
+
+\emph{Proof of~(2).} If $R(V) \le 1$, item~(1) already exceeds both branches. Assume $R(V) = 2$, so a minimal real expansion of $V$ in the $xx' \mid yy'$ cut spans $2$-dimensional real outer and inner spaces $\mathcal{U}, \mathcal{W} \subset \mathbb{R}^{N \times N}$, with complexifications $\mathcal{U}_{\mathbb{C}}, \mathcal{W}_{\mathbb{C}} \subset \mathbb{C}^{N \times N}$ of complex dimension $2$. Passing to $\mathbb{C}$ leaves $e = S(C_X - V)$ unchanged.
+
+\emph{Case~(a): Both $\mathcal{U}_{\mathbb{C}}$ and $\mathcal{W}_{\mathbb{C}}$ contain nonzero complex matrices of rank strictly less than $N/2$.} Let $A_1 \in \mathcal{U}_{\mathbb{C}} \setminus \{0\}$ and $B_1 \in \mathcal{W}_{\mathbb{C}} \setminus \{0\}$ satisfy $\operatorname{rank}(A_1) < N/2$ and $\operatorname{rank}(B_1) < N/2$. Extend them to bases $\{A_1, A_2\}$ of $\mathcal{U}_{\mathbb{C}}$ and $\{B_1, B_2\}$ of $\mathcal{W}_{\mathbb{C}}$, and expand $V = \alpha A_1 \otimes B_1 + \beta A_1 \otimes B_2 + \gamma A_2 \otimes B_1 + \delta A_2 \otimes B_2$ ($\alpha, \beta, \gamma, \delta \in \mathbb{C}$).
+\begin{itemize}
+  \item If $\delta = 0$, then $V$ has the orthogonal-pairing form $V = A_1 \otimes B + C \otimes B_1$ (with $B := \alpha B_1 + \beta B_2$ and $C := \gamma A_2$). Let $U_{A_1} \in \mathbb{C}^{d_1 \times N}$ ($d_1 := N - \operatorname{rank}(A_1) > N/2$) have rows spanning $\ker(A_1^{\mathsf T})$ (so $U_{A_1} A_1 = 0$), and let $W_{B_1} \in \mathbb{C}^{N \times d_2}$ ($d_2 := N - \operatorname{rank}(B_1) > N/2$) have columns spanning $\ker(B_1)$ (so $B_1 W_{B_1} = 0$). Then $(U_{A_1} \otimes I_N) V (I_N \otimes W_{B_1}) = (U_{A_1} A_1) \otimes (B W_{B_1}) + (U_{A_1} C) \otimes (B_1 W_{B_1}) = 0$, so
+  \[
+    e = \operatorname{rank}(C_X - V) \ge \operatorname{rank}\bigl((U_{A_1} \otimes I_N)(C_X - V)(I_N \otimes W_{B_1})\bigr) = \operatorname{rank}\bigl((U_{A_1} \otimes I_N) C_X (I_N \otimes W_{B_1})\bigr).
+  \]
+  Choosing column subset $S_1 \subseteq \mathbb{F}_2^k$ ($|S_1| = d_1$) where $U_1 := U_{A_1}[:, S_1]$ is invertible and row subset $S_2 \subseteq \mathbb{F}_2^k$ ($|S_2| = d_2$) where $W_2 := W_{B_1}[S_2, :]$ is invertible, the restriction of $(U_{A_1} \otimes I_N) C_X (I_N \otimes W_{B_1})$ to rows $[d_1] \times S_2$ and columns $S_1 \times [d_2]$ equals $(U_1 \otimes I_{S_2})\operatorname{diag}(X_{x, y})_{(x, y) \in S_1 \times S_2}(I_{S_1} \otimes W_2)$, which is invertible since every $X_{x, y} \ne 0$. Hence $e \ge d_1 d_2 > N^2/4$.
+  \item If $\delta \ne 0$, rewrite $V = V_0 + V_{\mathrm{rem}}$ with $V_0 := (\alpha - \beta\gamma/\delta) A_1 \otimes B_1$ and $V_{\mathrm{rem}} := \delta (A_2 + (\beta/\delta) A_1) \otimes (B_2 + (\gamma/\delta) B_1)$. Here $S(V_0) \le \operatorname{rank}(A_1)\operatorname{rank}(B_1) < N^2/4$, while $V_{\mathrm{rem}}$ is a single complex rank-$1$ product ($R_{\mathbb{C}}(V_{\mathrm{rem}}) = 1$). By subadditivity of matrix rank over $\mathbb{C}$ and the complex product bound of item~(1),
+  \[
+    e = S\bigl((C_X - V_{\mathrm{rem}}) - V_0\bigr) \ge S(C_X - V_{\mathrm{rem}}) - S(V_0) > \frac{N^2 - N\sqrt{N}}{2} - \frac{N^2}{4} = \frac{N^2 - 2N\sqrt{N}}{4},
+  \]
+  which by $\lfloor\sqrt{N}\rfloor + 1 > \sqrt{N}$ and integrality of $e$ gives $e \ge \lceil(N^2 - 2N(\lfloor\sqrt{N}\rfloor + 1))/4\rceil$.
+\end{itemize}
+
+\emph{Case~(b): At least one of $\mathcal{U}_{\mathbb{C}}, \mathcal{W}_{\mathbb{C}}$ has minimum nonzero complex rank at least $N/2$.} Exchanging the two label pairs $(x, x') \leftrightarrow (y, y')$ and replacing $X$ by $X^{\mathsf T}$ if needed (which preserves $H_k$-strictness since $H_k^{\mathsf T} = H_k$, as well as $R(V)$ and $S(V)$), assume that every nonzero complex matrix in $\mathcal{W}_{\mathbb{C}}$ has rank at least $N/2$.
+
+\emph{Simultaneous pencil pivot on $\mathcal{U}$:} Among all nonzero real matrices in the $2$-dimensional space $\mathcal{U}$ and all disjoint index pairs $(I, J)$ of equal cardinality, choose a real matrix $A \in \mathcal{U} \setminus \{0\}$ and disjoint pair $(I, J)$ attaining the maximum invertible pivot size $t := |I| = |J| \ge 0$ across the entire space $\mathcal{U}$. Complete $A$ to a real basis $\{A, C\}$ of $\mathcal{U}$ and write $V = A \otimes B + C \otimes D'$, where $\{B, D'\}$ is a real basis of $\mathcal{W}$. Put $L := \mathbb{F}_2^k \setminus (I \cup J)$, $\ell := |L| = N - 2t$, and define the elimination maps
+\[
+  P := E_L^{\mathsf T} - A_{L, J} A_{I, J}^{-1} E_I^{\mathsf T} \in \mathbb{R}^{\ell \times N},
+  \qquad
+  Q := E_L - E_J A_{I, J}^{-1} A_{I, L} \in \mathbb{R}^{N \times \ell},
+\]
+where $E_U \in \mathbb{R}^{N \times |U|}$ denotes coordinate inclusion. By maximality of $t$ for $A$, $P A Q$ is diagonal, say $\operatorname{diag}(a_x)_{x \in L}$. Because $t$ is maximal across all of $\mathcal{U}$ (not merely for $A$ alone), for every sufficiently small real $s \ne 0$ the pivot $(A + s C)_{I, J}$ remains invertible and the Schur complement $M(s) := (A + s C)_{L, L} - (A + s C)_{L, J}(A_{I, J} + s C_{I, J})^{-1}(A + s C)_{I, L}$ is diagonal. Differentiating $M(s)$ at $s = 0$ via $\left.\frac{d}{ds}(A_{I, J} + s C_{I, J})^{-1}\right|_{s=0} = -A_{I, J}^{-1} C_{I, J} A_{I, J}^{-1}$ gives $M'(0) = P C Q$, so $P C Q$ is also diagonal, say $\operatorname{diag}(b_x)_{x \in L}$.
+
+\emph{Residual block matrix, column restoration, and $2e \ge t N + \Delta$:} Restrict $V - C_X$ (whose rank equals $e$) to outer rows $I \cup L$ and outer columns $J \cup L$, and apply the invertible block operations
+\[
+  \begin{pmatrix} A_{I, J}^{-1} & 0 \\ -A_{L, J} A_{I, J}^{-1} & I_\ell \end{pmatrix} \otimes I_N
+  \quad\text{on the left,}\qquad
+  \begin{pmatrix} I_t & -A_{I, J}^{-1} A_{I, L} \\ 0 & I_\ell \end{pmatrix} \otimes I_N
+  \quad\text{on the right.}
+\]
+Because $C_X$ vanishes on $I \times J$, $I \times L$, and $L \times J$ and equals $\bigoplus_{x \in L} D_x$ on $L \times L$, this produces
+\[
+  M_{\mathrm{res}} = \begin{pmatrix}
+    I_t \otimes B + F \otimes D' & P' \otimes D' \\
+    Q' \otimes D' & -\mathcal{D}
+  \end{pmatrix},
+\]
+where $F := A_{I, J}^{-1} C_{I, J}$, $P' := A_{I, J}^{-1}(C_{I, L} - C_{I, J} A_{I, J}^{-1} A_{I, L})$, $Q' := C_{L, J} - A_{L, J} A_{I, J}^{-1} C_{I, J}$, and $\mathcal{D} := \bigoplus_{x \in L}(D_x - a_x B - b_x D')$ is block diagonal of rank $\Delta := \sum_{x \in L} \operatorname{rank}(D_x - a_x B - b_x D')$. Put $a := \operatorname{rank}(P') \in \{0, \dots, t\}$ and $w' := \dim(\operatorname{im} B + \operatorname{im} D') \in [N/2, N]$. Restoring outer columns $I$ in the original coordinates and projecting outer output rows $I$ onto $(\mathbb{C}^N / (\operatorname{im} B + \operatorname{im} D'))^I$ annihilates every column from $J \cup L$ while mapping the restored columns $I$ surjectively via $\bigoplus_{i \in I}(-D_i)$, adding at least $t(N - w')$ to the rank: $e \ge t(N - w') + \operatorname{rank}(M_{\mathrm{res}})$.
+
+Choose $\Gamma \in \mathrm{GL}_t(\mathbb{R})$ such that the last $t - a$ rows of $\Gamma P'$ vanish and the first $a$ rows $P_1$ have full row rank $a$. Conjugating the top-left $t \times t$ outer block by $\Gamma$ preserves $I_t \otimes B$, replaces $F$ by $\widetilde{F} = \Gamma F \Gamma^{-1} = \bigl(\begin{smallmatrix} F_{11} & F_{12} \\ F_{21} & F_{22}\end{smallmatrix}\bigr)$, and transforms $M_{\mathrm{res}}$ to
+\[
+  \widetilde{M} = \begin{pmatrix}
+    I_a \otimes B + F_{11} \otimes D' & F_{12} \otimes D' & P_1 \otimes D' \\
+    F_{21} \otimes D' & I_{t-a} \otimes B + F_{22} \otimes D' & 0 \\
+    Q_1 \otimes D' & Q_2 \otimes D' & -\mathcal{D}
+  \end{pmatrix}.
+\]
+By Schur triangularization over $\mathbb{C}$, $F_{22}$ is similar to an upper-triangular complex matrix with diagonal entries $\lambda_1, \dots, \lambda_{t-a} \in \mathbb{C}$, transforming $I_{t-a} \otimes B + F_{22} \otimes D'$ to a block upper-triangular matrix with diagonal blocks $B + \lambda_m D' \in \mathcal{W}_{\mathbb{C}} \setminus \{0\}$, each of rank at least $N/2$; combining nonsingular minors across the diagonal blocks yields $\operatorname{rank}(I_{t-a} \otimes B + F_{22} \otimes D') \ge (t - a)N/2$. We now obtain two bounds on $\operatorname{rank}(\widetilde{M})$:
+\begin{enumerate}
+  \item Restricting to the top $t$ block-rows, the rightmost block-column has image $(\operatorname{im} D')^a \oplus 0$ of dimension $a\operatorname{rank}(D')$. Quotienting the top $a$ block-rows by $(\operatorname{im} D')^a$ kills all $\otimes D'$ terms there and leaves the block lower-triangular matrix $\bigl(\begin{smallmatrix} I_a \otimes \overline{B} & 0 \\ F_{21} \otimes D' & I_{t-a} \otimes B + F_{22} \otimes D'\end{smallmatrix}\bigr)$, whose diagonal blocks have ranks $a(w' - \operatorname{rank} D')$ and at least $(t - a)N/2$, giving $\operatorname{rank}(\widetilde{M}) \ge a w' + (t - a)N/2$.
+  \item Deleting the first $a$ block-rows and first $a$ block-columns of $\widetilde{M}$ leaves the block lower-triangular matrix $\bigl(\begin{smallmatrix} I_{t-a} \otimes B + F_{22} \otimes D' & 0 \\ Q_2 \otimes D' & -\mathcal{D}\end{smallmatrix}\bigr)$, giving $\operatorname{rank}(\widetilde{M}) \ge (t - a)N/2 + \Delta$.
+\end{enumerate}
+Adding $t(N - w')$ to each bound yields $e \ge t(N - w') + a w' + (t - a)N/2$ and $e \ge t(N - w') + (t - a)N/2 + \Delta$. Summing the two inequalities gives
+\[
+  2e \ge t N + (2t - a)(N - w') + \Delta \ge t N + \Delta,
+\]
+since $a \le t$ and $w' \le N$.
+
+\emph{Sorted batches, rational-function zero/pole bound, and lower bound on $\Delta$:} We next prove that for every positive integer $b$,
+\begin{equation}
+  \Delta = \sum_{x \in L} \operatorname{rank}(D_x - a_x B - b_x D')
+  \ge \frac{\ell N}{2} - \frac{N}{2}\sqrt{\ell\lceil \ell/b\rceil} - \frac{3 b N}{2}.
+  \label{eq:pencil-delta-bound}
+\end{equation}
+Replace any zero pair $(a_x, b_x) = (0, 0)$ by $(1, 0)$ (which can only lower $\Delta$ since $\operatorname{rank}(D_x) = N$). By an invertible real $2 \times 2$ mixing of $(B, D')$ avoiding finitely many lines, assume $a_x \ne 0$ for every $x \in L$. Dividing block $x$ by $a_x$, put $r_x := \operatorname{sgn}(a_x) \in \{-1, +1\}$, $\tilde{d}_{x, y} := X_{x, y} / a_x$ (with sign $r_x H_k(x, y)$), $\tau_x := b_x / a_x \in \mathbb{R}$, and $M(\tau) := B + \tau D'$, so $\Delta = \sum_{x \in L} \operatorname{rank}(M(\tau_x) - \operatorname{diag}(\tilde{d}_{x, :}))$.
+
+Repeatedly extract full batches of $b$ rows sharing an identical node value $\tau_x = \tau_0$. On each such constant-node batch, applying \eqref{eq:schur-det-diag} to the constant matrix $M(\tau_0)$ with maximal disjoint pivot size $t_{\tau_0}$ and the single-batch Walsh discrepancy bound yields total rank at least $b t_{\tau_0} + \frac{1}{2} b(N - 2 t_{\tau_0}) - \frac{N}{2}\sqrt{b} = \frac{1}{2} b N - \frac{N}{2}\sqrt{b}$. Let $L_{\mathrm{rem}} \subseteq L$ be the remaining rows; every distinct real value $\tau_0$ appears with multiplicity strictly less than $b$ in $L_{\mathrm{rem}}$. Sort $L_{\mathrm{rem}}$ by nondecreasing node $\tau_x$ and partition into consecutive batches of size $b$ (with at most one shorter final batch). If $q_{\mathrm{const}}$ constant-node batches were removed, the remaining list produces $\lceil(\ell - b q_{\mathrm{const}})/b\rceil = \lceil\ell/b\rceil - q_{\mathrm{const}}$ batches, so the total batch count across $L$ is exactly $q := \lceil\ell/b\rceil$.
+
+Over the rational function field $\mathbb{R}(\tau)$, choose a maximal disjoint invertible pivot $M(\tau)_{I_0, J_0}$ of size $t_* \ge 0$, with polynomial determinant $D(\tau) := \det M(\tau)_{I_0, J_0} \in \mathbb{R}[\tau] \setminus \{0\}$ of degree at most $t_*$, remaining set $L_0 := \mathbb{F}_2^k \setminus (I_0 \cup J_0)$ ($|L_0| = N - 2 t_*$), and rational Schur diagonal entries $f_y(\tau) \in \mathbb{R}(\tau)$ ($y \in L_0$). For a row $x \in L_{\mathrm{rem}}$ with error rank $e_x := \operatorname{rank}(M(\tau_x) - \operatorname{diag} d)$ ($d := \tilde{d}_{x, :}$), let $\nu_{\tau_x}(g) \in \mathbb{Z} \cup \{+\infty\}$ denote the vanishing order of $g \in \mathbb{R}(\tau)$ at $\tau_x$ (negative for a pole), and set $K_x := \{y \in L_0 : \nu_{\tau_x}(f_y - d_y) \le 0\}$. The $(t_* + |K_x|) \times (t_* + |K_x|)$ polynomial matrix $A_x(\tau) := (M(\tau) - \operatorname{diag} d)_{(I_0, K_x), (J_0, K_x)}$ satisfies $\operatorname{rank}(A_x(\tau_x)) \le e_x$; if $t_* + |K_x| > e_x$, constant row elimination makes at least $t_* + |K_x| - e_x$ rows of $A_x(\tau)$ vanish at $\tau_x$, giving $\nu_{\tau_x}(\det A_x) \ge t_* + |K_x| - e_x$. Meanwhile \eqref{eq:schur-det-diag} gives $\nu_{\tau_x}(\det A_x) = \nu_{\tau_x}(D) + \sum_{y \in K_x} \nu_{\tau_x}(f_y - d_y) \le \nu_{\tau_x}(D)$, so
+\[
+  e_x \ge t_* + |K_x| - \nu_{\tau_x}(D) \qquad (\forall x \in L_{\mathrm{rem}}).
+\]
+
+Write every nonzero $f_y(\tau)$ ($y \in K_{\mathrm{nz}} := \{y \in L_0 : f_y \not\equiv 0\}$) in lowest terms as $P_y(\tau)/Q_y(\tau)$ with coprime $P_y, Q_y \in \mathbb{R}[\tau]$. For each irreducible factor $p(\tau)$ of some $Q_y$, applying \eqref{eq:schur-det-diag} with $d = 0$ and $K = \{y \in K_{\mathrm{nz}} : p \mid Q_y\}$ shows that the left-hand side is a polynomial, so $p$ divides $D(\tau)$ to at least the summed multiplicity $\sum_{y \in K} \operatorname{ord}_p(Q_y)$; hence $\prod_{y \in K_{\mathrm{nz}}} Q_y(\tau)$ divides $D(\tau)$, giving $\sum_{y \in K_{\mathrm{nz}}} \deg Q_y \le \deg D \le t_*$. Applying \eqref{eq:schur-det-diag} again with $d = 0$ and $K = K_{\mathrm{nz}}$ shows that $\prod_{y \in K_{\mathrm{nz}}} P_y(\tau)$ divides the nonzero polynomial $\det(M(\tau)_{(I_0, K_{\mathrm{nz}}), (J_0, K_{\mathrm{nz}})})$, a determinant of affine entries of size $t_* + |K_{\mathrm{nz}}| \le N - t_*$, giving $\sum_{y \in K_{\mathrm{nz}}} \deg P_y \le N - t_*$. Therefore $\sum_{y \in K_{\mathrm{nz}}} (\deg P_y + \deg Q_y) \le N$.
+
+For each $y \in L_0$, define the right-continuous sign function $c_y(\tau) \in \{-1, +1\}$ by $c_y(\tau) := \operatorname{sgn}(f_y(\tau))$ at finite nonzeros, $c_y(\tau) := \lim_{u \downarrow \tau}\operatorname{sgn}(f_y(u))$ at real zeros and poles, and $c_y(\tau) := +1$ when $f_y \equiv 0$. Every disagreement $r_x H_k(x, y) \ne c_y(\tau_x)$ forces $y \in K_x$ (zeros, poles, and identically zero $f_y$ already belong to $K_x$ because $d_y \ne 0$). Because $c_y$ is right-continuous, it can take two distinct values on a sorted batch $B_r$ of $L_{\mathrm{rem}}$ only if $P_y$ or $Q_y$ has a real root in the half-open interval $(\tau_{\min}(B_r), \tau_{\max}(B_r)]$; since these half-open intervals are pairwise disjoint across sorted batches (even when adjacent boundary nodes tie), replacing $c_y(\tau_x)$ by the constant sign $c_y(\tau_{\min}(B_r))$ on each batch loses at most $b \sum_{y \in K_{\mathrm{nz}}} (\deg P_y + \deg Q_y) \le b N$ total disagreements. Furthermore, since every distinct real root of $D(\tau)$ occurs with multiplicity at most $b - 1$ in $L_{\mathrm{rem}}$, we have $\sum_{x \in L_{\mathrm{rem}}} \nu_{\tau_x}(D) \le (b - 1)\deg(D) \le b t_* \le b N/2$. Summing the batch lower bounds over all $q = \lceil\ell/b\rceil$ batches (each batch $r$ of size $\ell_r$ and pivot size $t_r \in \{t_{\tau_0}, t_*\}$ contributing $\ell_r t_r + \frac{1}{2}\ell_r(N - 2 t_r) = \frac{1}{2}\ell_r N$ minus $\frac{N}{2}\sqrt{\ell_r}$) and applying Cauchy--Schwarz $\sum_{r=1}^q \sqrt{\ell_r} \le \sqrt{\ell q}$ proves \eqref{eq:pencil-delta-bound}.
+
+\emph{Final assembly and four partial-exhaustion cases for $B_2^*$:} Setting $b = s^2$, note that $\lceil\ell/s^2\rceil \le (\ell + s^2 - 1)/s^2 < \ell/s^2 + 1$, so $\ell\lceil\ell/s^2\rceil \le \ell^2/s^2 + \ell < (\ell/s + s/2)^2$ (with equality in the first inequality when $\ell = 0$, i.e., $t = N/2$), hence $\sqrt{\ell\lceil\ell/s^2\rceil} \le \ell/s + s/2$. Combining $2e \ge t N + \Delta$ with \eqref{eq:pencil-delta-bound}, $t N + \ell N/2 = N^2/2$, and $\ell \le N$ yields
+\[
+  2e \ge \frac{N^2}{2} - \frac{N}{2}\left(\frac{N}{s} + \frac{s}{2}\right) - \frac{3 s^2 N}{2}
+  = \frac{s - 1}{2 s} N^2 - \frac{s(1 + 6 s)}{4} N,
+\]
+and dividing by $2$ with integrality of $e$ proves the displayed lower bound in item~(2).
+
+At $k = 21$ ($N = 2^{21}$) and $s = 70$ ($b = 4900$), the pencil branch evaluates to $E_2 := 1{,}076{,}078{,}935{,}128$ and the small-factor branch evaluates to $1{,}097{,}992{,}241{,}152 > E_2$. To certify $B_2^* \ge E_2$ for every exact finite real decomposition $C_X = \sum_{i=1}^{s'} V_i$ (ordered by nonincreasing $S_i/R_i$), exhaust all four cases for the ranks of the leading summands:
+\begin{enumerate}
+  \item $R_1 = 1$ and $R_2 = 1$: the first two copies exhaust $V_1 + V_2$ with $R(V_1 + V_2) \le 2$, so subadditivity of $S$ gives $B_2^* = \sum_{i=3}^{s'} S_i \ge S(C_X - V_1 - V_2) \ge E_2$.
+  \item $R_1 = 2$: the first two copies exhaust $V_1$ with $R(V_1) = 2$, so $B_2^* = \sum_{i=2}^{s'} S_i \ge S(C_X - V_1) \ge E_2$.
+  \item $R_1 = 1$ and $R_2 \ge 2$: the first copy exhausts $V_1$, leaving $B_1^* \ge 2{,}197{,}504{,}755{,}303$, and $z_2 = z_3 \le \frac{1}{2} B_1^*$ gives $B_2^* = B_1^* - z_2 \ge \frac{1}{2} B_1^* \ge E_2$ (since $2 E_2 = 2{,}152{,}157{,}870{,}256 \le 2{,}197{,}504{,}755{,}303$).
+  \item $R_1 \ge 3$: $z_1 = z_2 = z_3$ implies $z_1 + z_2 \le \frac{2}{3} B_0^*$, so $B_2^* \ge \frac{1}{3} B_0^* \ge \frac{1}{3} N^2 \ge E_2$ (since $3 E_2 = 3{,}228{,}236{,}805{,}384 \le 4{,}398{,}046{,}511{,}104 = N^2$).
+\end{enumerate}
+At $k = 20$ ($N = 2^{20}$) and $s = 45$ ($b = 2025$), the two branches evaluate to $267{,}171{,}085{,}972$ and $274{,}340{,}511{,}744$, both exceeding $E_2^{(20)} := \lceil 6 N^2 / 25\rceil = 263{,}882{,}790{,}667$, and the same four cases certify $B_2^* \ge 263{,}882{,}790{,}667$ (using $2 E_2^{(20)} \le B_1^*$ and $3 E_2^{(20)} \le N^2$).
+\end{proof}
+
+\subsection{Exact integer Crofton certificates and the \texorpdfstring{$k = 44$}{k = 44} subdivision tree}
+\label{subsec:crofton-certificates}
+
+Combining Theorem~\ref{thm:odd-sign-rank}, Lemma~\ref{lem:crofton-packing-copies}, Proposition~\ref{prop:thm3a}, Proposition~\ref{prop:gen-thm3b}, and Lemma~\ref{lem:rank12-tails}, we obtain the following unconditional finite exclusions and certified pruning bounds at the verified dimensions $k \in \{20, 21, 43, 44\}$.
+
+\begin{theorem}[Finite Crofton exclusions and $k = 44$ deterministic subdivision tree]
+\label{thm:crofton-exclusions}
+Let $X$ be any real strict signing of $H_k$ ($N = 2^k$), and let $C_X = \sum_{i=1}^s V_i$ be any exact finite real decomposition into nonzero summands with $A_{\mathrm{sum}} = \sum_{i=1}^s \sqrt{R(V_i) S(V_i)}$.
+\begin{enumerate}
+  \item \emph{(Arbitrary finite length at $k = 20$.)} At $k = 20$ ($N = 2^{20}$, $J_{20} = \sqrt{N} + 1 = 1{,}025$, threshold $\mathrm{first}_{20} := \lceil 2^{2759 \cdot 20 / 2500}\rceil = 4{,}408{,}939$), every exact finite real decomposition of arbitrary finite length $s \ge 1$ satisfies
+  \[
+    A_{\mathrm{sum}} > 4{,}419{,}298 > 4{,}408{,}939 > 2^{2759 \cdot 20 / 2500},
+  \]
+  where $4{,}419{,}298$ is computed via scaled-radical flooring at scale $2^{40}$ followed by integer division (while the unscaled sum of individually floored radicals is $4{,}419{,}260 > 4{,}408{,}939$).
+  \item \emph{(Upgraded $k = 21$ exclusions and $s = 10$ primal witness.)} At $k = 21$ ($N = 2^{21}$, threshold $\mathrm{first}_{21} := 9{,}474{,}380$ verified by $9474379^{2500} \le 2^{2759\cdot 21} < 9474380^{2500}$), Theorem~\ref{thm:odd-sign-rank} certifies $J_{21} = 1{,}606$ positive copies. Using $62$ candidate lines ($59$ active on the integer envelope, combining $25$ long square-root contraction group lines with $18$ middle and $19$ short unequal Proposition~\ref{prop:thm3a} dynamic-programming lines employing $5$-step Gaussian masks up to $t = 14$, the rank-$2$ single-step Gaussian mask of Lemma~\ref{lem:crofton-primitives}(2), and dynamic affine-prefix caps $18, 15, 11$) together with Lemma~\ref{lem:rank12-tails}:
+  \begin{enumerate}
+    \item Every decomposition with $s \le 9$ nonzero summands satisfies $A_{\mathrm{sum}} > 9{,}506{,}245 > 9{,}474{,}380 > 2^{2759 \cdot 21 / 2500}$ (strict margin $+31{,}865$, or $+0.34\%$).
+    \item Every decomposition with $s \le 10$ summands satisfies $A_{\mathrm{sum}} > 9{,}444{,}981$ (remaining gap $29{,}399$, or $0.31\%$ of $\mathrm{first}_{21}$, cut by $43.92\%$ from the two-angle $J = 1{,}604$ gap of $52{,}424$), and every decomposition of arbitrary finite length $s \ge 1$ satisfies $A_{\mathrm{sum}} > 9{,}211{,}976$ (remaining gap $262{,}404$, or $2.77\%$ of $\mathrm{first}_{21}$).
+    \item On the $62$-line envelope ($59$ active on the integer envelope), the $10$-step optimal knot path $(0, 1, 3,\allowbreak 7,\allowbreak 15,\allowbreak 32,\allowbreak 73,\allowbreak 161,\allowbreak 391,\allowbreak 1028,\allowbreak 1606)$ gives an explicit $10$-term numerical copy profile $(R_i, S_i)$ with $\sum R_i = 1{,}606$, $\sum S_i = N^2$, strictly decreasing ratios $S_i/R_i$, dominating $B_1^*, B_2^*$, and all $62$ candidate lines, whose $A_{\mathrm{sum}}$ floor is $9{,}444{,}981$ (below $\mathrm{first}_{21}$ even after adding $+10$ for radical rounding; this profile supplies no actual tensor decomposition of $C_X$).
+  \end{enumerate}
+  \item \emph{(Three-summand exclusion at $k = 43$.)} At $k = 43$ ($N = 2^{43}$, with threshold $\mathrm{first}_{43} := 192{,}893{,}786{,}443{,}058$), Theorem~\ref{thm:odd-sign-rank} certifies $J_{43} = 3{,}288{,}871$ positive copies, and Proposition~\ref{prop:gen-thm3b} (combining the seven high-rank unequal-dimension lines of Table~\ref{tab:gen-thm3b} with the lower-rank equal-dimension uniform lines of Proposition~\ref{prop:gen-thm3b}(3) at rates $0.913$ and $0.948$) certifies that every exact decomposition with $s \le 3$ nonzero summands satisfies
+  \[
+    A_{\mathrm{sum}} > 194{,}195{,}877{,}357{,}349 > 192{,}893{,}786{,}443{,}058 > 2^{2759 \cdot 43 / 2500},
+  \]
+  where $194{,}195{,}877{,}357{,}349$ is the conservative lower bound obtained by summing the three individually floored radicals at the unique minimizing inner knot pair $(57, 14300)$ (so the true floor of the three-radical lower bound is at least $194{,}195{,}877{,}357{,}349$, and in fact equals $194{,}195{,}877{,}357{,}350$).
+  \item \emph{($k = 44$ boundary exclusions, upgraded polygon, and depth-$4$ subdivision tree.)} At $k = 44$ ($N = 2^{44}$, $J_{44} = \sqrt{N} + 1 = 4{,}194{,}305$, threshold $\mathrm{first}_{44} := 414{,}509{,}932{,}367{,}233$):
+  \begin{enumerate}
+    \item All decompositions with $s = 1$ ($A_{\mathrm{sum}} \ge 36{,}028{,}801{,}313{,}931{,}008$) and $s = 2$ ($A_{\mathrm{sum}} \ge 1{,}095{,}622{,}918{,}683{,}440$) are excluded unconditionally.
+    \item Initial exact ordered-ratio concavity vertex pruning over the $483$-knot lower polygon using $t_0 \in \{3, 7, 10\}$ ($D_{44}^{(0)} = 404{,}841{,}323{,}782{,}762$ at $(60, 15965)$) excludes $113{,}764$ of all $\binom{483}{2} = 116{,}403$ knot-interval boxes ($97.73\%$), confining all $2{,}639$ surviving boxes ($2.27\%$) strictly to $R_1 \in [32, 113]$ and $R_1 + R_2 \in [8659, 30658]$.
+    \item Adding all six higher-rank configurations ($t_0 \in \{11, 12, 14\}$) of Proposition~\ref{prop:gen-thm3b}(1)--(2) alongside the $t_0 \in \{3, 7\}$ lines of Proposition~\ref{prop:gen-thm3b}(3) and refining the active group-size mesh on $m \in [64, 300]$ and $[15000, 70000]$ yields a certified $713$-knot convex lower polygon $K_{44,\mathrm{up}}$ whose conservative sum-of-radical-floors three-step minimum is $D_{44} = 405{,}063{,}800{,}329{,}215$ at the unique minimizing knot pair $(61, 16020)$ (while the true floor of the three-radical sum at $(61, 16020)$ is $405{,}063{,}800{,}329{,}216$; this improves on $D_{44}^{(0)}$ by $+222{,}476{,}546{,}453$, leaving a gap of $9{,}446{,}132{,}038{,}018$, or $2.28\%$ of $\mathrm{first}_{44}$).
+    \item A deterministic depth-$4$ subdivision tree over all $2{,}639$ surviving original boxes using exact closed knot-aligned splitting, bivariate degree-$(2, 2)$ Bernstein polynomial certificates, and exact concavity vertex certificates completely deletes $43$ of $2{,}639$ original boxes ($1.63\%$), reducing the surviving original boxes to $2{,}596$ of $116{,}403$ ($2.23\%$; $113{,}807$ of $116{,}403$, or $97.77\%$, completely excluded), partially deletes $223$ original boxes ($8.45\%$ of $2{,}639$), leaves $2{,}373$ untouched ($89.92\%$ of $2{,}639$), and certifies $2{,}337$ deleted leaves ($84$ Bernstein and $2{,}253$ concave) against $17{,}040$ unresolved leaves across $5{,}620$ internal splits. Measured by area over the $2{,}639$-box domain, the tree deletes $8.84\%$ ($0.09\%$ Bernstein and $8.75\%$ concave) and leaves $91.16\%$ of the previously surviving area unresolved. The extremal surviving $3$-summand numerical witness at $(61, 16020)$ passes every line of $K_{44,\mathrm{up}}$ with conservative sum-of-radical-floors $405{,}063{,}800{,}329{,}215$ (true floor $405{,}063{,}800{,}329{,}216$, staying below $\mathrm{first}_{44}$ even after adding $+3$ for radical rounding), and neither the remaining boxes nor this witness supplies an actual tensor decomposition of $C_X$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All integer square roots, rational threshold checks $v^{2500} > 2^{2759 k}$, convex-hull knot builds, dynamic programs, and tree splits are certified in exact integer and rational arithmetic in the archived verification scripts.
+
+We first derive the \emph{long square-root contraction group bound} used in $25$ of the $62$ candidate lines at $k = 21$ (and in the long lines at $k = 20$). Select a group $G$ of $m$ rows greedily at column budget $p$ (with no restriction $p m \le N$ and no prefix reservation), using a common eligible-pool upper charge $c \ge N/\sqrt{q_{\mathrm{pool}}}$ across all $m$ steps. By the unrounded predictor inequality of Proposition~\ref{prop:thm3a}(1) with $(K, L) = (2, 1)$ (Lemma~\ref{lem:crofton-primitives}(1)), at any unsaturated state $(h_{\mathrm{act}}, f_{\mathrm{act}})$ ($f_{\mathrm{act}} < N$) with $|C_0| = N - f_{\mathrm{act}} + p h_{\mathrm{act}}$, either a full gain $p$ is available (rank $\le h_{\mathrm{act}} + 1$), or some row drops rank to $\le h_{\mathrm{act}} - 1$ with gain at least $q_{\mathrm{act}} = (N - f_{\mathrm{act}})/h_{\mathrm{act}}$, or some row maintains rank $\le h_{\mathrm{act}}$ with gain at least $\frac{1}{2}\bigl(p + q_{\mathrm{act}} - c\sqrt{|C_0|/N}\bigr)_+$. Assuming the path remains below saturation $N$, start after the first row at virtual lower value $F = p \le f_{\mathrm{act}}$ and upper rank $h = 1 \ge h_{\mathrm{act}}$, and track virtual rank updates $+1, 0, -1$ (full, middle, and drop steps). Define the virtual column-budget density
+\[
+  \rho := p + \frac{N - F}{h}
+\]
+(so $h \rho = N - F + p h \ge |C_0|$ and $F = N + p h - h \rho$), and let $H$ and $a$ denote the cumulative numbers of full steps (including the first row) and middle steps taken so far. Freezing the $|C_0|$-cap at $h \rho$ only enlarges the charge to $c\sqrt{h\rho/N}$, and with frozen charge the virtual next value is nondecreasing and $1$-Lipschitz in $F$ and nonincreasing in $h$; hence updating $F$ by $+p$ (full), $+(\rho - c\sqrt{h\rho/N})_+/2$ (middle), or $+(\rho - p)$ (drop; a drop from actual rank $1$ forces saturation $f_{\mathrm{act}} = N$) preserves $F \le f_{\mathrm{act}}$ and $h \ge h_{\mathrm{act}}$ inductively.
+
+Writing $h$ for the rank before a step, direct substitution shows that $\rho$ updates to $\frac{h}{h + 1}\rho$ on a full step, to $\rho - \frac{1}{2h}(\rho - c\sqrt{h\rho/N})_+$ on a middle step, and stays unchanged on a drop step. Put $Z := \sqrt{H \rho / N}$ and $z_H := \min(1, c H / N)$. We claim that after $H$ full steps and $a$ middle steps,
+\begin{equation}
+  Z \le z_H + (1 - z_H) e^{-a / (4 H)}.
+  \label{eq:sqrt-contraction}
+\end{equation}
+Initially ($H = 1$, $a = 0$, $h = 1$, $F = p$), $\rho = N$ and $Z = 1$, matching the right-hand side. On a full step ($H \mapsto H + 1$), $h \le H$ gives $(H + 1)\frac{h}{h + 1}\rho \le H \rho$, so $Z$ does not increase while $z_H + (1 - z_H)e^{-a/(4H)} = 1 - (1 - z_H)(1 - e^{-a/(4H)})$ does not decrease. On a drop step, neither side changes. On a middle step ($a \mapsto a + 1$), concavity of $\sqrt{\cdot}$ gives $\sqrt{\rho_{\mathrm{new}}} - \sqrt{\rho} \le \frac{\rho_{\mathrm{new}} - \rho}{2\sqrt{\rho}} = -\frac{(\sqrt{\rho} - c\sqrt{h/N})_+}{4 h}$; multiplying by $\sqrt{H/N}$ and using $h \le H$ yields
+\[
+  Z_{\mathrm{new}} \le Z - \frac{(Z - c\sqrt{H h}/N)_+}{4 h} \le Z - \frac{(Z - c H / N)_+}{4 H}.
+\]
+Because the right-hand side is nondecreasing in $Z$, if $c H / N \ge 1$ ($z_H = 1$) then $Z_{\mathrm{new}} \le 1$; otherwise $z_H = c H / N < 1$ and $(Z_{\mathrm{new}} - z_H)_+ \le (1 - \frac{1}{4H})(Z - z_H)_+ \le e^{-1/(4H)}(Z - z_H)_+$, completing the induction for \eqref{eq:sqrt-contraction}.
+
+At group length $m$, the number of drop steps is $H - h = m - H - a$, so $a = m + h - 2H$ with $1 \le H \le m$ and $\max(1, 2H - m) \le h \le H$. For each admissible $(H, h)$, \eqref{eq:sqrt-contraction} bounds the deficiency $N - F = h(\rho - p) = \frac{h}{H}(N Z^2 - p H)$ above by $\frac{h}{H} Y(h)$, where
+\[
+  Y(h) := N\bigl(z_H + (1 - z_H) e^{-(m + h - 2H)/(4 H)}\bigr)^2 - p H.
+\]
+If $c H \ge N$ ($z_H = 1$), then $F \ge \min(N, p H)$ directly (nondecreasing in $H$). Otherwise $Y(h)$ is nonincreasing and convex in $h$ (expanding the square yields a nonnegative combination of $1$, $e^{-a/(4H)}$, and $e^{-a/(2H)}$). Splitting $[\max(1, 2H - m), H]$ into three nearly equal integer subintervals $[l, r]$, bounding $e^{-x}$ above at each endpoint ($x = a/(4H)$) by $(1 + x + x^2/2 + x^3/6)^{-1}$ and rounding $Y$ up to integer heights $y \ge v$, convexity puts $Y(h)$ below the chord on $[l, r]$ and bounds the integral deficiency on $[l, r]$ above by $\lfloor \max_{h \in [l, r]} \frac{h(r y - l v - (y - v) h)}{H(r - l)}\rfloor$. Subtracting the maximum of $0$ and this deficiency bound over all $(H, [l, r])$ from $N$ certifies an exact integer lower bound on $f_p(G)$.
+
+For item~(1), at $k = 20$, $J_{20} = \sqrt{2^{20}} + 1 = 1{,}025$. Combining the long square-root contraction group lines above, the split dynamic-programming lines of Proposition~\ref{prop:thm3a}, and the first two tails $B_1^* \ge \lceil(N^2 - N\sqrt{N})/2\rceil$ and $B_2^* \ge \lceil 6 N^2/25\rceil$ from Lemma~\ref{lem:rank12-tails}, evaluating \eqref{eq:uncapped-crofton} via scaled-radical flooring at integer radical scale $Q = 2^{40}$ over the resulting $82$-line convex lower tail gives exact lower numerator $4{,}859{,}070{,}429{,}945{,}101{,}677$ and, after integer division by $Q$, the conservative integer floor $4{,}419{,}298 > 4{,}408{,}939$ (while the unscaled sum of individually floored radicals is $4{,}419{,}260 > 4{,}408{,}939$).
+
+For item~(2), at $k = 21$, Theorem~\ref{thm:odd-sign-rank} gives $\operatorname{rank}(X) > (10^9/901775000)\sqrt{2^{21}}$, and exact integer squaring verifies $1605^2 \cdot 901775000^2 \le 2^{21} \cdot 10^{18} < 1606^2 \cdot 901775000^2$, so $J_{21} = 1{,}606$. Each of the $25$ long candidate lines uses the square-root contraction group bound \eqref{eq:sqrt-contraction} derived above, and each of the $37$ middle and short unequal candidate lines maximizes the unsplit and split dynamic programs of Proposition~\ref{prop:thm3a} (with $5$-step Gaussian masks at rates $(51, 64, 70, 75, 79)/100$ for $3 \le t \le 14$, the rank-$2$ single-step Gaussian mask $(17334/10000, 2)$ of Lemma~\ref{lem:crofton-primitives}(2) at $t = 2$, dynamic affine-prefix caps $18 \to 15 \to 11$ based on remaining pool size, and exact Pareto pruning). Forming the upper envelope $B_{21,\mathrm{new}}[j] = \max(\{0\} \cup \{b - j d\})$ (on which $59$ of the $62$ candidate lines are active), raising $B[0] = N^2$, $B[1]$ by $B_1^*$, and $B[2]$ by $B_2^*$ from Lemma~\ref{lem:rank12-tails}, and applying \eqref{eq:uncapped-crofton} and \eqref{eq:s-step-chords} via scaled-radical flooring at scale $Q = 2^{40}$ certifies the floors $9{,}506{,}245$ ($s \le 9$), $9{,}444{,}981$ ($s \le 10$), and $9{,}211{,}976$ (arbitrary finite $s$), together with direct verification of the $10$-term numerical copy profile along $(0, 1, 3, 7, 15, 32, 73, 161, 391, 1028, 1606)$.
+
+For item~(3), at $k = 43$, exact squaring verifies $3288870^2 \cdot 901775000^2 \le 2^{43} \cdot 10^{18} < 3288871^2 \cdot 901775000^2$, certifying $J_{43} = 3{,}288{,}871$. Building the convex lower polygon from all seven high-rank configurations of Proposition~\ref{prop:gen-thm3b}(1)--(2) together with the lower-rank uniform lines of Proposition~\ref{prop:gen-thm3b}(3) ($t_0 \in \{3, 7\}$, rates $0.913$ and $0.948$; note that the $t_0 = 7$ line at $m = 30{,}436$ is active at the minimizing second knot $j = 14{,}300$, while the $t_0 = 11$ line at $m = 120$ is active at $i = 57$) and minimizing the sum of individually floored radicals in \eqref{eq:s-step-chords} over all ordered knot pairs certifies $D_{43} = 194{,}195{,}877{,}357{,}349 > 192{,}893{,}786{,}443{,}058$ uniquely at $(57, 14300)$ (at the second-smallest knot pair $(57, 14299)$, the conservative sum of individually floored radicals equals $194{,}195{,}926{,}356{,}573$, while the exact real three-radical sum strictly exceeds it). Evaluating the three radicals at $(57, 14300)$ at high integer scale confirms that their fractional parts sum to approximately $1.294$, so the true floor of the three-radical lower bound equals $194{,}195{,}877{,}357{,}350$.
+
+For item~(4), at $k = 44$, $J_{44} = 2^{22} + 1 = 4{,}194{,}305$ by Lemma~\ref{lem:radial-isotropy}. For $s = 1$, $\lfloor\sqrt{J_{44} N^2}\rfloor = 36{,}028{,}801{,}313{,}931{,}008 > \mathrm{first}_{44}$; for $s = 2$, minimizing $\lfloor\sqrt{i(N^2 - B_i)}\rfloor + \lfloor\sqrt{(J_{44} - i) B_i}\rfloor$ over the $483$ knots of the $t_0 \in \{3, 7, 10\}$ polygon gives $1{,}095{,}622{,}918{,}683{,}440 > \mathrm{first}_{44}$. For $s = 3$, ordering summands by $S_1/R_1 \ge S_2/R_2 \ge S_3/R_3$ places $(x, y) := (\min(R_1, J_{44}),\, \min(R_1 + R_2, J_{44}))$ in the feasible region $x \le y$ of one of the $\binom{483}{2} = 116{,}403$ knot-interval boxes $[i_a, i_{a+1}] \times [i_b, i_{b+1}]$ ($0 \le a \le b \le 481$). On any knot-free off-diagonal cell $C = [a_0, a_1] \times [b_0, b_1]$ with $a_1 \le b_0$ (and likewise on the feasible triangle $C \cap \{x \le y\}$ of each of the $482$ diagonal interval boxes $a = b$), the interpolated tail $B$ is affine on $[a_0, a_1]$ and $[b_0, b_1]$, so each of the three terms in
+\[
+  f(x, y) := \sqrt{x(N^2 - B(x))} + \sqrt{(y - x)(B(x) - B(y))} + \sqrt{(J_{44} - y) B(y)}
+\]
+is the geometric mean of two nonnegative affine functions, hence jointly concave on $C$ (respectively on $C \cap \{x \le y\}$). Thus $f$ attains its minimum over each feasible cell at a feasible vertex (with $x \le y$), eliminating $113{,}764$ of the $116{,}403$ boxes on the $483$-knot polygon (including all $482$ diagonal boxes) and leaving $2{,}639$ off-diagonal boxes all satisfying $x_1 \le 113 < 8659 \le y_0$.
+
+On the upgraded $713$-knot polygon $K_{44,\mathrm{up}}$ (combining Proposition~\ref{prop:gen-thm3b}(1)--(3); at the unique minimizing knot pair $(61, 16020)$, the $t_0 = 11$ line at $m = 132$ is active at $i = 61$ and the $t_0 = 7$ line of Proposition~\ref{prop:gen-thm3b}(3)(b) at $m = 33{,}555$ is active at $j = 16{,}020$, with conservative sum-of-radical-floors $D_{44} = 405{,}063{,}800{,}329{,}215$ and fractional parts summing to approximately $1.955$, giving true floor $405{,}063{,}800{,}329{,}216$), the deterministic subdivision tree processes each of the $2{,}639$ boxes $B_0 = [x_0, x_1] \times [y_0, y_1]$ in two exact phases:
+\begin{enumerate}
+  \item \emph{Knot-aligned partition:} insert all interior knots of $K_{44,\mathrm{up}}$ lying strictly inside $(x_0, x_1)$ or $(y_0, y_1)$ to partition $B_0$ into closed affine subcells $C = [a_0, a_1] \times [b_0, b_1]$.
+  \item \emph{Recursive bisection up to depth $4$ with certified leaf predicates:} on each affine cell $C = [a_0, a_1] \times [b_0, b_1]$, test first the \emph{Bernstein polynomial certificate}: parametrizing $x(u) = (1 - u)a_0 + u a_1$ and $y(v) = (1 - v)b_0 + v b_1$ on $[0, 1]^2$, the radicands $P_1(u) = x(u)(N^2 - B_{\mathrm{up}}(x(u)))$, $P_3(v) = (J_{44} - y(v)) B_{\mathrm{up}}(y(v))$, and $P_2(u, v) = (y(v) - x(u))(B_{\mathrm{up}}(x(u)) - B_{\mathrm{up}}(y(v)))$ are exact rational polynomials of degrees $2$, $2$, and $(2, 2)$. Expanding $P_1, P_3$ in the univariate degree-$2$ Bernstein basis and $P_2$ in the bivariate degree-$(2, 2)$ Bernstein basis yields exact rational lower bounds $m_1, m_2, m_3$ (the minima of the $3$, $9$, and $3$ Bernstein coefficients) by nonnegativity and partition of unity of Bernstein basis polynomials; if $\lfloor\sqrt{m_1}\rfloor + \lfloor\sqrt{m_2}\rfloor + \lfloor\sqrt{m_3}\rfloor \ge \mathrm{first}_{44}$, delete $C$. Second, test the \emph{exact concavity vertex certificate} using the conservative sum-of-radical-floors evaluator $\underline{f}(x, y) := \lfloor\sqrt{x(N^2 - B_{\mathrm{up}}(x))}\rfloor + \lfloor\sqrt{(y - x)(B_{\mathrm{up}}(x) - B_{\mathrm{up}}(y))}\rfloor + \lfloor\sqrt{(J_{44} - y) B_{\mathrm{up}}(y)}\rfloor$ (which sums three separate radical floors and obeys $\underline{f} \le f < \underline{f} + 3$, rather than computing $\lfloor f\rfloor$ directly): delete $C$ if the minimum of $\underline{f}$ over the four corners of $C$ is at least $\mathrm{first}_{44}$. Otherwise, if all four corners satisfy $\underline{f} + 3 < \mathrm{first}_{44}$ (forcing $f < \mathrm{first}_{44}$ at every corner) or $\mathrm{depth} = 4$, mark $C$ as unresolved; else bisect $C$ at the exact rational midpoint along $x$ if $(a_1 - a_0) b_1 \ge (b_1 - b_0) a_1$ and along $y$ otherwise.
+\end{enumerate}
+Every knot split and bisection is audited for exact Cartesian closed-box coverage (including shared faces) and exact rational area equality $\sum \operatorname{area}(\text{child}) = \operatorname{area}(\text{parent})$, yielding the certified counts and area fractions stated in item~(4)(d). Finally, the witness $(R_1, S_1) = (61, N^2 - B_{\mathrm{up}}(61))$, $(R_2, S_2) = (15959, B_{\mathrm{up}}(61) - B_{\mathrm{up}}(16020))$, $(R_3, S_3) = (4178285, B_{\mathrm{up}}(16020))$ satisfies $\sum R_i = J_{44}$, $\sum S_i = N^2$, strict ratio monotonicity $S_1/R_1 > S_2/R_2 > S_3/R_3$, and every compression line of $K_{44,\mathrm{up}}$ while achieving conservative sum-of-radical-floors $D_{44} = 405{,}063{,}800{,}329{,}215$ (true floor $405{,}063{,}800{,}329{,}216$).
+\end{proof}
+
+Table~\ref{tab:crofton-certificates} compiles the exact integer Crofton certificates across all verified frontier regimes.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Exact integer Crofton certificates against the benchmark $\mathrm{first}_k = \lceil 2^{2759k/2500}\rceil$. At $k = 20$ and $k = 21$, the certified floors are computed via scaled-radical flooring at scale $2^{40}$ followed by integer division (at $k = 20$, the unscaled sum of individually floored radicals is $4{,}419{,}260 > 4{,}408{,}939$). At $k = 43$ and $k = 44$ ($s \le 3$), the reported conservative floor is the sum of three individually floored radicals (true floors of the three-radical sums are $194{,}195{,}877{,}357{,}350$ and $405{,}063{,}800{,}329{,}216$, respectively).}
+\label{tab:crofton-certificates}
+\begin{tabular}{@{}rlrrrrl@{}}
+\toprule
+$k$ & Regime & $J$ & Threshold $\mathrm{first}_k$ & Certified floor & Margin / gap & Status \\
+\midrule
+$20$ & Arb.\ $s$ & $1{,}025$ & $4{,}408{,}939$ & $4{,}419{,}298$ & $+10{,}359$ ($+0.23\%$) & Excluded \\
+$21$ & $s \le 9$ & $1{,}606$ & $9{,}474{,}380$ & $9{,}506{,}245$ & $+31{,}865$ ($+0.34\%$) & Excluded \\
+$21$ & $s \le 10$ & $1{,}606$ & $9{,}474{,}380$ & $9{,}444{,}981$ & $-29{,}399$ ($-0.31\%$) & Open \\
+$21$ & Arb.\ $s$ & $1{,}606$ & $9{,}474{,}380$ & $9{,}211{,}976$ & $-262{,}404$ ($-2.77\%$) & Open \\
+$43$ & $s \le 3$ & $3{,}288{,}871$ & $192{,}893{,}786{,}443{,}058$ & $194{,}195{,}877{,}357{,}349$ & $+1{,}302{,}090{,}914{,}291$ & Excluded \\
+$44$ & $s = 1$ & $4{,}194{,}305$ & $414{,}509{,}932{,}367{,}233$ & $36{,}028{,}801{,}313{,}931{,}008$ & $+35{,}614{,}291{,}381{,}563{,}775$ & Excluded \\
+$44$ & $s = 2$ & $4{,}194{,}305$ & $414{,}509{,}932{,}367{,}233$ & $1{,}095{,}622{,}918{,}683{,}440$ & $+681{,}112{,}986{,}316{,}207$ & Excluded \\
+$44$ & $s \le 3$ & $4{,}194{,}305$ & $414{,}509{,}932{,}367{,}233$ & $405{,}063{,}800{,}329{,}215$ & $-9{,}446{,}132{,}038{,}018$ & Open ($2.23\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Exact scope of the remaining Crofton and even-$k$ gaps]
+\label{rem:crofton-open-gaps}
+The surviving primal numerical copy profiles in Theorem~\ref{thm:crofton-exclusions}(2)(c) and~(4)(d) do not construct decompositions of $C_X$; they certify that no finer knot search or box subdivision on the present linear compression envelopes can close $k = 21$ ($s \ge 10$) or $k = 44$ ($s = 3$). At $k = 21$, closing $s = 10$ (remaining $0.31\%$ gap) and arbitrary length (remaining $2.77\%$ gap) requires stronger intermediate rank-$3$ to rank-$15$ tail bounds or a stronger odd-$k$ copy count $J$. At $k = 44$, the remaining $2{,}596 / 116{,}403 = 2.23\%$ of original knot boxes still cover $91.16\%$ of the coarse-grid surviving $2{,}639$-box area; holding the $483$-knot line family fixed and varying only the even-$k$ copy count $J$ fails at $J = \lfloor 1.155\sqrt{N}\rfloor + 1 = 4{,}844{,}422$ ($D = 414{,}502{,}934{,}466{,}672$) and passes at $J = \lfloor 1.156\sqrt{N}\rfloor + 1 = 4{,}848{,}616$ ($D = 414{,}561{,}042{,}958{,}820$). Thus closing $k = 44$ requires stronger compression lines in the active group-size regime, a uniform even-$k$ strict sign-rank separation beyond $W_4$, or a non-envelope method.
+\end{remark}

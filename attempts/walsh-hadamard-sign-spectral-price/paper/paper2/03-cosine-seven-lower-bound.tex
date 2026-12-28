@@ -1,0 +1,642 @@
+\section{Sharp \texorpdfstring{$\cos(2\pi/7)$}{cos(2 pi / 7)} Lower Bound and Degree-\texorpdfstring{$1$}{1} Complete-Block Reduction}
+\label{sec:cosine-seven}
+
+This section establishes the unrestricted $\cos(2\pi/7)\log_2 m$ lower bound for the sign-preserving planar spectral price of Walsh--Hadamard tensors, eliminating the square-root remainder of \cite{shiroshita2026effective} down to $O(\log_2 \log_2 m)$, and then develops the vanishing-ideal reduction framework culminating in the degree-$1$ complete-block reduction and its sign-blind positive-control obstruction.
+
+To avoid colliding with the monomial degree parameter $k = 2^r$ in the commutator proof, throughout Section~\ref{sec:cosine-seven} we denote the Walsh--Hadamard bit length by an integer $m \ge 1$, setting $N := 2^m$, $w := \log_2 m$, and $H_m(x, y) := (-1)^{x \cdot y}$ on $\mathbb{F}_2^m \times \mathbb{F}_2^m$. Place the four unit-square corners in the fixed order $A = (0,0)$, $B = (1,0)$, $A' = (0,1)$, $B' = (1,1)$. For a real $a \times b$ table $Y$, set
+\[
+  C_Y \;:=\; \sum_{i, j} Y_{i, j}\, |i\rangle_A \otimes |j\rangle_B \otimes |i\rangle_{A'} \otimes |j\rangle_{B'}.
+\]
+Fix a homogeneous compatible complex Euclidean plane spectral price system $h$ (existing by ETG Theorem~1.1 and Lemma~5.1; see Section~\ref{sec:intro} and \cite{zhou2026asymptotic,feng2026arithmetic}). Define $F_h(Y) := 2^{h(C_Y)}$ and $U_h(T) := 2^{h(T)/2}$ for any tensor $T$ placed inside the closed unit square $[0, 1]^2$ (with $F_h(0) = U_h(0) = 0$ and $h(0) = -\infty$), together with the normalized excesses
+\[
+  e_h(Y) \;:=\; h(C_Y) - \log_2(a b), \qquad g_h(X) \;:=\; e_h(X) \;=\; h(C_X) - 2m.
+\]
+Write $P := P_{2,\mathbb{R}}$ for the supremum over all compatible real Euclidean plane spectral price systems, $g(X) := P(C_X) - 2m$, and $\sigma_2(H_m) := \inf_{X \text{ strict}} P(C_X)$ over all real strict signings $X$ ($X_{x,y} H_m(x,y) > 0$ entrywise). Retain $\lambda := \cos(2\pi/7)$, $p := 1 - \lambda$, and $c_{\mathrm{gold}} := (\sqrt{5} - 1)/2$.
+
+\subsection{Unit-square calculus and exact cubic isolation of \texorpdfstring{$\cos(2\pi/7)$}{cos(2 pi / 7)}}
+\label{subsec:cosine-seven-calculus}
+
+We first record the working unit-square consequences of the Euclidean plane spectral axioms (ETG and ATG; see Section~\ref{sec:intro} and \cite{zhou2026asymptotic,feng2026arithmetic}) and isolate the geometric constants governing the asymmetric reader at $P_0 = (1, p)$.
+
+\begin{lemma}[Unit-square spectral calculus]
+\label{lem:unit-square-calculus}
+Fix any homogeneous compatible complex Euclidean plane spectral price system $h$.
+\begin{enumerate}
+  \item Tensor products add $h$; local linear maps cannot increase $h$; invertible local basis changes, nonzero scalar rescalings, adjoining or deleting trivial one-dimensional factors, and zero padding preserve $h$. For any nonempty finite site set $S \subset \mathbb{R}^2$ and integer $q \ge 1$, the shared $q$-valued label $\Delta_S(q)$ has price $h(\Delta_S(q)) = W(S)\log_2 q$, where $W(S)$ is half the perimeter of $\operatorname{conv}(S)$ (Euclidean length for a segment, zero for a singleton).
+  \item \emph{(Unit-square folding.)} For tensors $T_1, \dots, T_s$ sharing common output spaces at sites inside $[0, 1]^2$ (possibly constructed with auxiliary sites before contraction),
+  \begin{equation}
+    U_h\!\left(\sum_{j=1}^s T_j\right) \;\le\; \sum_{j=1}^s U_h(T_j).
+    \label{eq:folding-s1}
+  \end{equation}
+  \item \emph{(Midpoint cap and disjoint-group reading.)} For any $a \times b$ table $Y$,
+  \begin{equation}
+    F_h(Y) \;\le\; a b \min(a, b)^{c_{\mathrm{gold}}}.
+    \label{eq:midpoint-s2}
+  \end{equation}
+  For any partition of the rows of $Y$ into disjoint row groups $Y^{(1)}, \dots, Y^{(s)}$, disjoint group reading yields $\sum_{r=1}^s F_h(Y^{(r)}) \le F_h(Y)$, and likewise for disjoint column groups. If $Y$ is zero-free, then $F_h(Y) \ge a b$, so $e_h(Y) \ge 0$.
+  \item \emph{(Flattening-rank bound.)} Any tensor $T$ on $(A, B, A', B')$ with flattening rank $R_1$ across $\{A, A'\}$ versus $\{B, B'\}$ and flattening rank $R_2$ across $\{A, B\}$ versus $\{A', B'\}$ obeys
+  \begin{equation}
+    U_h(T)^2 \;\le\; R_1 R_2.
+    \label{eq:flattening-s3}
+  \end{equation}
+  \item \emph{(Pointwise real-to-complex comparison.)} Every real table $X$ on the unit square obeys $h(C_X) \le P(C_X)$. Any upper bound built from real local linear maps and shared labels holds simultaneously in every compatible real system and hence for $P$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Item~1 is directly ETG Theorem~1.1, Sections~2.1--2.2, Lemma~5.1, and Theorem~5.3. For item~2, adjoining trivial one-dimensional factors at unused corners of $\{A, B, A', B'\}$ yields an output site set whose convex hull is $[0, 1]^2$, with half-perimeter $W([0, 1]^2) = 2$. By ETG equation~(2.3), $T \mapsto 2^{h(T)/2} = U_h(T)$ is additive on direct sums and monotone under local summation of blocks, yielding~\eqref{eq:folding-s1} (including subtraction, and covering output sites on the edges such as $P_0 = (1, p)$).
+
+For item~3, assume without loss of generality that $a \le b$ (otherwise reflect horizontally). Place an auxiliary site at the midpoint $M = (1, 1/2)$ of $B B'$, share the row index $i \in [a]$ across $\{A, A', M\}$ (half-perimeter $(1 + \sqrt{5})/2 = 1 + c_{\mathrm{gold}}$), share $j \in [b]$ along $\{B, M, B'\}$ (length $1$), and contract $Y_{i, j}$ locally at $M$, giving~\eqref{eq:midpoint-s2}. For disjoint row groups $Y^{(r)}$, projecting away unused rows exposes the group index as a readable label on $\{A, A'\}$ (distance $1$); applying ATG Corollary~4.1, equation~(4.2) with probabilities $p_r = F_h(Y^{(r)}) / \sum_u F_h(Y^{(u)})$ over nonzero blocks gives
+\[
+  h(C_Y) \;\ge\; -\sum_r p_r \log_2 p_r + \sum_r p_r \log_2 F_h(Y^{(r)}) \;=\; \log_2 \sum_r F_h(Y^{(r)}).
+\]
+The symmetric argument on $\{B, B'\}$ gives column-group superadditivity; reading singletons (each zero-free entry being a scalar rescaling of a trivial tensor) yields $F_h(Y) \ge ab$.
+
+For item~4, the unit square $((0,0),(1,0),(0,1),(1,1))$ is the coordinatewise midpoint of the two collapsed placements $((0,0),(2,0),(0,0),(2,0))$ (wire of length $2$ carrying rank $R_1$, price $\le 2\log_2 R_1$) and $((0,0),(0,0),(0,2),(0,2))$ (wire of length $2$ carrying rank $R_2$, price $\le 2\log_2 R_2$). Joint convexity of planar prices (ETG Proposition~3.3) yields $h(T) \le \log_2 R_1 + \log_2 R_2$, which is~\eqref{eq:flattening-s3}. For item~5, restricting $h$ to complexifications of real tensors preserves all real compatibility axioms, giving $h(C_X) \le P(C_X)$ pointwise for every real $X$.
+\end{proof}
+
+\begin{proposition}[Reader geometry and cubic isolation of $\lambda = \cos(2\pi/7)$]
+\label{prop:cosine-seven-constants}
+For $0 \le y \le 1$, define the triangle half-perimeter of $\{A, A', (1, y)\}$ by
+\[
+  B(y) \;:=\; \frac{1 + \sqrt{1 + y^2} + \sqrt{1 + (1 - y)^2}}{2},
+\]
+and set $\lambda := \cos(2\pi/7)$, $p := 1 - \lambda$, and $\theta := -B'(p)$. Then:
+\begin{enumerate}
+  \item $\lambda$ is the unique positive root of the cubic $f(x) := 8x^3 + 4x^2 - 4x - 1$, lying strictly in $(3/5, 2/3)$ and satisfying
+  \[
+    \frac{6234898018587335}{10^{16}} \;<\; \lambda \;<\; \frac{6234898018587336}{10^{16}}.
+  \]
+  \item $B(p) = 1 + \lambda$, $0.08835 < \theta < 0.08836$, and $0 < B''(y) < 1$ for every $y \in [0, 1]$.
+  \item The following strict inequalities hold:
+  \begin{gather*}
+    c_{\mathrm{gold}} < \lambda < \frac{5}{8}, \qquad
+    \frac{1}{16} < \theta < \frac{1}{10}, \qquad
+    \frac{1}{1 - \theta} < \frac{10}{9}, \\
+    16\theta > 1, \qquad
+    4\log_2\!\left(\frac{10}{9}\right) < \frac{3}{4}, \qquad
+    \frac{1}{2} - \frac{1}{2\sqrt{2}} > \frac{1}{7}.
+  \end{gather*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Summing all seventh roots of unity and pairing complex conjugates at $x = \cos(2\pi/7) > 0$ gives
+\[
+  1 + 2\cos\!\left(\frac{2\pi}{7}\right) + 2\cos\!\left(\frac{4\pi}{7}\right) + 2\cos\!\left(\frac{6\pi}{7}\right) \;=\; 1 + 2x + (4x^2 - 2) + (8x^3 - 6x) \;=\; f(x) \;=\; 0.
+\]
+For $0 < x \le 1/2$, we have $8x^2 + 4x - 4 \le 0$, so $f(x) = x(8x^2 + 4x - 4) - 1 \le -1 < 0$. For $x \ge 1/2$, $f'(x) = 4(6x^2 + 2x - 1) \ge 6 > 0$, so $f$ is strictly increasing on $[1/2, +\infty)$. Direct rational evaluations give $f(3/5) = -29/125 < 0$ and $f(2/3) = 13/27 > 0$, isolating $\lambda$ uniquely in $(3/5, 2/3)$; evaluating $f$ at the two $16$-digit rational endpoints yields negative and positive rational values respectively.
+
+For item~2, direct polynomial expansion verifies the identity
+\[
+  (x^2 + 3x - 1)^2 - (1 + x^2)\bigl(1 + (1 - x)^2\bigr) \;=\; 8x^3 + 4x^2 - 4x - 1 \;=\; f(x).
+\]
+At $x = \lambda > 3/5$, we have $\lambda^2 + 3\lambda - 1 > 29/25 > 0$, so $\sqrt{1 + \lambda^2}\sqrt{1 + p^2} = \lambda^2 + 3\lambda - 1$. Squaring gives
+\[
+  \bigl(\sqrt{1 + \lambda^2} + \sqrt{1 + p^2}\bigr)^2 \;=\; (1 + \lambda^2) + (2 - 2\lambda + \lambda^2) + 2(\lambda^2 + 3\lambda - 1) \;=\; (1 + 2\lambda)^2,
+\]
+and taking positive square roots yields $\sqrt{1 + \lambda^2} + \sqrt{1 + p^2} = 1 + 2\lambda$, hence $B(p) = (1 + (1 + 2\lambda))/2 = 1 + \lambda$. Differentiating $B(y)$ gives
+\[
+  -B'(y) \;=\; \frac{1}{2}\!\left(\frac{1 - y}{\sqrt{1 + (1 - y)^2}} - \frac{y}{\sqrt{1 + y^2}}\right), \qquad
+  B''(y) \;=\; \frac{1}{2}\!\left((1 + y^2)^{-3/2} + \bigl(1 + (1 - y)^2\bigr)^{-3/2}\right).
+\]
+For every $y \in [0, 1]$, each summand of $B''(y)$ lies in $(0, 1]$, and since $\max(y, 1 - y) \ge 1/2$, at least one summand is at most $(5/4)^{-3/2} = 8/(5\sqrt{5}) < 1$ (as $64 < 125$), giving $0 < B''(y) < 1$. Because $u \mapsto u/\sqrt{1 + u^2}$ is strictly increasing, evaluating at the $16$-digit rational endpoints of $\lambda$ and $p$ via integer square-root bracketing certifies $0.08835 < \theta < 0.08836$.
+
+For item~3, $(2\lambda + 1)^2 > (2 \cdot 0.6234898018587335 + 1)^2 > 5$ gives $\lambda > c_{\mathrm{gold}}$, while $f(5/8) = 1/64 > 0$ gives $\lambda < 5/8$. From $0.08835 < \theta < 0.08836$ we obtain $16\theta > 1.4136 > 1$ and $1/(1 - \theta) < 1/0.91164 < 10/9$. Exact integer arithmetic yields $(10/9)^{16} < 8 = 2^3$, giving $4\log_2(10/9) < 3/4$, and $100 > 98$ gives $10 > 7\sqrt{2}$, hence $\frac{1}{2} - \frac{1}{2\sqrt{2}} = (2 - \sqrt{2})/4 > 1/7$.
+\end{proof}
+
+\subsection{Degree-independent monomial compression and multiplication ceilings}
+\label{subsec:monomial-compression}
+
+Before deriving the commutator lower bound, we prove the degree-independent monomial compression inequality and the planar multiplication ceilings that govern both formal coordinate shifts and vanishing-ideal border reductions.
+
+\begin{lemma}[Degree-independent monomial product compression]
+\label{lem:monomial-compression}
+Let $V$ and $W$ be nonzero finite-dimensional spaces of polynomials in finitely many variables over a field, allowing vector-valued polynomials in $V$ and scalar multipliers in $W$ of total degree at most an integer $r \ge 1$. Put $D := \dim V$, $M := \dim W$, and $Q := \dim\operatorname{span}(W V)$. Then
+\begin{equation}
+  M D \;\le\; Q \binom{\lfloor \log_2 Q \rfloor + r}{r}.
+  \label{eq:compression-general}
+\end{equation}
+In the degree-$1$ case $r = 1$, we additionally have the input-dimension bound
+\begin{equation}
+  M D \;\le\; Q \bigl(\lfloor \log_2 D \rfloor + 1\bigr),
+  \label{eq:compression-deg1}
+\end{equation}
+with no upper bound required on $M$ or $Q$. The same inequalities hold for rational spaces admitting one common nonzero scalar denominator for $V$ and one common nonzero scalar denominator for $W$, with total degree at most $r$ on the cleared multiplier numerators.
+\end{lemma}
+
+\begin{proof}
+First take scalar spaces $V$ and $W$. Echelonize bases of $V$ and $W$ in a multiplicative monomial order (for instance graded lexicographic order), obtaining leading exponent sets $A$ and $B_0$ with $|A| = D$ and $|B_0| = M$. Distinct leading exponents in $A + B_0$ yield linearly independent products in $W V$, so $|A + B_0| \le Q$.
+
+Compress $A$ and $B_0$ one coordinate at a time by replacing every nonempty coordinate fiber of size $u$ by $\{0, 1, \dots, u - 1\}$. Cardinalities are unchanged. In each projected sum fiber, any pair of contributing fibers of sizes $u$ and $v$ originally produced at least $u + v - 1$ distinct sums (the least element of the first fiber added to the second, plus the remaining elements of the first added to the largest of the second); after compression every pair produces $\{0, \dots, u + v - 2\}$, so the union is the longest such interval and the sumset size does not increase. If $A$ and $B_0$ are already downward closed in earlier coordinates, decreasing an earlier coordinate enlarges every fiber in the current coordinate, preserving downward closure. One pass over all coordinates therefore yields downsets $A'$ and $B'$ with $|A'| = D$, $|B'| = M$, $|A' + B'| \le Q$, and every element of $B'$ of total degree at most $r$.
+
+The sumset $S := A' + B'$ is a downset of size at most $Q$. If $z \in S$ has $\ell$ positive coordinates, all $2^\ell$ binary subexponents of $z$ lie in $S$, forcing $2^\ell \le |S| \le Q$ and $\ell \le \lfloor \log_2 Q \rfloor$. In every representation $z = a + b$ with $a \in A'$ and $b \in B'$, the vector $b$ is supported on the $\ell$ positive coordinates of $z$ and has coordinate sum at most $r$, giving at most $\binom{\ell + r}{r} \le \binom{\lfloor \log_2 Q \rfloor + r}{r}$ choices for $b$, each uniquely determining $a = z - b$. Summing over $z \in S$ yields~\eqref{eq:compression-general}.
+
+For vector-valued $V$, order terms first by vector component and then by the monomial order. Scalar multiplication preserves the leading component and adds exponents, so partitioning leading input exponents by component into $A_c$ gives $\sum_c |A_c + B_0| \le Q$; applying the scalar bound per component with the common factor $\binom{\lfloor \log_2 Q \rfloor + r}{r}$ and summing proves~\eqref{eq:compression-general}.
+
+For~\eqref{eq:compression-deg1} at $r = 1$, compress each nonempty component $A_c$ (size $D_c \le D$) together with $B_0$ into downsets $A'_c$ and $B'$, so every $b \in B'$ is either $0$ or a standard unit vector $e_j$. Fix $z \in A'_c + B'$. If $z \in A'_c$, downward closure of $A'_c$ gives $2^{|\operatorname{supp}(z)|} \le D_c \le D$, so $|\operatorname{supp}(z)| \le \lfloor \log_2 D \rfloor$ and $b \in \{0\} \cup \{e_j : j \in \operatorname{supp}(z)\}$ has at most $\lfloor \log_2 D \rfloor + 1$ choices. If $z \notin A'_c$, then $b = 0$ is impossible; picking any representation $z = a_0 + e_{j_0}$ with $a_0 \in A'_c$ yields $|\operatorname{supp}(z)| \le |\operatorname{supp}(a_0)| + 1 \le \lfloor \log_2 D \rfloor + 1$, and $b$ must equal $e_j$ for some $j \in \operatorname{supp}(z)$, again giving at most $\lfloor \log_2 D \rfloor + 1$ representations. Summing over $z$ and $c$ proves~\eqref{eq:compression-deg1}. Clearing one common nonzero denominator per space is an injective linear map preserving $D, M, Q$.
+\end{proof}
+
+\begin{proposition}[Multiplication ceilings and exact staircase-reduction charge]
+\label{prop:reader-ceilings}
+Let $M_{\mathrm{op}}$ be the four-corner tensor with coefficients $[i = i'] M_i(u, v)$ at $(i, u, i', v)$ for $M$ matrices $M_i$ of shape $Q \times D$ (output $u \in [Q]$ at $B$, input $v \in [D]$ at $B'$, tag $i \in [M]$ at $A, A'$).
+\begin{enumerate}
+  \item \emph{(General planar reader bound.)} For every $y \in [0, 1]$,
+  \begin{equation}
+    h(M_{\mathrm{op}}) \;\le\; B(y)\log_2 M + y\log_2 Q + (1 - y)\log_2 D.
+    \label{eq:reader-general}
+  \end{equation}
+  At $y = p = 1 - \lambda$, this gives $h(M_{\mathrm{op}}) - \log_2(M Q) \le \lambda \log_2(M D / Q)$.
+  \item \emph{(Formal multiplication ceiling.)} If $M_1, \dots, M_M$ are multiplication maps of $M$ linearly independent polynomials of degree at most $r$ on a common input space $V$ of dimension $D$ whose full formal product span $W V$ fits inside $Q \le N^r$ output coordinates, then
+  \[
+    h(M_{\mathrm{op}}) - \log_2(M Q) \;\le\; \lambda \log_2\!\left(\frac{M D}{Q}\right) \;\le\; \lambda \log_2\binom{r m + r}{r} \;\le\; r \lambda \log_2\bigl(3(m + 1)\bigr).
+  \]
+  \item \emph{(Opposite-orientation coupled reader.)} For $i \in [M]$, $j \in [J]$, $1 \le \nu \le R$, left matrices $L_{i, j, \nu}$ of shape $Q_L \times D_L$, and right matrices $R_{i, j, \nu}$ of shape $Q_R \times D_R$, the tensor
+  \begin{equation}
+    T_{(i, u), (j, v), (i', s), (j', z)} \;:=\; [i = i'][j = j'] \sum_{\nu=1}^R L_{i, j, \nu}(u, s)\, R_{i, j, \nu}(v, z)
+    \label{eq:coupled-reader}
+  \end{equation}
+  satisfies
+  \[
+    h(T) - \log_2(M J Q_L Q_R) \;\le\; \lambda \log_2\!\left(\frac{M J D_L D_R}{Q_L Q_R}\right) + \log_2 R.
+  \]
+  If the right and left conditional families consist of independent multipliers of degrees at most $r_R, r_L$ with formal product spans fitting $Q_R \le N^{r_R}$ and $Q_L \le N^{r_L}$, then with $s_* := r_L + r_R$,
+  \[
+    \frac{h(T) - \log_2(M J Q_L Q_R)}{s_*} \;\le\; \lambda \log_2\bigl(3(m + 1)\bigr) + \frac{\log_2 R}{s_*}.
+  \]
+  \item \emph{(Exact staircase-reduction charge.)} Suppose $M, D \le N^r$, the multiplier span has dimension $M' \le M$ ($\kappa := M / M' \ge 1$), and the formal product span $W V$ has dimension $Q_f \le M' D \le N^{2r}$ while the actual output space has dimension $Q$ ($\xi := \max(1, Q_f / Q)$). Then
+  \[
+    h(M_{\mathrm{op}}) - \log_2(M Q) \;\le\; r \lambda \log_2\bigl(3(2m + 1)\bigr) + \lambda \log_2(\xi \kappa).
+  \]
+  The charge $+\lambda \log_2(Q_f / Q)$ enters solely through~\eqref{eq:compression-general} when replacing $Q$ by $Q_f$ in $MD/Q = (M'D/Q_f)\kappa(Q_f/Q)$. Running a formal $Q_f$-wire from $(1, p)$ to $B$ and applying reduction locally at $B$ raises the wire cost by $p \log_2(Q_f/Q)$, increasing the total penalty from $\lambda \log_2(Q_f/Q)$ to $\log_2(Q_f/Q)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~1, place a reader at $(1, y)$, share $i \in [M]$ across $\{A, A', (1, y)\}$ (cost $B(y)\log_2 M$), send the output $u \in [Q]$ to $B$ (length $y$) and the input $v \in [D]$ from $B'$ (length $1 - y$), and contract $M_i(u, v)$ locally at $(1, y)$. Evaluating at $y = p$ uses $B(p) - 1 = \lambda$ and $1 - p = \lambda$. For item~2, $Q_f \le Q \le N^r$ gives $\lfloor \log_2 Q_f \rfloor \le rm$, so~\eqref{eq:compression-general} gives $M D / Q \le \binom{r m + r}{r} \le (rm+r)^r / r! \le (e(m+1))^r < (3(m+1))^r$ (using $\ln(r!) \ge \int_1^r \ln x\, dx > r \ln(r/e)$ and $e < 3$).
+
+For item~3, place two readers at $(0, p)$ and $(1, p)$. Since $(0, p)$ lies on segment $A A'$, sharing $i \in [M]$ across $\{A, A', (0, p), (1, p)\}$ has convex hull $\{A, A', (1, p)\}$ of half-perimeter $B(p) = 1 + \lambda$; symmetrically sharing $j \in [J]$ across $\{B, B', (0, p), (1, p)\}$ costs $(1 + \lambda)\log_2 J$. Connect $A$ to $(0, p)$ ($Q_L$-wire, length $p$), $A'$ to $(0, p)$ ($D_L$-wire, length $1 - p$), $B$ to $(1, p)$ ($Q_R$-wire, length $p$), $B'$ to $(1, p)$ ($D_R$-wire, length $1 - p$), and $(0, p)$ to $(1, p)$ (horizontal $R$-wire, length $1$). Contracting $L_{i, j, \nu}$ at $(0, p)$ and $R_{i, j, \nu}$ at $(1, p)$ yields the stated bound, and applying~\eqref{eq:compression-general} to the maximal left and right input dimensions gives the per-copy ceiling. For item~4, applying item~1 at $y = p$ and~\eqref{eq:compression-general} to $(M', D, Q_f)$ with $\lfloor \log_2 Q_f \rfloor \le 2 r m$ gives the first inequality; keeping a $Q_f$-wire from $(1, p)$ to $B$ gives $(1 + \lambda)\log_2 M + (1 - \lambda)\log_2 Q_f + \lambda \log_2 D$, exceeding the previous bound by $(1 - \lambda)\log_2(Q_f / Q)$.
+\end{proof}
+
+\subsection{Short-window commutator and unrestricted \texorpdfstring{$\cos(2\pi/7)$}{cos(2 pi / 7)} lower bound}
+\label{subsec:unrestricted-cosine-seven}
+
+We now eliminate the $O(\sqrt{\log_2 m})$ folding-depth loss of \cite{shiroshita2026effective} by telescoping a single consecutive-variable amplitude $f_s$ over a window of length $O(\sqrt{r})$ and then executing a single depth-$1$ extra-binary-label Weyl commutator at a selected index $t$.
+
+Fix a large integer $r \ge 1$ and put $k := 2^r$. For integer $s \ge 1$, set $n_s := 2^s$, let $V_j(s)$ be the space of homogeneous degree-$j$ polynomials in $n_s$ variables, and define
+\[
+  d_j(s) \;:=\; \binom{n_s + j - 1}{j}, \qquad u_s \;:=\; \log_2 d_k(s), \qquad v_s \;:=\; \log_2 d_{k-1}(s).
+\]
+Put $P_0 := (1, p)$ and let $K_i(s): V_{k-1}(s) \to V_k(s)$ denote multiplication by variable $x_i$ ($i \in [n_s]$). Define $K_{\mathrm{tens}}(s)$ on $\{A, A', B, P_0\}$ with index $i$ at $A, A'$, output in $V_k(s)$ at $B$, and input in $V_{k-1}(s)$ at $P_0$, having coefficient $[i = i'](K_i(s))_{b, a}$. Define the normalized amplitude and window endpoints
+\[
+  f_s \;:=\; U_h(K_{\mathrm{tens}}(s))\, 2^{-(B(p) s + p u_s)/2}, \qquad
+  s_- \;:=\; \left\lfloor \frac{r - 6\sqrt{r}}{1 - \theta} \right\rfloor, \qquad
+  s_+ \;:=\; \left\lceil \frac{r + 6\sqrt{r}}{1 - \theta} \right\rceil.
+\]
+
+\begin{lemma}[Short-window consecutive decrease]
+\label{lem:short-window-decrease}
+For all sufficiently large $r$ and every fixed homogeneous compatible complex Euclidean plane spectral price system $h$, there exists an integer $t$ (which may depend on $h$) with $s_- < t \le s_+$ such that
+\begin{equation}
+  f_{t-1} - f_t \;\ge\; \frac{1}{32\sqrt{r}}.
+  \label{eq:short-window-drop}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Computing $K_{\mathrm{tens}}(s)$ locally at $P_0$ (sharing $i \in [n_s]$ across $\{A, A', P_0\}$ for cost $B(p) s$) and transporting the $V_k(s)$ output from $P_0$ to $B$ (length $p$, cost $p u_s$) yields $h(K_{\mathrm{tens}}(s)) \le B(p) s + p u_s$, hence $f_s \le 1$ for every $s \ge 1$.
+
+Set $z := 1/\sqrt{r}$. By Proposition~\ref{prop:cosine-seven-constants}, $1/(1 - \theta) < 10/9$ and $p > 0.376$, so for all sufficiently large $r$ we have $0 < p - z < p + z < 1$, $r + 1 < s_- \le s_+ < \frac{10}{9} r$, and
+\[
+  s_+ - s_- \;<\; \frac{12\sqrt{r}}{1 - \theta} + 2 \;<\; 14\sqrt{r} + 2 \;\le\; 16\sqrt{r}.
+\]
+Write $M_i$ for multiplication by $x_i$ and $\partial_j$ for partial differentiation in $x_j$, obeying the Weyl commutator $(\partial_j M_i - M_i \partial_j) x^\alpha = [i = j] x^\alpha$ on every monomial $x^\alpha$.
+
+\emph{Lower bound at $s = s_-$.} Apply $\partial_j M_i - M_i \partial_j = [i = j] I$ on $V_k(s)$ with left labels $i, i'$ at $A, A'$, index $j$ at $P_0$, output in $V_k(s)$ at $B$, and input in $V_k(s)$ at $B'$. The resulting tensor is $\Delta_{A, A', P_0}(n_s) \otimes \Delta_{B, B'}(d_k(s))$, with exact price $T := B(p) s + u_s$. For the positive term $\partial_j M_i$, share $i$ across $\{A, A', (1, p+z)\}$ (cost $B(p+z) s$), send the $V_k(s)$ input from $B'$ to $(1, p+z)$ (length $1 - p - z$), multiply by $x_i$ into $V_{k+1}(s)$, send the $V_{k+1}(s)$ intermediate to $P_0$ (length $z$), differentiate at $P_0$ leaving $j$ open, and send the $V_k(s)$ output to $B$ (length $p$). Its price is at most $B(p+z) s + u_s + z\log_2(d_{k+1}(s)/d_k(s))$. By Taylor's theorem with $B'(p) = -\theta$ and $0 < B'' < 1$ (Proposition~\ref{prop:cosine-seven-constants}), $B(p) - B(p+z) \ge \theta z - z^2/2$. Since $s > r$, $d_{k+1}(s)/d_k(s) = (2^s + 2^r)/(2^r + 1) < 2^{s - r + 1}$, so the price saving below $T$ is at least
+\[
+  s\bigl(\theta z - z^2/2\bigr) - z(s - r + 1) \;=\; z\bigl[r - (1 - \theta) s - 1\bigr] - \frac{s z^2}{2}.
+\]
+At $s = s_- \le (r - 6\sqrt{r})/(1 - \theta)$, we have $z[r - (1 - \theta)s_- - 1] \ge 6 - z$ and $s_- z^2/2 = s_-/(2r) < 5/9$, so the saving exceeds $4$ and the normalized $U_h$ contribution is at most $2^{-4/2} = 1/4$. For the negative term $M_i \partial_j$, send $V_k(s)$ from $B'$ to $P_0$ (length $1 - p$), differentiate at $P_0$ leaving $j$ open, and feed $V_{k-1}(s)$ into $K_{\mathrm{tens}}(s)$; its price is at most $h(K_{\mathrm{tens}}(s)) + (1 - p) u_s$, whose normalized $U_h$ ratio against $2^{T/2}$ is exactly $f_s$. Folding via~\eqref{eq:folding-s1} gives $1 \le 1/4 + f_{s_-}$, so $f_{s_-} \ge 3/4$.
+
+\emph{Upper bound at $s = s_+$.} Realize $K_{\mathrm{tens}}(s)$ by sharing $i$ across $\{A, A', (1, p-z)\}$ (cost $B(p-z) s$), sending the $V_{k-1}(s)$ input from $P_0$ to $(1, p-z)$ (length $z$), multiplying by $x_i$ at $(1, p-z)$, and sending the $V_k(s)$ output to $B$ (length $p - z$). Its price is at most $B(p-z) s + p u_s - z(u_s - v_s)$. Here $B(p) - B(p-z) \ge -\theta z - z^2/2$, and $d_k(s)/d_{k-1}(s) = (2^s + 2^r - 1)/2^r \ge 2^{s-r}$ gives $u_s - v_s \ge s - r$. The saving relative to $B(p) s + p u_s$ is at least
+\[
+  z\bigl[(1 - \theta) s - r\bigr] - \frac{s z^2}{2}.
+\]
+At $s = s_+ \ge (r + 6\sqrt{r})/(1 - \theta)$, this exceeds $6 - 5/9 > 4$, yielding $f_{s_+} \le 2^{-4/2} = 1/4$.
+
+Finally, telescoping gives $\sum_{t = s_- + 1}^{s_+} (f_{t-1} - f_t) = f_{s_-} - f_{s_+} \ge 3/4 - 1/4 = 1/2$. Since there are at most $16\sqrt{r}$ terms, at least one integer $t \in (s_-, s_+]$ satisfies~\eqref{eq:short-window-drop}, with no monotonicity assumption on $f_s$.
+\end{proof}
+
+\begin{lemma}[Extra-binary-label commutator at the selected window index]
+\label{lem:extra-bit-commutator}
+Take $t \in (s_-, s_+]$ from Lemma~\ref{lem:short-window-decrease} and put $n := 2^t$. In $n$ variables, let $U \subset V_k(t)$ be the span of degree-$k$ monomials with every coordinate exponent strictly below $16$, and let $U_+ \subset V_{k+1}(t)$ be the span of degree-$(k+1)$ monomials with every coordinate exponent at most $16$. Put $D := \dim U$, $D_+ := \dim U_+$, $\ell := \log_2 D$, and let $\pi: V_k(t) \to U$ be the coordinate monomial projection. For the coordinate multiplication tensor $M_{\mathrm{op}}: U \to U_+$ placed on $(A, B, A', B')$,
+\begin{equation}
+  h(M_{\mathrm{op}}) - \log_2(n D_+) \;\ge\; \lambda r - \log_2 r - 14 - 2p \;>\; \lambda r - \log_2 r - 15.
+  \label{eq:commutator-eval-lb}
+\end{equation}
+Consequently, every real $n \times D_+$ table $Y$ whose evaluation matrix $E_{U_+}$ on $U_+$ is invertible satisfies $e_h(Y) \ge \lambda r - \log_2 r - 14 - 2p > \lambda r - \log_2 r - 15$.
+\end{lemma}
+
+\begin{proof}
+Set $u := u_{t-1}$ and $v := v_{t-1}$. Write each variable index $i \in [n]$ as a pair $(g_0, i_0) \in \{0, 1\} \times [n/2]$, and abbreviate $K_j := K_j(t-1)$. Consider the target tensor
+\[
+  \mathrm{Target} \;:=\; K_{\mathrm{tens}}(t - 1) \otimes \Delta_{A, A', P_0}(2) \otimes \Delta_{B, B'}(D),
+\]
+carrying $i = (g_0, i_0)$ and $i'$ at $A, A'$, $(g, a) \in \{0, 1\} \times V_{k-1}(t-1)$ at $P_0$, $(b, y) \in V_k(t-1) \times U$ at $B$, and $x \in U$ at $B'$. Its exact coefficient satisfies
+\begin{equation}
+  [i = i'][g = g_0](K_{i_0})_{b, a}[y = x]
+  \;=\; [i = i'] \sum_{j \in [n/2]} (K_j)_{b, a}\, \bigl(\pi(\partial_{(g, j)} M_i - M_i \partial_{(g, j)})|_U\bigr)_{y, x},
+  \label{eq:extra-bit-identity}
+\end{equation}
+because $\partial_{(g, j)} M_i - M_i \partial_{(g, j)} = [(g, j) = i] I = [g = g_0][j = i_0] I$ on $V_k(t)$ and $\pi|_U = I_U$. Since $h(\Delta_{A, A', P_0}(2)) = B(p)$ and $h(\Delta_{B, B'}(D)) = \ell$, we have $U_h(\mathrm{Target}) = f_{t-1} 2^{T_1/2}$ where $T_1 := B(p) t + p u + \ell$.
+
+\emph{Positive term ($\pi \partial_{(g, j)} M_i$).} Combine $M_{\mathrm{op}}$ with a $2 d_{k-1}(t-1)$-wire from $P_0$ to $B$ (length $p$, cost $p(1 + v)$) carrying $(g, a)$. Output $(g, a)$ at $P_0$. For any $x \in U$, every exponent of $M_i x$ is at most $16$, so $M_i x \in U_+$. At $B$, contract the $U_+$ output $z'$ of $M_{\mathrm{op}}$ and the wire index $(g, a)$ locally via $\sum_j (K_j)_{b, a} (\pi \partial_{(g, j)})_{y, z'}$ to produce $(b, y)$. The price is at most $h(M_{\mathrm{op}}) + p(1 + v)$.
+
+\emph{Negative term ($\pi M_i \partial_{(g, j)}$).} Combine $K_{\mathrm{tens}}(t)$ (output in $V_k(t)$ at $B$, input $z' \in V_{k-1}(t)$ at $P_0$), a $D$-wire from $B'$ to $P_0$ carrying $x \in U$ (length $1 - p$, cost $(1 - p)\ell$), and a $d_k(t-1)$-wire from $P_0$ to $B$ carrying $b \in V_k(t-1)$ (length $p$, cost $p u$). At $B$, apply $\pi$ locally to produce $y \in U$ alongside $b$; at $P_0$, contract $z', b, x$ locally via $\sum_j (K_j)_{b, a} (\partial_{(g, j)})_{z', x}$ to output $(g, a)$. Its price is at most $h(K_{\mathrm{tens}}(t)) + (1 - p)\ell + p u$. Subtracting $T_1$ gives $(h(K_{\mathrm{tens}}(t)) - B(p) t - p u_t) + p(u_t - \ell)$, so dividing $U_h$ by $2^{T_1/2}$ yields $f_t (d_k(t)/D)^{p/2} \le f_t \sqrt{d_k(t)/D}$ because $d_k(t) \ge D$ and $0 < p < 1$.
+
+Folding~\eqref{eq:extra-bit-identity} inside $[0, 1]^2$ via~\eqref{eq:folding-s1} gives
+\begin{equation}
+  2^{(h(M_{\mathrm{op}}) + p(1 + v) - T_1)/2} \;\ge\; f_{t-1} - f_t \sqrt{\frac{d_k(t)}{D}}.
+  \label{eq:extra-bit-folded}
+\end{equation}
+For $k \ge 16$ and any fixed variable, the fraction of degree-$k$ monomials divisible by its $16$th power is $d_{k-16}(t)/d_k(t) = \prod_{j=0}^{15} \frac{k - j}{n + k - 1 - j} \le (k/n)^{16} = 2^{16(r - t)}$. Union bounding over all $n = 2^t$ variables gives $D / d_k(t) \ge 1 - \eta$ where $\eta := 2^{16 r - 15 t}$. Throughout $(s_-, s_+]$,
+\[
+  16 r - 15 t \;=\; \frac{1 - 16\theta}{1 - \theta}\, r + O(\sqrt{r}),
+\]
+which has strictly negative linear slope by Proposition~\ref{prop:cosine-seven-constants} ($16\theta > 1$). Hence eventually $\eta \le 1/(128\sqrt{r}) \le 1/2$. For $0 \le \eta \le 1/2$, $(1 - \eta)(1 + 2\eta)^2 = 1 + 3\eta - 4\eta^3 \ge 1$, so $\sqrt{d_k(t)/D} \le 1 + 2\eta$. Together with~\eqref{eq:short-window-drop} and $f_t \le 1$, the right side of~\eqref{eq:extra-bit-folded} is at least
+\[
+  f_{t-1} - f_t - 2\eta f_t \;\ge\; \frac{1}{32\sqrt{r}} - \frac{1}{64\sqrt{r}} \;=\; \frac{1}{64\sqrt{r}}.
+\]
+Moreover, $D_+ \le d_{k+1}(t)$ and $D \ge d_k(t)/2$ give $D_+/D \le 2(n + k)/(k + 1) < 2^{t - r + 2}$ (since $t > r$), while $d_k(t-1)/d_{k-1}(t-1) = (2^{t-1} + 2^r - 1)/2^r \ge 2^{t - 1 - r}$ gives $u - v \ge t - r - 1$. Taking $2\log_2$ of~\eqref{eq:extra-bit-folded} and subtracting $t + \log_2 D_+$ yields
+\begin{align*}
+  h(M_{\mathrm{op}}) - \log_2(n D_+)
+  &\ge\; (B(p) - 1) t - \log_2\!\left(\frac{D_+}{D}\right) + p(u - v) - p - 12 - \log_2 r \\
+  &\ge\; \lambda t - (t - r + 2) + p(t - r - 1) - p - 12 - \log_2 r \\
+  &=\; (\lambda - 1 + p) t + (1 - p) r - 14 - 2p - \log_2 r \;=\; \lambda r - \log_2 r - 14 - 2p.
+\end{align*}
+Since $2p < 0.754 < 1$, we have $14 + 2p < 15$, proving~\eqref{eq:commutator-eval-lb}. For any real $n \times D_+$ table $Y$ with invertible evaluation matrix $E_{U_+}$ on $U_+$, applying $E_{U_+}^{-1}$ at $B$ and $E_U^\top$ at $B'$ restricts $C_Y$ to $M_{\mathrm{op}}$ via $M_i|_U = E_{U_+}^{-1} \operatorname{diag}(Y_{i, :}) E_U$, yielding $e_h(Y) \ge h(M_{\mathrm{op}}) - \log_2(n D_+)$.
+\end{proof}
+
+To pass from an invertible cap-$16$ evaluation table $Y$ back to an unrestricted strict Walsh--Hadamard signing $X$ (without requiring any prior minor condition on $X$), we pair Lemma~\ref{lem:extra-bit-commutator} with the XOR-free row-list and disjoint-batch evaluation assembly. Fix $r := \lfloor w - 2\log_2 w \rfloor$, $k = 2^r$, $d := k + 1 = 2^r + 1$, $t \in (s_-, s_+]$ selected by Lemma~\ref{lem:short-window-decrease}, $n = 2^t$, and $q := \lceil t/8 \rceil$. Uniformly across the entire window $(s_-, s_+]$, Proposition~\ref{prop:cosine-seven-constants} yields $t / w \to 1/(1 - \theta) < 10/9$, $s := t - r$ obeying $s/t = \theta + O(1/\sqrt{r}) \in [0.0883, 0.09]$, $d = \Theta(m / w^2)$, $d/n = 2^{-s} + 2^{-t} = o(t^{-2})$, and $\log_2 D_+ \le d \log_2(n + d) = O(m / w) = o(m)$. Moreover, since $q \le t/8 + 1$ and $\log_2(n + 1) \le t + 1$,
+\begin{equation}
+  \limsup_{m \to \infty} \frac{2 q d \log_2(n + 1)}{m} \;\le\; \frac{1}{4(1 - \theta)^2} \;<\; \frac{(10/9)^2}{4} \;=\; \frac{25}{81} \;<\; 1.
+  \label{eq:xor-exponent-cap}
+\end{equation}
+Hence the failure probability that a uniformly random ordered $n$-row list $I \in (\mathbb{F}_2^m)^n$ contains a nonempty zero XOR of size at most $2 q d$ is at most $(n + 1)^{2 q d} / N < 2^{-56 m / 81} = o(1)$ uniformly across the window.
+
+\begin{theorem}[Unrestricted $\cos(2\pi/7)$ lower bound with $O(\log_2\log_2 m)$ remainder]
+\label{thm:cosine-seven}
+Set $\lambda = \cos(2\pi/7) > 0.62348980 > c_{\mathrm{gold}}$. Uniformly for all sufficiently large $m$, every homogeneous compatible complex Euclidean plane spectral price system $h$, and every strict signing $X$ of $H_m$,
+\begin{equation}
+  g_h(X) \;\ge\; \lambda \log_2 m - (5 + 2\lambda)\log_2\log_2 m - 51.
+  \label{eq:cosine-seven-unrestricted}
+\end{equation}
+Consequently, for all sufficiently large $m$,
+\begin{equation}
+  \sigma_2(H_m) - 2m \;\ge\; \lambda \log_2 m - (5 + 2\lambda)\log_2\log_2 m - 51.
+  \label{eq:cosine-seven-sigma}
+\end{equation}
+Moreover, at $r = \lfloor w - 2\log_2 w \rfloor$, $t \in (s_-, s_+]$ from Lemma~\ref{lem:short-window-decrease}, $n = 2^t$, $d = 2^r + 1$, and $q = \lceil t/8 \rceil$, on any ordered $n$-row list $I$ in $\mathbb{F}_2^m$ having no nonempty zero XOR of size at most $2 q d$, every strict signing $T$ of $H_m[I, :]$ on all $N$ columns satisfies $e_h(T) \ge \lambda \log_2 m - (5 + 2\lambda)\log_2\log_2 m - 51$.
+\end{theorem}
+
+\begin{proof}
+Fix a homogeneous compatible complex system $h$ and select $t \in (s_-, s_+]$ by Lemma~\ref{lem:short-window-decrease} at $r = \lfloor w - 2\log_2 w \rfloor$. Set $M_{\mathrm{sf}} := \binom{n}{d}$, $H_{\le d} := \binom{n + d}{d}$, and $S_0 := 2^{17} t^2$. Uniformly across $(s_-, s_+]$, we have $t/w \to 1/(1 - \theta) < 10/9$, $s = t - r$ satisfying $s/t = \theta + O(1/\sqrt{r}) \in [0.0883, 0.09]$, $d = 2^r + 1 = \Theta(m/w^2)$, exponential decay of $d/n = 2^{-s} + 2^{-t}$ (so $d/n = o(t^{-2})$), and $M_{\mathrm{sf}}, D_+ \le H_{\le d} \le (n + 1)^d$, giving $\log_2(4 M_{\mathrm{sf}} S_0 H_{\le d} D_+) \le 3 d(t + 1) + O(\log_2 t) = O(m/w) = o(m)$ and hence $4 M_{\mathrm{sf}} S_0 H_{\le d} D_+ < N$ eventually. By~\eqref{eq:xor-exponent-cap}, a uniformly random ordered $n$-tuple $I \in (\mathbb{F}_2^m)^n$ contains a nonempty zero XOR of size at most $2qd$ with probability at most $(n + 1)^{2qd}/N \le 2^{-56m/81}$ eventually. We prove both the adaptive-pool interpolation transfer (constant loss $57$) and its disjoint-batch sharpening (constant loss $51$) completely from first principles.
+
+\emph{Step 1: Adaptive-pool rank, standard squarefree fractions, and $16$-layer cap-$16$ assembly (constant $57$).}
+We proceed in four self-contained substeps.
+
+\emph{Step 1a (Row-list sampling and weight-duality pool $E$).} For a strict parent $X$, attach a vertical wire of dimension $n N^{n-1}$ at $(A, A')$ (giving exponential price $n N^{n-1} F_h(X)$). Across all $N^n$ ordered $n$-tuples $I \in (\mathbb{F}_2^m)^n$, each row occurs exactly $n N^{n-1}$ times; assigning each occurrence a distinct copy and reading the $N^n$ disjoint list blocks by Lemma~\ref{lem:unit-square-calculus} item~3 gives $\mathbb{E}_I F_h(X[I, :]) \le n F_h(X)/N = n N 2^{g_h(X)}$. By Markov's inequality, the bad event $F_h(X[I, :]) > 16 n N 2^{g_h(X)}$ occurs with probability at most $1/16$, while XOR failure occurs with probability at most $2^{-56m/81} < 1/16$ eventually. Fix an ordered $n$-row list $I = (x_0, \dots, x_{n-1})$ with no nonempty zero XOR of size at most $2qd$ and $F_h(T) \le 16 n N 2^{g_h(X)}$ for $T := X[I, :]$. Put $G := g_h(X)$ for the parent assertion, and put $G := e_h(T)$ (so $F_h(T) = n N 2^G \le 16 n N 2^G$) for the row-list assertion; in both cases $G \ge 0$ by Lemma~\ref{lem:unit-square-calculus} item~3.
+
+We next construct one simultaneous column-weight vector $\nu \in \mathbb{R}_{\ge 0}^N$ satisfying $\sum_{y \in \mathbb{F}_2^m} \nu_y = F_h(T)$ and $F_h(T[:, Q]) \le \sum_{y \in Q} \nu_y$ for every finite ordered column list $Q$ (counting repetitions). For any finite family of nonempty lists $Q_1, \dots, Q_s$ with column multiplicities $a_{y, j}$ and real weights $z_j \ge 0$ obeying $\sum_{j=1}^s a_{y, j} z_j \le 1$ for every $y$, approximating $z_j$ from below by rationals with common denominator $b_*$, attaching a $b_*$-wire at $(B, B')$, allocating disjoint column copies to $b_* z_j$ instances of each $Q_j$, reading those disjoint groups by Lemma~\ref{lem:unit-square-calculus} item~3, and dividing by $b_*$ yields $\sum_j z_j F_h(T[:, Q_j]) \le F_h(T)$. The cone $\{v \in \mathbb{R}^s : v \le a^\top \nu \text{ for some } \nu \ge 0,\; \sum_y \nu_y \le F_h(T)\}$ is closed and convex; strict convex separation would supply $z \ge 0$ with $z \cdot (F_h(T[:, Q_j]))_j > F_h(T)\max_y \sum_j a_{y, j} z_j$, contradicting the packing inequality after normalization. Thus every finite set of column lists admits a solution inside the compact simplex $\{\nu \ge 0 : \sum_y \nu_y \le F_h(T)\}$, and the finite intersection property yields one common vector $\nu$ valid for all finite lists $Q$ simultaneously (evaluating at the full list $\mathbb{F}_2^m$ forces $\sum_y \nu_y = F_h(T)$). Setting $E := \{y \in \mathbb{F}_2^m : \nu_y \le 2 F_h(T)/N\}$ gives $|E| \ge N/2$, and any ordered table of $b$ columns drawn from the positive ray cone $V := \{0\} \cup \{s T[:, y] : s > 0,\, y \in E\}$ (applying each positive scalar at one column corner and zero-padding locally) obeys $F_h \le 2 b F_h(T)/N \le 32 n b 2^G$.
+
+\emph{Step 1b (Simultaneous adaptive-pool squarefree evaluation rank).} For each $d$-subset $A \subseteq [n]$, put $s_A(y) := \prod_{i \in A} H_m(x_i, y)$. Whereas \cite{shiroshita2026effective} paired Forster radial isotropy \cite{forster2002linear} with Demailly--Ein--Lazarsfeld multiplier-ideal subadditivity \cite{demailly2000subadditivity} to control polynomial evaluations, here the $2qd$-wise XOR-free condition combines directly with Forster radial balancing \cite{forster2002linear} and a $2q$-th moment inequality to prove an unconditional simultaneous rank bound: for every nonempty pool $E' \subseteq \mathbb{F}_2^m$ (which may depend adaptively on $I, T, \nu$) and every real $M_{\mathrm{sf}} \times |E'|$ matrix $W$ satisfying $W_{A, y} s_A(y) > 0$ for all $A$ and $y \in E'$ (in particular the raw squarefree product matrix $W_{A, y} = \prod_{i \in A} T_{i, y}$),
+\begin{equation}
+  \frac{\operatorname{rank} W}{M_{\mathrm{sf}}} \;\ge\; (2q - 1)^{-d} \left(\frac{|E'|}{N M_{\mathrm{sf}}}\right)^{\!1/q}.
+  \label{eq:adaptive-rank-lb}
+\end{equation}
+To prove~\eqref{eq:adaptive-rank-lb}, put $u := \operatorname{rank} W \ge 1$. If $u = M_{\mathrm{sf}}$, the right side is at most $1$. Otherwise $0 < u < M_{\mathrm{sf}}$; factor $W = L R$ ($L \in \mathbb{R}^{M_{\mathrm{sf}} \times u}$, $R \in \mathbb{R}^{u \times |E'|}$) and perturb only the rows $\ell_A^\top$ of $L$ slightly inside the open strict-sign neighborhood of $L R$ so that every $u$ rows of $L$ are linearly independent (avoiding finitely many nonzero $u \times u$ minor polynomials). Minimize $\ln \det G(z)$ over $\sum_A z_A = 0$, where $G(z) := \sum_A e^{z_A} \ell_A \ell_A^\top \succ 0$. By Cauchy--Binet, $\det G(z) = \sum_{|J| = u} (\det L_{J, :})^2 \exp(\sum_{A \in J} z_A) \ge \mu \exp(\max_{|J| = u} \sum_{A \in J} z_A)$ with $\mu := \min_{|J| = u} (\det L_{J, :})^2 > 0$. On the zero-sum unit sphere $\{\sum_A z_A = 0,\, \|z\|_2 = 1\}$, the sum of the $u$ largest entries is strictly positive (since $0 < u < M_{\mathrm{sf}}$, equality of their average with $0$ would force all entries equal to $0$), so its continuous minimum $\kappa > 0$ gives $\ln \det G(z) \ge \ln \mu + \kappa \|z\|_2$, guaranteeing a global minimizer $z^*$. Stationarity under $\sum_A z_A = 0$ equates all partial derivatives $e^{z^*_A} \ell_A^\top G(z^*)^{-1} \ell_A$, whose sum is $\operatorname{tr}(G(z^*)^{-1} G(z^*)) = u$; hence each equals $u/M_{\mathrm{sf}}$. Letting $C$ have rows $e^{z^*_A / 2} \ell_A^\top G(z^*)^{-1/2}$ yields $C^\top C = I_u$, so the symmetric orthogonal projector $P := C C^\top$ onto $\operatorname{colspace}(\operatorname{diag}(e^{z^*_A/2}) L)$ obeys $\sum_B P_{AB}^2 = P_{AA} = u/M_{\mathrm{sf}}$. For every $y \in E'$, the rescaled vector $v^{(y)} := \operatorname{diag}(e^{z^*_A/2}) (L R)_{:, y} \in \operatorname{range}(P)$ retains strict sign vector $s(y)$, so
+\[
+  0 \;<\; \|v^{(y)}\|_1 \;=\; \langle s(y), v^{(y)} \rangle \;=\; \langle P s(y), v^{(y)} \rangle \;\le\; \|P s(y)\|_\infty \|v^{(y)}\|_1,
+\]
+forcing $\|P s(y)\|_\infty \ge 1$ for every $y \in E'$.
+
+Next, for independent uniform signs $\epsilon_0, \dots, \epsilon_{n-1} \in \{-1, +1\}$ and any multilinear polynomial $f(\epsilon) = \sum_B c_B \prod_{i \in B} \epsilon_i$, we have $(\mathbb{E}|f|^{2q})^{1/q} \le \sum_B (2q - 1)^{|B|} c_B^2$. Indeed, for any reals $a_0, b_0$ and uniform $\epsilon \in \{-1, +1\}$, $\mathbb{E}_\epsilon (a_0 + \epsilon b_0)^{2q} = \sum_{j=0}^q \binom{2q}{2j} a_0^{2q - 2j} b_0^{2j} \le (a_0^2 + (2q - 1)b_0^2)^q$ because $\binom{2q}{2j}/\binom{q}{j} = \prod_{i=0}^{j-1} \frac{2q - 2i - 1}{2i + 1} \le (2q - 1)^j$; writing $f = g + \epsilon_{n-1} h_0$, applying this conditionally on $\epsilon_{n-1}$, and applying the $L_q$-norm triangle inequality yields $\|f\|_{2q}^2 \le \|g\|_{2q}^2 + (2q - 1)\|h_0\|_{2q}^2$, from which induction on $n$ proves the moment inequality. Holding $P$ fixed and averaging $\sum_A |(P s(y))_A|^{2q}$ over all $y \in \mathbb{F}_2^m$, expanding each $2q$-th power and reducing repeated indices modulo $2$ leaves only empty remainders (mean $1$) and nonempty subsets of size at most $2qd$, which have nonzero XOR by hypothesis on $I$ and hence mean $0$ over $\mathbb{F}_2^m$. The full-cube $2q$-th moment therefore equals the independent-sign $2q$-th moment identically, giving
+\[
+  \frac{|E'|}{N} \;\le\; \sum_A \mathbb{E}_{y \in \mathbb{F}_2^m} \bigl|(P s(y))_A\bigr|^{2q} \;\le\; \sum_A \left((2q - 1)^d \sum_B P_{AB}^2\right)^{\!q} \;=\; M_{\mathrm{sf}} \left((2q - 1)^d \frac{u}{M_{\mathrm{sf}}}\right)^{\!q},
+\]
+which rearranges to~\eqref{eq:adaptive-rank-lb}. For $|E| \ge N/2$, using $M_{\mathrm{sf}} \le 2^{td}$, $2q - 1 \le t/2$ (for $t \ge 4$), and $q \ge t/8$ gives $(2q - 1)^d (2 M_{\mathrm{sf}})^{1/q} \le (t/2)^d 2^{(td + 1)/q} \le (t/2)^d 256^d 2^{1/q} \le (256 t)^d$, so $\operatorname{rank} W \ge M_{\mathrm{sf}}/(256 t)^d$. For Step~2, the sharper bound $M_{\mathrm{sf}} \le (e n / d)^d \le 2^{(s + 2)d}$ (from $(1 + d/n)^n \le e^d$ and $e < 4$) gives $\log_2(4 S_0 M_{\mathrm{sf}}^2)/(qd) \le 16 s / t + o(1) \to 16\theta < 3/2$; since $2^{3/2} < 3$ and $3(2q - 1) \le t$ for $t \ge 9$, every pool with $|E'| \ge N/(4 M_{\mathrm{sf}} S_0)$ obeys $\operatorname{rank} W \ge M_{\mathrm{sf}} / (3(2q - 1))^d \ge M_{\mathrm{sf}} / t^d$ eventually.
+
+\emph{Step 1c (Mean standard squarefree fraction $\ge 1/(4096 t)$).} Order all monomials in $x_0, \dots, x_{n-1}$ by increasing total degree, then increasing lexicographic order from coordinate $0$. Call a monomial \emph{standard} on the ray cone $V$ if its evaluation function on $V$ is linearly independent of all earlier monomials. Multiplying any relation by a monomial preserves strict monomial order, so every divisor of a standard monomial is standard; in particular, the standard squarefree supports form a hereditary family $\mathcal{F}$. Evaluating any degree-$\le d$ relation on $s v \in V$ at $d + 1$ distinct positive scalars $s$ and inverting the univariate Vandermonde matrix separates homogeneous degrees, so the number of standard degree-$d$ monomials equals the full degree-$d$ evaluation rank on $V$, which is at least $M_{\mathrm{sf}}/(256 t)^d$. Letting $f_j$ count standard squarefree supports of size $j$ and counting positive exponent compositions of degree $d$ on each support gives
+\[
+  \sum_{j=1}^d f_j \binom{d - 1}{j - 1} \;\ge\; \frac{M_{\mathrm{sf}}}{(256 t)^d}.
+\]
+Because $\sum_{j=1}^d \binom{d-1}{j-1} = 2^{d-1} < 2^d$, some $j \in \{1, \dots, d\}$ satisfies $f_j \ge M_{\mathrm{sf}}/(512 t)^d$. Since $d/n = o(t^{-2})$, every consecutive binomial ratio up to $d$ satisfies $(n - i + 1)/i \ge (n - d + 1)/d \ge (512 t)^2$ eventually, giving
+\[
+  1 \;\ge\; \frac{f_j}{\binom{n}{j}} \;\ge\; \frac{\binom{n}{d}}{\binom{n}{j}} (512 t)^{-d} \;\ge\; (512 t)^{d - 2j} \;\ge\; (512 t)^{-j},
+\]
+which forces $j \ge d/2$. Let $(A_1, \dots, A_j)$ be a uniformly random ordered listing of a uniformly random standard $j$-set, let $p_i$ be the conditional law of $A_i$ given $A_1, \dots, A_{i-1}$, and let $U_n$ be the uniform law on $[n]$. Because every ordered listing occurs with probability $1/(j! f_j)$, summing expected KL divergences yields
+\[
+  \sum_{i=1}^j \mathbb{E}\bigl[D_{\mathrm{KL}}(p_i \,\|\, U_n)\bigr] \;=\; \ln\!\left(\frac{n^j}{j! f_j}\right) \;\le\; j \ln(1024 t),
+\]
+using $j! \binom{n}{j} \ge (n/2)^j$ eventually. Couple $(A_1, \dots, A_j)$ sequentially with independent uniform draws $(B_1, \dots, B_j)$ from $U_n$: at step $i$, conditional on the joint past, give $(A_i, B_i)$ marginals $(p_i, U_n)$ by placing mass $\min(p_i(x), 1/n)$ on each diagonal entry $(x, x)$ and coupling the disjoint residual masses by their normalized product. For any distribution $p_0$ on $[n]$, Cauchy--Schwarz on $\sqrt{\min(p_0(x), 1/n)}$ and $\sqrt{\max(p_0(x), 1/n)}$ (with $\sum_x \max(p_0(x), 1/n) \le 2$) combined with Jensen's inequality on $\ln(1/\sqrt{n p_0(x)})$ gives
+\[
+  \sum_{x=0}^{n-1} \min\!\left(p_0(x), \frac{1}{n}\right) \;\ge\; \frac{1}{2}\!\left(\sum_{x=0}^{n-1} \sqrt{\frac{p_0(x)}{n}}\right)^{\!2} \;\ge\; \frac{1}{2} \exp\!\bigl(-D_{\mathrm{KL}}(p_0 \,\|\, U_n)\bigr).
+\]
+Applying Jensen's inequality to $\exp(-u)$ across histories and steps $1 \le i \le j$ gives at least $\frac{j}{2}\exp(-\ln(1024 t)) = \frac{j}{2048 t}$ expected matches $A_i = B_i$. All matched positions are pairwise distinct (since $A_1, \dots, A_j$ are distinct) and form a standard subset of $\{B_1, \dots, B_j\}$. Extending the distinct values among $\{B_1, \dots, B_j\}$ uniformly to a $d$-subset $S \subseteq [n]$ yields a permutation-invariant (hence uniform) $d$-subset whose largest standard subset size $Z(S) := \max\{|A| : A \subseteq S,\, A \in \mathcal{F}\}$ satisfies
+\[
+  a_0 \;:=\; \frac{\mathbb{E}_{|S| = d} Z(S)}{d} \;\ge\; \frac{j}{2048 t d} \;\ge\; \frac{1}{4096 t}.
+\]
+
+\emph{Step 1d ($16$-layer cap-$16$ invertible evaluation assembly and constant $57$).} For any $1 \le k_0 \le d$, intersecting a maximizing standard subset of a uniform $d$-set with a uniform $k_0$-subset shows that a uniform $k_0$-subset has expected largest standard subset size at least $a_0 k_0$. Decompose each cap-$16$ degree-$d$ exponent $\beta \in U_+$ into $16$ squarefree layers $\Lambda_{h_0}(\beta) := \{i \in [n] : \beta_i \ge h_0\}$ ($1 \le h_0 \le 16$, total size $d$), and assign $r_0 := 8192 t^2$ independent uniform permutations of $[n]$ to each layer ($S_0 = 16 r_0 = 2^{17} t^2$ slots in total), sampled once for all targets. Pulling each layer's uncovered remainder back through the next slot's permutation and removing a maximizing standard subset's image contracts its conditional expected size by at most $(1 - a_0)$ per step. Hence a fixed target $\beta \in U_+$ retains any uncovered coordinate with probability at most $d(1 - a_0)^{r_0} \le d \exp(-2t) \le 1/n$ (using $d \le n = 2^t$ and $e > 2$). Fix one permutation array $(\pi_\ell)_{\ell=1}^{S_0}$ leaving at most $D_+ / n$ targets uncovered.
+
+Let $P_\ell$ permute coordinates by $(P_\ell v)_{\pi_\ell(i)} = v_i$, and for $0 < \epsilon < 1$ set $D_\epsilon := \operatorname{diag}(\epsilon^{\omega_i})$ with base-$(d + 1)$ weights $\omega_i := (d + 1)^{n - 1 - i}$. Within any degree $h_\ell \le d$, $\omega \cdot \gamma$ strictly increases with lexicographic order on exponents $\gamma$ of degree $h_\ell$. For every standard exponent $\beta^{(\ell)}$ of degree $h_\ell$, linear independence from earlier monomials supplies a finite real linear combination of degree-$h_\ell$ evaluations on $V$ equal to $1$ at $\beta^{(\ell)}$ and $0$ at all earlier exponents of degree $h_\ell$ (using evaluation at $0$ for degree $0$); rescaling by $D_\epsilon$ and dividing by $\epsilon^{\omega \cdot \beta^{(\ell)}}$ converges as $\epsilon \downarrow 0$ to the coordinate unit $e_{\beta^{(\ell)}}$ before permutation. For each covered target $\beta = \sum_{\ell=1}^{S_0} P_\ell \beta^{(\ell)}$ with prescribed slot degrees $h_\ell = |\beta^{(\ell)}|$, extracting the coefficient of $\prod_\ell s_\ell^{h_\ell}$ in $v_+(\sum_\ell s_\ell P_\ell D_\epsilon v_\ell)$ lies in the span of actual evaluations on ray sums at this $\epsilon$ by univariate Lagrange interpolation in each positive scalar $s_\ell \in \{1, \dots, d + 1\}$ (absorbed into $V$). In coordinate $\gamma$, this coefficient is the multilinear sum
+\[
+  \sum_{\substack{\sum_\ell \gamma^{(\ell)} = \gamma \\ |\gamma^{(\ell)}| = h_\ell}} \left(\prod_{i=0}^{n-1} \frac{\gamma_i!}{\prod_\ell \gamma^{(\ell)}_i!}\right) \prod_\ell \bigl(P_\ell D_\epsilon v_\ell\bigr)^{\gamma^{(\ell)}}.
+\]
+Substituting the normalized finite combinations and letting $\epsilon \downarrow 0$ isolates the single split $\gamma^{(\ell)} = P_\ell \beta^{(\ell)}$, giving a positive multinomial multiple of $e_\beta$ (retained by the cap-$16$ coordinates). Thus the minor on the $D_+ - b_0$ covered targets has a nonzero limit as $\epsilon \downarrow 0$; fixing one small $\epsilon > 0$ selects $D_+ - b_0$ actual ray-sum columns whose $U_+$-evaluation vectors are linearly independent after projection onto the covered target coordinates (hence linearly independent in $\mathbb{R}^{D_+}$). Because evaluations on points of support at most $d$ span $\mathbb{R}^{D_+}$ (distinct monomials of degree $d$ are independent on points of support at most $d$ by univariate interpolation), we can extend these $D_+ - b_0$ columns to a basis of $\mathbb{R}^{D_+}$ using $b_0 \le D_+ / n$ real vectors each having at most $d$ nonzero entries, forming an invertible $n \times D_+$ evaluation table $Y$. Each slot table applies $P_\ell$ at $(A, A')$ and $D_\epsilon$ at $A$ to raw rays from $E$ (zero-padded at completion columns), costing at most $32 n D_+ 2^G$ in $F_h$. Grouping the completion table by row ($b_i$ nonzeros in row $i$, $\sum_i b_i \le d b_0$, each nonempty row equivalent to a $b_i$-wire) and folding gives $U_h(C_{\mathrm{comp}}) \le \sum_i \sqrt{b_i} \le \sqrt{n d b_0} \le \sqrt{d D_+}$. Folding all $S_0$ slots and the completion table via~\eqref{eq:folding-s1} and dividing by $\sqrt{n D_+}$ yields
+\[
+  2^{e_h(Y)/2} \;\le\; \sqrt{32}\, 2^{17} t^2\, 2^{G/2} + \sqrt{\frac{d}{n}} \;\le\; 2^{20} t^2\, 2^{G/2}
+\]
+(using $G \ge 0$, $d \le n$, and $4\sqrt{2} < 6$). Taking $2\log_2$ gives $e_h(Y) \le G + 4\log_2 t + 40$. Combining with Lemma~\ref{lem:extra-bit-commutator}~\eqref{eq:commutator-eval-lb} gives $G \ge \lambda r - \log_2 r - 4\log_2 t - 55$. Substituting $r \ge w - 2\log_2 w - 1$, $r \le w$, and $t \le \frac{10}{9} w$ yields
+\[
+  G \;\ge\; \lambda w - (5 + 2\lambda)\log_2 w - \Bigl(55 + \lambda + 4\log_2\!\frac{10}{9}\Bigr) \;>\; \lambda w - (5 + 2\lambda)\log_2 w - 57,
+\]
+using $\lambda < 5/8$ and $4\log_2(10/9) < 3/4$ from Proposition~\ref{prop:cosine-seven-constants}.
+
+\emph{Step 2: Disjoint-batch assembly with zero completion columns and exact constant $51$.}
+To eliminate the factor-$16$ Markov loss, the factor-$2$ pool threshold, and all completion columns, we partition the columns of $T$ into $B_0$ pairwise disjoint batches of $S_0 = 2^{17} t^2$ pairwise disjoint $D_+$-column slots.
+
+\emph{Step 2a (Exponential concentration of hereditary standard faces on small pools).} Fix a passing $2qd$-wise XOR-free row list $I$ and any column pool $E' \subseteq \mathbb{F}_2^m$ of size $|E'| \ge N/(4 M_{\mathrm{sf}} S_0)$. By Step~1b, the squarefree degree-$d$ evaluation rank on $E'$ is at least $M_{\mathrm{sf}} / t^d$. On the ray cone $V(E')$, let $\mathcal{F}$ be the hereditary family of standard squarefree supports, $Z(S) := \max_{A \subseteq S,\, A \in \mathcal{F}} |A|$, $a := d^{-1}\mathbb{E}_{|S| = d} Z(S) > 0$, and $\rho := 1/(16 t)$. For any $1 \le k_0 \le d$, let $Z_{k_0}$ be $Z$ evaluated on the set of distinct values of $k_0$ independent uniform draws from $[n]$. Its expected cardinality is at least $k_0 - \binom{k_0}{2}/n \ge k_0/2$ eventually, so $a k_0 / 2 \le \mathbb{E} Z_{k_0} \le a d$. Deleting draw $i$ produces $Z_{k_0}^{(i)}$ with $Z_{k_0} - Z_{k_0}^{(i)} \in \{0, 1\}$ and $\sum_{i=1}^{k_0}(Z_{k_0} - Z_{k_0}^{(i)}) \le Z_{k_0}$ (only unique occurrences in a fixed maximizing face can decrease $Z_{k_0}$). Tensorization of entropy $\operatorname{Ent}(W) \le \sum_{i=1}^{k_0} \mathbb{E} \operatorname{Ent}_i(W)$ (proved by induction via $\operatorname{Ent}(W) = \mathbb{E}\operatorname{Ent}_1(W) + \operatorname{Ent}(\mathbb{E}_1 W)$ and convexity of $\operatorname{Ent}(W) = \mathbb{E}[W \ln W] - (\mathbb{E} W)\ln(\mathbb{E} W)$), together with $\operatorname{Ent}_i(W) \le \mathbb{E}_i[W\ln(W/b) - W + b]$ at $W = e^{u Z_{k_0}}$ and $b = e^{u Z_{k_0}^{(i)}}$, gives
+\[
+  (\mathbb{E} W)\bigl(u \psi'(u) - \psi(u)\bigr) \;\le\; \sum_{i=1}^{k_0} \mathbb{E}\bigl[W (u - 1 + e^{-u})(Z_{k_0} - Z_{k_0}^{(i)})\bigr] \;\le\; (u - 1 + e^{-u})(\mathbb{E} W) \psi'(u)
+\]
+for every $u \in \mathbb{R}$, where $\psi(u) := \ln \mathbb{E} e^{u Z_{k_0}}$ (using $u - 1 + e^{-u} \ge 0$). Dividing by $\mathbb{E} W > 0$ gives $(1 - e^{-u}) \psi'(u) \le \psi(u)$, so $\psi(u)/(e^u - 1)$ is nonincreasing on $(-\infty, 0)$ and on $(0, +\infty)$ with limit $\mathbb{E} Z_{k_0}$ at $u = 0$; multiplying by $e^u - 1$ yields $\ln \mathbb{E} e^{u Z_{k_0}} \le (e^u - 1)\mathbb{E} Z_{k_0}$ for all $u \in \mathbb{R}$.
+
+Taking $k_0 = d$ and $u = \ln(1/a)$ gives $\mathbb{E}[a^{-Z_d}] \le \exp((1/a - 1) a d) \le e^d$. Since the first $j$ draws hit each of the $f_j$ standard $j$-sets without repetition in disjoint events of probability $j!/n^j$ forcing $Z_d \ge j$, we get $f_j \le e^d (a n)^j / j! \le e^{2d} (a n / d)^j$. Using $M_{\mathrm{sf}} = \binom{n}{d} \ge (n/d)^d$,
+\[
+  \frac{(n/d)^d}{t^d} \;\le\; \frac{M_{\mathrm{sf}}}{t^d} \;\le\; \sum_{j=1}^d \binom{d - 1}{j - 1} f_j \;\le\; e^{2d}\left(1 + \frac{a n}{d}\right)^{\!d},
+\]
+so taking $d$-th roots yields $a \ge e^{-2}/t - d/n > 1/(9 t) - d/n \ge 1/(16 t) = \rho$ eventually. Completing the distinct draws of $Z_{k_0}$ uniformly to a $k_0$-subset $S$ cannot decrease $Z$; setting $u = -1$ (using $1 - e^{-1} > 1/2$ and $\mathbb{E} Z_{k_0} \ge \rho k_0/2$) yields $\mathbb{E}\exp(-Z(S)) \le \exp(-\rho k_0 / 4)$ for every $1 \le k_0 \le d$.
+
+\emph{Step 2b (Zero-completion full coverage across $S_0$ slot pools).} Suppose $S_0 = 16 \cdot (2 r_1)$ slots ($r_1 := 4096 t^2$, two groups of $r_1$ slots per layer) carry possibly distinct pools $E'_1, \dots, E'_{S_0}$ on $I$, each of size at least $N/(4 M_{\mathrm{sf}} S_0)$. Sample independent uniform permutations for all $S_0$ slots. Note that $512 t \le d$ eventually (as $t = O(w)$ and $d = \Theta(m / w^2)$), and every layer $\Lambda_{h_0}(\beta)$ of every target $\beta \in U_+$ has size at most $d$. In one layer:
+\begin{itemize}
+  \item For every $k_0$-subset $S$ with $32/\rho = 512 t \le k_0 \le d$, Markov's inequality and Step~2a give $\Pr(Z_j(S) < \rho k_0/8) \le e^{-\rho k_0/8}$ at each slot $j$, so the probability that at least $r_1/2$ slots of the first group fail is at most $2^{r_1} e^{-\rho k_0 r_1 / 16} \le e^{-\rho k_0 r_1 / 32} = e^{-8 t k_0}$ (since $\rho k_0 \ge 32 > 32\ln 2$ and $\rho r_1/32 = 8t$). Summing over $512 t \le k_0 \le d$ and at most $n^{k_0} < e^{t k_0}$ subsets gives failure probability $< 1/(2^7 - 1)$. Outside this failure, repeatedly picking an unused good slot shrinks any remainder of size in $[512 t, d]$ by at most $(1 - \rho/8)$, needing at most $r_1/2$ steps since $d e^{-\rho r_1 / 16} \le n e^{-\rho r_1 / 16} = 2^t e^{-16 t} < 1$.
+  \item For every $1 \le k_0 < 512 t$ and fixed $k_0$-subset $S$, a slot in the second group contains no usable singleton of $S$ with probability at most $\mathbb{E} e^{-Z_j(S)} \le e^{-\rho k_0 / 4}$. Having fewer than $k_0$ neighbor slots forces at least $r_1 - k_0 + 1 \ge r_1/2$ slots to miss $S$ for some $(k_0 - 1)$-subset of slots; union bounding over $\binom{r_1}{k_0 - 1} \le r_1^{k_0} \le e^{t k_0}$ (for $t \ge 32$) and $n^{k_0} < e^{t k_0}$ subsets gives failure probability at most $\sum_{k_0 \ge 1} e^{(2t - 32t) k_0} < 1/(2^{30} - 1)$ (as $\rho r_1 / 8 = 32 t$). Outside this failure, Hall's marriage condition holds for every small remainder (proved by induction on $k_0$: match any tight proper subset first, or match one element arbitrarily if none is tight), assigning distinct slots to all remaining singletons.
+\end{itemize}
+Across all $16$ layers, total failure probability is at most $16((2^7 - 1)^{-1} + (2^{30} - 1)^{-1}) < 1$. Fixing a passing permutation array covers every target $\beta \in U_+$ with zero uncovered targets. Applying the diagonal scaling $D_\epsilon$ and multilinear coefficient extraction of Step~1d yields fixed invertible row maps $L_j = P_j D_\epsilon$ ($1 \le j \le S_0$) such that the actual vectors $v_+(\sum_{j=1}^{S_0} c_j L_j T[:, y_j])$ ($y_j \in E'_j$, $c_j > 0$) span $\mathbb{R}^{D_+}$ completely, with zero completion columns.
+
+\emph{Step 2c (Greedy extraction of $B_0$ pairwise disjoint batches).} Partition $S_0 \lfloor N/S_0 \rfloor$ column labels of $\mathbb{F}_2^m$ in advance into $S_0$ pairwise disjoint equal slot pools of size $\lfloor N/S_0 \rfloor$, and set
+\[
+  B_0 \;:=\; \left\lfloor \frac{N(1 - 1/(2 M_{\mathrm{sf}}))}{S_0 D_+} \right\rfloor.
+\]
+Since $4 M_{\mathrm{sf}} S_0 H_{\le d} D_+ < N$ gives $S_0 D_+ < N/(4 M_{\mathrm{sf}})$, the floor preserves covering fraction $B_0 S_0 D_+ / N > 1 - 1/M_{\mathrm{sf}}$. Let $v_{\le d}(x) \in \mathbb{R}^{H_{\le d}}$ be the lift of all monomials of degree at most $d$ (including $1$). Construct batches $b = 1, \dots, B_0$ sequentially: at the start of batch $b$, in each slot pool $j$ repeatedly remove temporarily any subset of at most $D_+$ currently unused labels whose deletion strictly lowers $\dim \operatorname{span}\{v_{\le d}(T[:, y])\}$. At most $H_{\le d}$ drops occur per slot, leaving reduced pool $E'_{b, j}$ of size at least
+\[
+  \lfloor N/S_0 \rfloor - (B_0 - 1) D_+ - H_{\le d} D_+ \;\ge\; \frac{N}{2 M_{\mathrm{sf}} S_0} + D_+ - 1 - H_{\le d} D_+ \;>\; \frac{N}{4 M_{\mathrm{sf}} S_0},
+\]
+such that removing any subset of at most $D_+$ labels from $E'_{b, j}$ preserves $\operatorname{span}\{v_{\le d}(T[:, y]) : y \in E'_{b, j}\}$. Apply Step~2b to $(E'_{b, 1}, \dots, E'_{b, S_0})$ to obtain fixed invertible row maps $L_{b, 1}, \dots, L_{b, S_0}$ whose ray sums span $\mathbb{R}^{D_+}$. Build the $D_+$ columns of batch $b$ greedily: after selecting fewer than $D_+$ independent columns and withholding their used labels from each $E'_{b, j}$, every slot retains its full $v_{\le d}$-span. Because for fixed positive $(c_1, \dots, c_{S_0})$ each coordinate of $v_+(\sum_j c_j L_{b, j} T[:, y_j])$ has degree at most $d$ in each slot separately, it factors linearly through $\bigotimes_{j=1}^{S_0} v_{\le d}(T[:, y_j])$; unchanged individual $v_{\le d}$-spans therefore preserve the full span $\mathbb{R}^{D_+}$ over all unused tuples, yielding the next independent column. After $D_+$ columns are completed, restore all temporarily pruned labels and permanently retire only the $D_+$ chosen labels per slot. Every raw column of $T$ is used at most once across all $B_0$ batches and all $S_0$ slots.
+
+\emph{Step 2d (Disjoint-slot reading and exact constant tracing to $51$).} On any passing $2qd$-wise XOR-free row list $I$, each batch $b \in \{1, \dots, B_0\}$ forms an invertible $n \times D_+$ evaluation table $Y_b = \sum_{j=1}^{S_0} Z_{b, j}$ from pairwise disjoint $D_+$-column lists $Q_{b, j}$ of $T$ (with $Z_{b, j}$ produced locally from $T[:, Q_{b, j}]$ by applying $P_{b, j} D_\epsilon$ at $A$, $P_{b, j}$ at $A'$, and positive column coefficients at $B$), obeying $e_h(Y_b) \ge L_* := \lambda r - \log_2 r - 14 - 2p$ by Lemma~\ref{lem:extra-bit-commutator}~\eqref{eq:commutator-eval-lb}. Applying Proposition~\ref{prop:disjoint-slot-height} at full row height $a = n$ with $S = S_0 = 2^{17} t^2$ ($2\log_2 S_0 = 34 + 4\log_2 t$) and $B_0 S_0 D_+ / N > 1 - 1/M_{\mathrm{sf}}$ gives on every passing row list $I$:
+\[
+  e_h(T) \;\ge\; L_* - 34 - 4\log_2 t + \log_2\!\left(1 - \frac{1}{M_{\mathrm{sf}}}\right).
+\]
+For a strict parent $X$, averaging $F_h(X[I, :]) \ge 0$ over all $N^n$ ordered $n$-tuples $I$ via $\mathbb{E}_I F_h(X[I, :]) \le n N 2^{g_h(X)}$ and retaining only the passing lists (whose total probability is at least $1 - 2^{-56m/81}$) yields
+\[
+  g_h(X) \;\ge\; L_* - 34 - 4\log_2 t + \log_2\!\left(1 - \frac{1}{M_{\mathrm{sf}}}\right) + \log_2\!\left(1 - 2^{-56 m / 81}\right).
+\]
+Eventually both success factors exceed $31/32$; since $(31/32)^{20} > 1/2$, we have $\log_2((31/32)^2) > -1/10$. Substituting $r \ge w - 2\log_2 w - 1$, $r \le w$, and $t \le \frac{10}{9} w$ (with $2p + \lambda = 2 - \lambda$, $\lambda > 0.62348980$, and $4\log_2(10/9) < 3/4$ by Proposition~\ref{prop:cosine-seven-constants}), the total subtracted constant is at most
+\[
+  14 + 2p + 34 + \frac{1}{10} + \lambda + 4\log_2\!\left(\frac{10}{9}\right) \;=\; 50 - \lambda + \frac{1}{10} + 4\log_2\!\left(\frac{10}{9}\right) \;<\; 50.23 \;<\; 51,
+\]
+proving~\eqref{eq:cosine-seven-unrestricted} and the row-list assertion (where omitting the second failure term only tightens the constant).
+
+\emph{Step 3: Pointwise deduction of~\eqref{eq:cosine-seven-sigma}.} Fix one homogeneous compatible complex plane system $h$ (existing by ETG Theorem~1.1). For every $m$ beyond the uniform threshold of~\eqref{eq:cosine-seven-unrestricted} and every strict real parent $X$ of $H_m$, Lemma~\ref{lem:unit-square-calculus} item~5 gives $P(C_X) - 2m \ge h(C_X) - 2m = g_h(X) \ge \lambda w - (5 + 2\lambda)\log_2 w - 51$. Taking the infimum over all strict real $X$ after this pointwise comparison (never carrying $h$-dependent choices of $t$ or $Y$ between systems) proves~\eqref{eq:cosine-seven-sigma}.
+\end{proof}
+
+When a strict parent already satisfies actual evaluation minor nonvanishing, the transfer simplifies completely with no XOR loss and constant $-18$. For a rectangular table, say the \emph{minor condition of order $L$} holds in both orientations if for every nonempty row subset, every $b$ distinct monomials in those variables each of support size at most $L$ (with arbitrary nonnegative exponents), and every $b$ distinct columns, the $b \times b$ evaluation matrix is nonsingular (and symmetrically on the transpose). Denote by $\mathcal{G}_{m, L}$ the class of strict $N \times N$ Walsh--Hadamard parents satisfying this condition.
+
+\begin{proposition}[Direct bound on $\mathcal{G}_{m, L}$]
+\label{prop:direct-gml}
+Set $r := \lfloor w - \log_2 w - 1 \rfloor$ and assume $L \ge 2^r + 1$. Uniformly for all sufficiently large $m$, every homogeneous compatible complex system $h$, and every $X \in \mathcal{G}_{m, L}$,
+\[
+  g_h(X) \;\ge\; \lambda w - (1 + \lambda)\log_2 w - 18.
+\]
+\end{proposition}
+
+\begin{proof}
+Choose $t \in (s_-, s_+]$ from Lemma~\ref{lem:short-window-decrease} at $r = \lfloor w - \log_2 w - 1 \rfloor$. Since $d = 2^r + 1 \le m/(2w) + 1$ and $t \le \frac{10}{9} w$ eventually, $\log_2 D_+ \le d t \le \frac{5}{9} m + O(w) \le m - 1$, so $D_+ \le N/2$. Partition the $N$ rows into $N / 2^t$ disjoint groups of $2^t$ and the $N$ columns into $\lfloor N / D_+ \rfloor$ disjoint groups of $D_+$ (retaining at least $N/2$ columns). Because $d \le L$, every resulting $2^t \times D_+$ submatrix has invertible evaluation on $U_+$ and satisfies $e_h \ge \lambda r - \log_2 r - 15$ by~\eqref{eq:commutator-eval-lb}. Applying disjoint row-group and column-group reading (Lemma~\ref{lem:unit-square-calculus} item~3) loses at most $1$ bit from discarded columns, giving $g_h(X) \ge \lambda r - \log_2 r - 16$. Using $r \ge w - \log_2 w - 2$ and $2\lambda < 2$ yields the claim.
+\end{proof}
+
+\subsection{Reciprocal minor perturbation and inexpensive strict grids}
+\label{subsec:recip-perturbation}
+
+To transfer lower bounds between unrestricted strict parents and $\mathcal{G}_{m, L}$ (and to construct the positive control in Theorem~\ref{thm:deg1-reduction}), we construct a simultaneous real-root reciprocal perturbation with explicit rectangular cost.
+
+\begin{proposition}[Simultaneous real-root reciprocal perturbation]
+\label{prop:recip-perturbation}
+Fix a zero-free real $N \times N$ table $X$ and an integer $L \ge 1$. There exist arbitrarily small sign-preserving perturbations
+\[
+  X' \;=\; X + \varepsilon(Z_1 + Z_2), \qquad (Z_1)_{x, y} \;=\; \frac{1}{Q_y(a_x)}, \qquad (Z_2)_{x, y} \;=\; \frac{1}{D_x(v_y)},
+\]
+with $\varepsilon > 0$, distinct positive integer nodes $a_x$ and $v_y$, and degree-$L$ real polynomials $Q_y$ (respectively $D_x$) having pairwise disjoint simple negative real roots across columns (respectively rows), such that $X'$ satisfies the minor condition of order $L$ in both orientations. Simultaneously in every system $h$ and for $P$, each of $Z_1$ and $Z_2$ satisfies $U_h(C_{Z_i})/N \le m\sqrt{2L}$. On any $a$ distinct rows and $b$ distinct columns with $2 \le a \le a L \le b$, the restricted tables $Z'_1, Z'_2$ satisfy
+\begin{equation}
+  \frac{U_h(C_{Z'_1})}{\sqrt{a b}} \;\le\; 2\lceil \log_2 a \rceil \sqrt{L}, \qquad
+  \frac{U_h(C_{Z'_2})}{\sqrt{a b}} \;\le\; 2\lceil \log_2(a L) \rceil \sqrt{L}.
+  \label{eq:rect-recip-bounds}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Each requested evaluation determinant is a nonzero polynomial in the table entries whose monomials touch at most $L$ cells per column (or per row in the transpose). Any $L$-sparse column supported on $S$ ($|S| \le L$) is a limit of $1/Q_y(a_x)$ by interpolating the prescribed reciprocals on $S$ and adding $C (z + 1)^{L - |S|} \prod_{x \in S} (z - a_x)$ as $C \to +\infty$ with tiny perturbations keeping roots simple and disjoint. Thus each cleared evaluation determinant on $X + \varepsilon(Z_1 + Z_2)$ is a nonzero polynomial in $\varepsilon$ and the polynomial coefficients of $Q_y, D_x$. Picking an open parameter box around degree-$L$ polynomials with pairwise disjoint simple negative real roots (isolated by sign changes on disjoint negative intervals, avoiding all positive integer nodes) and choosing small $\varepsilon > 0$ preserving all signs of $X$, successive choices algebraically independent over the countable field generated by $X$ and the nodes avoid all countably many cleared determinant numerators simultaneously.
+
+For the first bound in~\eqref{eq:rect-recip-bounds}, pad columns of $Z'_1$ to $b' := 2^{\lceil \log_2 b \rceil} < 2b$ with fresh valid denominators and form nested dyadic column blocks of sizes $u = 1, 2, 4, \dots, 2^{\lceil \log_2 a \rceil} \le b'$. In each block $K$ of size $u$, for $z \in K$ let $P_z$ be the unique polynomial of degree below $u L$ taking value $[y = z]$ at every root of $Q_y$ for $y \in K$. Define $(V_u)_{x, y, x, z} := ([y = z] - P_z(a_x))/Q_y(a_x)$ for $y, z \in K$ (zero across distinct blocks), so $V_1 = 0$ by divisibility, and set the top level equal to $C_{Z'_1}$. Each telescoping difference $V_u - V_{u/2}$ has left-right flattening rank $R_1 \le u L$ (nested polynomial degrees $< u L$, and row diagonal size $a \le u$ at the top step) and bottom-top flattening rank $R_2 \le 2 a b' / u$ (the parent residual column vector at fixed $x$ equals the sum of zero-padded child vectors). Applying~\eqref{eq:flattening-s3} yields $U_h(V_u - V_{u/2}) / \sqrt{a b} \le \sqrt{u L \cdot 2 a b' / (u a b)} < 2\sqrt{L}$. Folding $\lceil \log_2 a \rceil$ steps by~\eqref{eq:folding-s1} and projecting away padded columns gives the first inequality in~\eqref{eq:rect-recip-bounds}; on the full $N \times N$ square ($b' = N$), the same bound gives $m\sqrt{2L}$.
+
+For $Z'_2$, simplicity of the $L$ roots $\rho$ of $D_x$ gives the exact partial-fraction identity $1/D_x(v) = \sum_{D_x(\rho) = 0} 1/(D'_x(\rho)(v - \rho))$. Expanding the $a$ rows into $a L$ rows indexed by $(x, \rho)$ with distinct nodes $\rho$ and degree-$1$ coprime column polynomials $v_y - z$, the first estimate at degree $1$ bounds the expanded $a L \times b$ table by $2\lceil \log_2(a L)\rceil\sqrt{a L b}$. Merging $(x, \rho) \mapsto x$ at both left corners and placing $1/D'_x(\rho)$ on one left local map recovers $C_{Z'_2}$; dividing by $\sqrt{a b}$ yields the second inequality of~\eqref{eq:rect-recip-bounds}.
+\end{proof}
+
+\begin{remark}[Disjoint spanning lists and inexpensive strict grids]
+\label{rem:inexpensive-grid}
+On the large schedule $t = \lfloor m^{1/4} \rfloor$, $n = 2^t$, $d = \lfloor m^{1/3} \rfloor$, $q = \lceil t/8 \rceil$, and $D_+ = \dim U_+$, any row and column pools of size at least $2N/3$ admit disjoint ordered spanning row groups $I_a$ (size $n$, excluding zero XORs through $2 q d$) and column groups $J_b$ (size $D_+$) leaving $o(N)$ points unused, such that apart from a reserved $m$-element binary basis per group, every $I_a$ lies in one coset of a fixed $\lfloor m/2 \rfloor$-dimensional subspace $V \subset \mathbb{F}_2^m$ and every $J_b$ lies in one coset of $V^\perp$. On $X_* = H_m + \varepsilon(Z_1 + Z_2) \in \mathcal{G}_{m, L}$ ($d \le L \le m$, $0 < \varepsilon \le 1$), $g_h(X_*) = \Theta(m)$ uniformly, every submatrix $X_*[I_a, J_b]$ is an invertible cap-$16$ evaluation basis, yet on any union rectangle $Y$ of $P_0$ row groups and $Q_0$ column groups ($P_0, Q_0 \le \operatorname{poly}(m)$, shape $a = P_0 n$ by $b = Q_0 D_+$),
+\[
+  \frac{U_h(C_Y)}{\sqrt{a b}} \;\le\; (P_0 Q_0)^{c_{\mathrm{gold}}/2} + m\sqrt{\frac{P_0}{n}} + m\sqrt{\frac{Q_0}{D_+}} + 8 t \sqrt{L},
+\]
+so a single rectangle ($P_0 = Q_0 = 1$, $L = d = \lfloor m^{1/3} \rfloor$) satisfies $e_h(Y) \le \frac{5}{6}\log_2 m + O(1)$ uniformly in $h$ and for $P$.
+
+Indeed, both $n$ and $D_+ \le (n+1)^d$ grow super-polynomially in $m$ while $\log_2 n, \log_2 D_+ = o(m)$, so reserving disjoint $m$-element $\mathbb{F}_2$-bases for all $\lfloor |\text{pool}| / b_0 \rfloor$ planned groups ($b_0 \in \{n, D_+\}$) consumes at most $m N / b_0 = o(N)$ points and keeps strictly more than $N/2$ supply points (hence outside every proper subspace of $\mathbb{F}_2^m$) at every step. Extending each row group greedily inside a single coset of $V$ forbids at most $C := (n+1)^{2 q d} = 2^{O(m^{5/6})} = 2^{o(m)}$ XORs of size at most $2 q d - 1$; every coset with more than $C + n$ supply points completes a group, leaving at most $2^{\lceil m/2\rceil}(C + n) + o(N) = o(N)$ unused points (and identically for columns in cosets of $V^\perp$ at threshold $D_+$). For $g_h(X_*) = \Theta(m)$, fix one $f$ where Theorem~\ref{thm:cosine-seven} gives $g_h(H_f) \ge 1$ uniformly; tensor concatenation $H_m = H_f^{\otimes \lfloor m/f \rfloor} \otimes H_{m \bmod f}$ yields $g_h(H_m) \ge \lfloor m/f \rfloor$, so reverse folding against $U_h(C_{\varepsilon(Z_1 + Z_2)})/N \le 2m\sqrt{2L}$ (Proposition~\ref{prop:recip-perturbation}) gives $g_h(X_*) = \Omega(m)$, while~\eqref{eq:midpoint-s2} gives $g_h(X_*) \le c_{\mathrm{gold}} m$. On core coordinates $x = \alpha_i + v$ ($v \in V$) and $y = \beta_j + w'$ ($w' \in V^\perp$), $H_m(x, y) = (-1)^{\alpha_i \cdot \beta_j + v \cdot \beta_j}(-1)^{\alpha_i \cdot w'}$ is realized by sharing $i \in [P_0]$ across $\{A, A', (0, 1/2), (1, 1/2)\}$ (convex hull half-perimeter $1 + c_{\mathrm{gold}}$), $j \in [Q_0]$ symmetrically across $\{B, B', (0, 1/2), (1, 1/2)\}$, within-group row labels along $\{A, (0, 1/2), A'\}$, and within-group column labels along $\{B, (1, 1/2), B'\}$, contracting $(-1)^{\alpha_i \cdot \beta_j + v \cdot \beta_j}$ at $(0, 1/2)$ and $(-1)^{\alpha_i \cdot w'}$ at $(1, 1/2)$ for normalized square-root cost $\le (P_0 Q_0)^{c_{\mathrm{gold}}/2}$. Folding the $m P_0$ reserved rows (cost $\le m P_0\sqrt{b}$), the $m Q_0$ reserved columns on remaining rows (cost $\le m Q_0\sqrt{a}$), and $\varepsilon(Z_1 + Z_2)$ via~\eqref{eq:rect-recip-bounds} (where $\lceil \log_2 a \rceil, \lceil \log_2(a L) \rceil \le 2 t$ and $a L \le b$ eventually, contributing $\le 8 t \sqrt{L}$) yields the display.
+\end{remark}
+
+\subsection{Vanishing-ideal reduction operators and clean-boundary border ceiling}
+\label{subsec:vanishing-ideal-border}
+
+Let $Y$ be a real $n \times b$ table with columns $y^{(1)}, \dots, y^{(b)} \in \mathbb{R}^n$, let $\mathcal{B} = (m_1, \dots, m_b)$ be a list of $b$ distinct monomials in $n$ variables, and assume the $b \times b$ evaluation matrix $E$ with entries $E_{c, u} := m_u(y^{(c)})$ is nonsingular. Define the coordinate multiplication operators on $\mathbb{R}[x_1, \dots, x_n] / I(\mathcal{P})$ (where $\mathcal{P} = \{y^{(1)}, \dots, y^{(b)}\}$ and $I(\mathcal{P})$ is its vanishing ideal) by
+\[
+  A_i \;:=\; E^{-1} \operatorname{diag}(Y_{i, :}) E \quad (1 \le i \le n), \qquad
+  A_{\mathrm{tens}}(i, u, i', v) \;:=\; [i = i'] (A_i)_{u, v}
+\]
+placed at $(A, B, A', B')$. Applying the invertible local maps $E^{-1}$ at $B$ and $E^\top$ at $B'$ gives $h(A_{\mathrm{tens}}) = h(C_Y)$ identically in every system $h$ and for $P$, together with $E A_i = \operatorname{diag}(Y_{i, :}) E$, $[A_i, A_j] = 0$, and $q(A_1, \dots, A_n) = E^{-1} \operatorname{diag}(q(y^{(1)}), \dots, q(y^{(b)})) E$ for every polynomial $q$ (so $q(A) = 0 \iff q \in I(\mathcal{P})$). Note that using distinct conjugators $E_i \ne E$ breaks both local map validity at $B, B'$ (since $E_i$ depends on $i$) and commutativity $[A_i, A_j] = 0$.
+
+Call $\mathcal{B}$ \emph{clean-boundary} if $\mathcal{B} = \mathcal{B}_{\mathrm{int}} \sqcup \mathcal{B}_{\mathrm{bd}}$ satisfies: (a) $x_i v \in \mathcal{B}$ for all $v \in \mathcal{B}_{\mathrm{int}}$ and $i \in [n]$; and (b) $x_i v \notin \mathcal{B}$ for all $v \in \mathcal{B}_{\mathrm{bd}}$ and $i \in [n]$. Let $\partial \mathcal{B} := \{x_i v : i \in [n],\, v \in \mathcal{B}_{\mathrm{bd}}\}$ (size $Q_{\mathrm{bd}} := |\partial \mathcal{B}|$), $D_{\mathrm{bd}} := |\mathcal{B}_{\mathrm{bd}}|$, and let $R_{\mathrm{bd}} := E^{-1} E_{\partial \mathcal{B}}$ be the $b \times Q_{\mathrm{bd}}$ joint border reduction matrix (rank $\rho := \operatorname{rank}(R_{\mathrm{bd}}) \le \min(b, Q_{\mathrm{bd}})$). Then $A_i = S_i + B_i$ splits into the $Y$-independent standard shift $(S_i)_{u, v} = [x_i v \in \mathcal{B}][u = x_i v]$ and the border reduction $B_i = R_{\mathrm{bd}} \Sigma_i$, where $(\Sigma_i)_{w, v} = [x_i v \in \partial \mathcal{B}][w = x_i v]$. Write $A_{\mathrm{tens}} = S_{\mathrm{tens}} + B_{\mathrm{tens}}$. (By contrast, uniformly capped staircases with $1 \le \mathrm{cap} < e$ and $n \ge 2$ are not clean-boundary.)
+
+\begin{proposition}[Clean-boundary border-map ceiling and high-degree staircase barrier]
+\label{prop:border-ceiling}
+Let $\mathcal{B}$ be a clean-boundary monomial basis of size $b \le N$ in $n$ variables on a real $n \times b$ table $Y$ with invertible evaluation matrix $E$.
+\begin{enumerate}
+  \item If $Y$ is zero-free and satisfies the minor condition of order $L \ge \max_{w \in \partial \mathcal{B}} |\operatorname{supp}(w)|$, then $\rho = \min(b, Q_{\mathrm{bd}})$; even from zero-freeness and $\det(E) \ne 0$ alone, $\rho \ge D_{\mathrm{bd}}$.
+  \item The standard-shift tensor obeys
+  \begin{equation}
+    h(S_{\mathrm{tens}}) - \log_2(n b) \;\le\; \lambda \log_2\!\left(\frac{n |\mathcal{B}_{\mathrm{int}}|}{b}\right) \;\le\; \lambda \log_2\bigl(\lfloor \log_2 b \rfloor + 1\bigr) \;\le\; \lambda \log_2(m + 1).
+    \label{eq:b1-shift}
+  \end{equation}
+  \item For every $y \in [0, 1]$ (with $D_{\mathrm{bd}}, \rho \ge 1$),
+  \[
+    h(B_{\mathrm{tens}}) - \log_2(n b) \;\le\; \bigl(B(y) - 1\bigr)\log_2 n - y\log_2\!\left(\frac{b}{\rho}\right) - (1 - y)\log_2\!\left(\frac{b}{D_{\mathrm{bd}}}\right).
+  \]
+  In particular, at $y = p$ and $y = 1/2$ respectively:
+  \begin{align}
+    h(B_{\mathrm{tens}}) - \log_2(n b) &\le\; \lambda \log_2\!\left(\frac{n D_{\mathrm{bd}}}{b}\right) - (1 - \lambda)\log_2\!\left(\frac{b}{\rho}\right) \notag \\
+    &\le\; \lambda \log_2(m + 1) + \lambda \log_2\!\left(\frac{Q_{\mathrm{bd}}}{b}\right) - (1 - \lambda)\log_2\!\left(\frac{b}{\rho}\right),
+    \label{eq:b2-p} \\
+    h(B_{\mathrm{tens}}) - \log_2(n b) &\le\; c_{\mathrm{gold}}\log_2 n - \frac{1}{2}\log_2\!\left(\frac{b^2}{\rho D_{\mathrm{bd}}}\right).
+    \label{eq:b2-mid}
+  \end{align}
+  \item Fix $\delta > 0$. If $e_h(Y) \ge (\lambda + \delta)\log_2 m - O(1)$ on clean-boundary bases with $b \le N$, then for all large $m$, $h(B_{\mathrm{tens}}) - \log_2(n b) \ge (\lambda + \delta)\log_2 m - O(1)$ and simultaneously
+  \begin{align*}
+    \left(\frac{n D_{\mathrm{bd}}}{b}\right)^{\!\lambda} \left(\frac{\rho}{b}\right)^{\!1 - \lambda} &\ge\; \Omega(m^{\lambda + \delta}), \\
+    \lambda \log_2\!\left(\frac{Q_{\mathrm{bd}}}{b}\right) - (1 - \lambda)\log_2\!\left(\frac{b}{\rho}\right) &\ge\; \delta \log_2 m - O(1), \\
+    c_{\mathrm{gold}}\log_2 n - \frac{1}{2}\log_2\!\left(\frac{b^2}{\rho D_{\mathrm{bd}}}\right) &\ge\; (\lambda + \delta)\log_2 m - O(1),
+  \end{align*}
+  where the second inequality follows from the first via~\eqref{eq:compression-deg1}.
+  \item \emph{(High-degree full staircase ceiling.)} For every full staircase $\mathcal{B} = V_{\le e}$ of size $b = \binom{n + e}{e} \le 2^m$ and every real $n \times b$ table $Y$ with invertible evaluation on $V_{\le e}$,
+  \[
+    2^{e_h(Y)/2} \;\le\; m^{\lambda/2} + \left(\frac{n^2}{n + e}\right)^{\!\lambda/2} \left(\frac{\rho}{b}\right)^{\!(1 - \lambda)/2}.
+  \]
+  Hence whenever $e \ge n^2 / m^{1 + \delta/\lambda} - n$ (or $n \le m$), $e_h(Y) \le (\lambda + \delta)\log_2 m + 2$ unconditionally, independent of signs.
+  \item \emph{(Two-sided four-piece border ceiling.)} In the coupled model~\eqref{eq:coupled-reader} with copy degrees $r_L, r_R$ ($s_* = r_L + r_R$), clean-boundary splits on both sides with formal border spans $Q_{f, \mathrm{bd}, L} \le N^{2 r_L}$, $Q_{f, \mathrm{bd}, R} \le N^{2 r_R}$, reduction ratios $\xi_{\mathrm{bd}, L} = \max(1, Q_{f, \mathrm{bd}, L}/Q_L)$, $\xi_{\mathrm{bd}, R} = \max(1, Q_{f, \mathrm{bd}, R}/Q_R)$, multiplier ratios $\kappa_L = J/J'$, $\kappa_R = M/M'$, and common border output ranks $\rho_L \le Q_L$, $\rho_R \le Q_R$, put $E_L := \lambda\log_2 \xi_{\mathrm{bd}, L} - (1 - \lambda)\log_2(Q_L/\rho_L)$ and $E_R := \lambda\log_2 \xi_{\mathrm{bd}, R} - (1 - \lambda)\log_2(Q_R/\rho_R)$. Folding all four shift/border combinations yields
+  \begin{align*}
+    h(T) - \log_2(M J Q_L Q_R) &\le\; s_* \lambda \log_2\bigl(3(2m + 1)\bigr) + \max(0, E_L) + \max(0, E_R) \\
+    &\qquad +\; \lambda\log_2(\kappa_L \kappa_R) + \log_2 R + 4.
+  \end{align*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item~1, $\operatorname{rank}(R_{\mathrm{bd}}) = \operatorname{rank}(E_{\partial \mathcal{B}})$ equals $\min(b, Q_{\mathrm{bd}})$ under the order-$L$ minor condition; for fixed $x_i$, the $D_{\mathrm{bd}}$ columns $\{x_i v : v \in \mathcal{B}_{\mathrm{bd}}\}$ of $E_{\partial \mathcal{B}}$ equal $\operatorname{diag}(Y_{i, :}) E_{:, \mathcal{B}_{\mathrm{bd}}}$, which has rank $D_{\mathrm{bd}}$. For item~2, $S_{\mathrm{tens}}$ is the exact formal degree-$1$ coordinate multiplication on $\mathcal{B}_{\mathrm{int}}$ into $\mathcal{B}$, so Proposition~\ref{prop:reader-ceilings} item~1 at $y = p$ and Lemma~\ref{lem:monomial-compression}~\eqref{eq:compression-general} at $r = 1$, $Q \le b \le 2^m$ give~\eqref{eq:b1-shift}.
+
+For item~3, factor $R_{\mathrm{bd}} = U_{\mathrm{bd}} V_{\mathrm{bd}}$ ($b \times \rho$ and $\rho \times Q_{\mathrm{bd}}$) with $U_{\mathrm{bd}}$ independent of $i$. Place a reader at $(1, y)$, share $i \in [n]$ across $\{A, A', (1, y)\}$ (cost $B(y)\log_2 n$), send $v \in \mathcal{B}_{\mathrm{bd}}$ from $B'$ to $(1, y)$ over a $D_{\mathrm{bd}}$-wire (length $1 - y$), apply $V_{\mathrm{bd}}\Sigma_i$ at $(1, y)$, send the $\rho$-dimensional output to $B$ (length $y$), and apply $U_{\mathrm{bd}}$ locally at $B$. Subtracting $\log_2(n b)$ yields the general-$y$ bound. At $y = p$, applying~\eqref{eq:compression-deg1} from Lemma~\ref{lem:monomial-compression} gives $n D_{\mathrm{bd}} \le Q_{\mathrm{bd}}(\lfloor \log_2 D_{\mathrm{bd}} \rfloor + 1) \le Q_{\mathrm{bd}}(m + 1)$, proving~\eqref{eq:b2-p}; at $y = 1/2$, $B(1/2) - 1 = c_{\mathrm{gold}}$ proves~\eqref{eq:b2-mid}.
+
+For item~4, folding $A_{\mathrm{tens}} = S_{\mathrm{tens}} + B_{\mathrm{tens}}$ via~\eqref{eq:folding-s1} and~\eqref{eq:b1-shift} gives $2^{e_h(Y)/2} \le (m + 1)^{\lambda/2} + 2^{(h(B_{\mathrm{tens}}) - \log_2(nb))/2}$; since $(m+1)^{\lambda/2} = o(m^{(\lambda+\delta)/2})$, $B_{\mathrm{tens}}$ carries the entire excess, and~\eqref{eq:b2-p}--\eqref{eq:b2-mid} give both necessary inequalities. For item~5, $k_0 := \min(n, e)$ obeys $2^{k_0} \le \binom{2k_0}{k_0} \le \binom{n+e}{e} = b \le 2^m$, so $n|\mathcal{B}_{\mathrm{int}}|/b = n e/(n + e) \le k_0 \le m$, while $n D_{\mathrm{bd}}/b = n^2/(n + e)$; substituting into~\eqref{eq:b1-shift} and~\eqref{eq:b2-p} and folding proves the staircase bound. For item~6, expand $T = T_{SS} + T_{SB} + T_{BS} + T_{BB}$, apply the two-reader construction of Proposition~\ref{prop:reader-ceilings} item~3 with common border output maps $U_L$ at $A$ and $U_R$ at $B$, fold the four pieces (adding $2\log_2 4 = 4$), and use $\max(0, E_R, E_L, E_L + E_R) = \max(0, E_L) + \max(0, E_R)$.
+\end{proof}
+
+\subsection{Degree-\texorpdfstring{$1$}{1} complete-block reduction and crushed positive-control barrier}
+\label{subsec:deg1-reduction}
+
+Proposition~\ref{prop:border-ceiling} shows that any improvement strictly past $\lambda \log_2 m$ through vanishing-ideal operators must concentrate in the border reduction tensor at low staircase degree. We now prove a sharp, one-directional lower-bound transfer at degree $e = 1$ and support $L_0 = 3$ (the \emph{degree-$1$ complete-block reduction}) in which the discarded block is recovered in one slice of a commutator with zero linear solve, alongside a strictly positive control crushing all sign-blind commutator rank invariants below $2\log_2\log_2 m + O(1)$.
+
+Set $t_1 := \lceil 2 w \rceil$, $n_1 := 2^{t_1}$ (so $m^2 \le n_1 < 2m^2$), $e := 1$, $L_0 := 3$, $D_0 := n_1 + 1$, $B_0 := \lfloor N / D_0 \rfloor$, and $b := B_0 D_0$. In variables $x_0, \dots, x_{n_1 - 1}$, define the complete-block monomial basis $\mathcal{B}_1 := G_0 \sqcup G_1$ of size $b$, where
+\[
+  G_0 \;:=\; \bigl(x_0^{3j} : 0 \le j < B_0\bigr), \qquad
+  G_1 \;:=\; \bigl(x_0^{3j} x_k : 0 \le j < B_0,\; 0 \le k < n_1\bigr),
+\]
+of dimensions $B_0$ and $b_1 := B_0 n_1$ respectively. Every basis monomial has support size at most $2$, and every top product $x_i (x_0^{3j} x_k)$ has support size at most $3 = L_0$ and falls outside $\mathcal{B}_1$.
+
+Let $\mathcal{L}_1(m)$ denote the class of ordered $n_1$-row lists $I = (x^{(0)}, \dots, x^{(n_1 - 1)}) \in (\mathbb{F}_2^m)^{n_1}$ whose rows are pairwise distinct, span $\mathbb{F}_2^m$, and satisfy the XOR exclusion of Theorem~\ref{thm:cosine-seven} (no nonempty zero XOR of size at most $2\lceil s/8 \rceil(2^r + 1)$ at $r = \lfloor w - 2\log_2 w \rfloor$) on every consecutive block of length $2^s$ for every $s_- < s \le s_+$ (exact division holds eventually because $s_+ < \frac{10}{9} w < 2w \le t_1$). For any $I \in \mathcal{L}_1(m)$ and any real $n_1 \times N$ strict signing $Y$ of $H_m[I, :]$ satisfying the minor condition of order $L_0 = 3$ in both orientations, restrict to its first $b$ columns $Y' := Y[:, 0:b]$, form $A_i = E^{-1} \operatorname{diag}(Y'_{i, :}) E$ on $\mathcal{B}_1 = G_0 \sqcup G_1$, set $Z'_i := P_{G_1} A_i P_{G_1}$ forming the four-corner tensor $Z'_1(Y)(i, u, i', v) := [i = i'] (Z'_i)_{u, v}$, and define
+\[
+  b_h^{(1)}(m) \;:=\; \inf_{I \in \mathcal{L}_1(m),\, Y} \bigl(h(Z'_1(Y)) - \log_2(n_1 N)\bigr).
+\]
+
+\begin{theorem}[Degree-$1$ complete-block reduction, single-slice recovery, and crushed positive control]
+\label{thm:deg1-reduction}
+The following hold for the degree-$1$ complete-block operator family $Z'_0, \dots, Z'_{n_1 - 1}$:
+\begin{enumerate}
+  \item \emph{(Exact $2 \times 2$ block decomposition and single-slice commutator recovery.)} For any integers $n_1 \ge 2$, $B_0 \ge 1$, and any real $n_1 \times b$ table $Y'$ with invertible evaluation matrix $E$ on $\mathcal{B}_1 = G_0 \sqcup G_1$, each $A_i$ has exact block form
+  \[
+    A_i \;=\; \begin{pmatrix} 0 & R_{0, i} \\ S_i & Z'_i \end{pmatrix}, \qquad S_i \;=\; I_{B_0} \otimes e_i.
+  \]
+  The commuting relations $[A_i, A_k] = 0$ hold if and only if for all $0 \le i, k < n_1$:
+  \begin{enumerate}
+    \item \emph{Symmetry:} $(Z'_i)_{(j', \ell), (j, k)} = (Z'_k)_{(j', \ell), (j, i)}$ and $(R_{0, i})_{j', (j, k)} = (R_{0, k})_{j', (j, i)}$.
+    \item \emph{Single-slice recovery:} for all $i \ne k$, $0 \le j', j < B_0$, and $0 \le \ell, r < n_1$,
+    \begin{equation}
+      \bigl([Z'_k, Z'_i]\bigr)_{(j', \ell), (j, r)} \;=\; [\ell = i]\, (R_{0, k})_{j', (j, r)} - [\ell = k]\, (R_{0, i})_{j', (j, r)}.
+      \label{eq:single-slice-recovery}
+    \end{equation}
+    In particular, $([Z'_k, Z'_i])_{(j', \ell), :} = 0$ for every $\ell \notin \{i, k\}$, and $R_{0, k}$ is recovered directly with zero linear solve as the $\ell = i$ row slice of $[Z'_k, Z'_i]$ for any $i \ne k$ (with reversed order $[Z'_i, Z'_k]$ yielding $-R_{0, k}$).
+    \item \emph{Cubic compatibility:} $R_{0, i} Z'_k = R_{0, k} Z'_i$.
+  \end{enumerate}
+  Consequently $Z'_0, \dots, Z'_{n_1 - 1}$ uniquely determine every $A_i$, all $b$ unordered columns of $Y'$, and (for strict Walsh signs on spanning $I$) all $b$ binary column labels.
+  \item \emph{(Exact finite commutator ranks.)} Under the minor condition of order $L_0 = 3$, for every $n_1 \ge 2$, $B_0 \ge 1$, and $i \ne k$, we have $\operatorname{rank}(R_{0, k}) = B_0$,
+  \[
+    B_0 \;\le\; \operatorname{rank}\bigl([Z'_k, Z'_i]\bigr) \;\le\; 2 B_0,
+  \]
+  and the horizontal concatenation $M_i := \bigl[[Z'_k, Z'_i] : k \ne i\bigr]$ obeys $(n_1 - 1) B_0 \le \operatorname{rank}(M_i) \le n_1 B_0$.
+  \item \emph{(One-directional constant-improvement transfer and midpoint ceiling.)} Uniformly in $h$ for all sufficiently large $m$,
+  \begin{equation}
+  \begin{aligned}
+    &\lambda \log_2 m - (5 + 2\lambda)\log_2\log_2 m - 51 - o(1) \\
+    &\qquad\le\; b_h^{(1)}(m) \;\le\; \min\!\left(\inf_{X \text{ strict}} g_h(X) + o(1),\; 2 c_{\mathrm{gold}} \log_2 m + c_{\mathrm{gold}}\right).
+  \end{aligned}
+    \label{eq:deg1-equivalence}
+  \end{equation}
+  Equation~\eqref{eq:deg1-equivalence} provides a one-directional transfer of improved lower bounds (not equality of $b_h^{(1)}(m)$ and $\inf_{X \text{ strict}} g_h(X)$ up to $o(1)$): proving $b_h^{(1)}(m) \ge (\lambda + \delta)\log_2 m - O(\log_2\log_2 m)$ for one fixed $h$ and some $0 < \delta \le 2 c_{\mathrm{gold}} - \lambda$ implies $\sigma_2(H_m) - 2m \ge (\lambda + \delta)\log_2 m - O(\log_2\log_2 m)$. Because the midpoint upper bound on an $n_1 \times N$ panel ($n_1 < 2 m^2$) and local projection cap $b_h^{(1)}(m) \le 2 c_{\mathrm{gold}}\log_2 m + c_{\mathrm{gold}}$ unconditionally ($2 c_{\mathrm{gold}} = \sqrt{5} - 1 \approx 1.236068$), the degree-$1$ complete-block reduction is a constant-improvement target (pushing the leading logarithmic coefficient above $\lambda = \cos(2\pi/7)$ up to $2 c_{\mathrm{gold}}$), not a superlogarithmic antecedent for~\eqref{eq:root-question}.
+  \item \emph{(Crushed sign-blind positive-control barrier.)} For every $I \in \mathcal{L}_1(m)$, the strictly positive perturbed panel $Y_+ := (J + \varepsilon(Z_1 + Z_2))[I, :]$ (where $J$ is the all-ones matrix and $Z_1, Z_2$ come from Proposition~\ref{prop:recip-perturbation} at $L = 3$) satisfies the full minor condition of order $L_0 = 3$ in both orientations, full joint border rank $\rho = b$, all identities of item~1, and both commutator rank intervals of item~2, yet uniformly in $h$ and for $P$,
+  \begin{equation}
+    h\bigl(Z'_1(Y_+)\bigr) - \log_2(n_1 N) \;\le\; 2\log_2\bigl(1 + 4(t_1 + 1)\sqrt{3}\bigr) \;=\; 2\log_2\log_2 m + O(1),
+    \label{eq:pos-deg1-control}
+  \end{equation}
+  which is $o(\log_2 m)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For item~1, multiplying $x_0^{3j} \in G_0$ by $x_i$ yields $x_0^{3j} x_i \in G_1$, so the $G_0 \to G_0$ block of $A_i$ vanishes and the $G_0 \to G_1$ block is $S_i = I_{B_0} \otimes e_i$. Expanding
+\[
+  A_i A_k \;=\; \begin{pmatrix} R_{0, i} S_k & R_{0, i} Z'_k \\ Z'_i S_k & S_i R_{0, k} + Z'_i Z'_k \end{pmatrix}
+\]
+and equating $A_i A_k = A_k A_i$ blockwise yields $R_{0, i} S_k = R_{0, k} S_i$ and $Z'_i S_k = Z'_k S_i$ (which is (a)), $R_{0, i} Z'_k = R_{0, k} Z'_i$ (which is (c)), and $[Z'_k, Z'_i] = S_i R_{0, k} - S_k R_{0, i}$ (which is~\eqref{eq:single-slice-recovery} because $(S_i R_{0, k})_{(j', \ell), (j, r)} = [\ell = i](R_{0, k})_{j', (j, r)}$). Taking $\ell = i$ ($i \ne k$) recovers $R_{0, k}$ and therefore $A_k$; the joint eigenvalues of the commuting family $(A_k)$ are the distinct columns of $Y'$, whose signs decode all binary labels when $I$ spans $\mathbb{F}_2^m$.
+
+For item~2, the $B_0$ columns $(j, k)$ of $R_{0, k}$ correspond to the $B_0$ distinct support-$2$ monomials $x_0^{3j} x_k^2 \notin \mathcal{B}_1$. Replacing the $B_0$ columns of $G_0$ in $E$ by these evaluations gives a nonsingular minor under $L_0 = 3$; left-multiplying by $E^{-1}$ shows this $B_0 \times B_0$ submatrix of $R_{0, k}$ is invertible, so $\operatorname{rank}(R_{0, k}) = B_0$. By~\eqref{eq:single-slice-recovery}, $[Z'_k, Z'_i]$ is supported on the $2 B_0$ rows $\ell \in \{i, k\}$, forcing $B_0 \le \operatorname{rank}([Z'_k, Z'_i]) \le 2 B_0$. In $M_i$, the $n_1 - 1$ row blocks $\ell = k$ ($k \ne i$) form a block-diagonal submatrix with diagonal blocks $-R_{0, i}$ of rank $B_0$, yielding $(n_1 - 1) B_0 \le \operatorname{rank}(M_i) \le n_1 B_0$.
+
+For item~3, independent uniform draws fail $\mathcal{L}_1(m)$ with probability $\delta_m \le n_1^2/(2N) + (N - 1)2^{-n_1} + n_1(s_+ - s_-) 2^{-m/2} = o(1)$ (as $m^2 \le n_1 < 2m^2$). For the left inequality of~\eqref{eq:deg1-equivalence}, fix $h$, choose $t_0 \in (s_-, s_+]$ by Lemma~\ref{lem:short-window-decrease}, partition $I$ into $n_1 / 2^{t_0}$ consecutive blocks of length $2^{t_0}$, and apply disjoint row-group reading to Theorem~\ref{thm:cosine-seven} to get $e_h(Y) \ge \lambda w - (5 + 2\lambda)\log_2 w - 51$. Removing the $N - b \le n_1$ tail columns changes $U_h / \sqrt{n_1 N}$ by at most $(n_1 + 1)/\sqrt{N}$. Passing from $A_{\mathrm{tens}}$ to $Z'_1(Y)$ removes the $R_{0, i}$ strip (computed at $B'$ with $i$ shared across $\{A, A', B'\}$ of half-perimeter $1 + 1/\sqrt{2}$ and a $B_0$-wire to $B$) and the $S_i$ strip ($\Delta_{A, A', B}(n_1) \otimes \Delta_{B, B'}(B_0)$), each of price at most $(1 + 1/\sqrt{2})\log_2 n_1 + \log_2 B_0$. Using $B_0 \le N/(n_1 + 1)$ and folding via~\eqref{eq:folding-s1} gives
+\begin{equation}
+  0 \;\le\; \frac{U_h(C_Y) - U_h(Z'_1(Y))}{\sqrt{n_1 N}} \;\le\; \frac{n_1 + 1}{\sqrt{N}} + 2 n_1^{1/(2\sqrt{2}) - 1/2} \;=\; O(m^{-2/7}) \;=\; o(1),
+  \label{eq:deg1-strip-loss}
+\end{equation}
+since $\frac{1}{2} - \frac{1}{2\sqrt{2}} > \frac{1}{7}$ (Proposition~\ref{prop:cosine-seven-constants}) and $n_1 \ge m^2$. Because $U_h(C_Y)/\sqrt{n_1 N} \ge 1$, taking $2\log_2$ yields the left side of~\eqref{eq:deg1-equivalence}.
+
+For the right inequality of~\eqref{eq:deg1-equivalence}, fix strict $X$ and $h$. Averaging $F_h(X[I, :])$ over all $N^{n_1}$ lists supplies $I \in \mathcal{L}_1(m)$ with $U_h(C_{X[I, :]})/\sqrt{n_1 N} \le (1 - \delta_m)^{-1/2} 2^{g_h(X)/2}$. Applying Proposition~\ref{prop:recip-perturbation} at $L = 3$ to $X$ and restricting to $I$ (valid since $2 \le n_1 \le 3 n_1 \le N$ for $m \ge 10$) gives, by~\eqref{eq:rect-recip-bounds},
+\[
+  \frac{U_h(C_{Z_1[I, :]}) + U_h(C_{Z_2[I, :]})}{\sqrt{n_1 N}} \;\le\; 2 t_1 \sqrt{3} + 2(t_1 + 2)\sqrt{3} \;=\; 4(t_1 + 1)\sqrt{3} \;=\; O(\log_2 m).
+\]
+By Theorem~\ref{thm:cosine-seven}, $2^{g_h(X)/2} \ge m^{\lambda/2 - o(1)}$ uniformly, so the additive term $4(t_1 + 1)\sqrt{3}$ is $o(2^{g_h(X)/2})$. Projecting $A_{\mathrm{tens}}$ locally to $Z'_1(Y)$, taking $2\log_2$, and taking the infimum over strict $X$ yields $b_h^{(1)}(m) \le \inf_{X \text{ strict}} g_h(X) + o(1)$. Separately, for every $n_1 \times N$ table $Y$, local projection and the midpoint cap~\eqref{eq:midpoint-s2} give $h(Z'_1(Y)) - \log_2(n_1 N) \le h(C_Y) - \log_2(n_1 N) \le c_{\mathrm{gold}} \log_2 n_1 < 2 c_{\mathrm{gold}} \log_2 m + c_{\mathrm{gold}}$ (since $n_1 = 2^{\lceil 2\log_2 m \rceil} < 2m^2$), completing~\eqref{eq:deg1-equivalence}.
+
+For item~4, applying the identical bound~\eqref{eq:rect-recip-bounds} at $L = 3$ to $Y_+ = (J + \varepsilon(Z_1 + Z_2))[I, :]$ with $U_h(C_{J[I, :]}) = \sqrt{n_1 N}$ gives $U_h(Z'_1(Y_+))/\sqrt{n_1 N} \le 1 + 4(t_1 + 1)\sqrt{3}$; taking $2\log_2$ yields~\eqref{eq:pos-deg1-control}.
+\end{proof}
+
+\begin{remark}[General-$e$ shifted-block extension]
+\label{rem:general-e-reduction}
+The same one-directional lower-bound transfer holds at general degree $e = \lfloor m^{1/10} \rfloor$ on $t = \lfloor m^{1/4} \rfloor$, $n = 2^t$, $L_0 = e + 2$, and $D_0 = \binom{n + e}{e}$ using shifted blocks $x_0^{j(e + 2)} x^\alpha$ ($|\alpha| \le e$, $0 \le j < B_0 := \lfloor N / D_0 \rfloor$, giving $b = B_0 D_0$ complete-block columns; if instead all $N$ columns are retained by appending a truncated final block $j = B_0$ containing the first $N - B_0 D_0$ monomials $x_0^{B_0(e+2)} x^\alpha$ ordered by increasing $|\alpha|$, the entire partial final block is discarded into the complement of $P_T$ below): every top product $x_i(x_0^{j(e+2)} x^\alpha)$ ($|\alpha| = e$, $0 \le j < B_0$) has support size at most $e + 2 = L_0$ and total degree congruent to $e + 1 \pmod{e + 2}$, so it never re-enters the basis (whose monomials have total degree congruent to $0, \dots, e \pmod{e + 2}$). Writing $P_T$ for projection onto the complete-block top residual degree $|\alpha| = e$ ($0 \le j < B_0$) and $Z_i := P_T A_i P_T$, the discarded dimension obeys $b_- \le N e/(n + e) + D_0$ in both the $b = B_0 D_0$ and truncated-final-block $N$-column conventions; splitting $A_{\mathrm{tens}} - Z_{\mathrm{tens}}$ into discarded output rows (computed at $B'$ with $i$ shared on $\{A, A', B'\}$ and a $b_-$-wire to $B$) and retained outputs on discarded input columns (symmetrically at $B$) and folding via~\eqref{eq:folding-s1} gives projection loss at most $2 n^{1/(2\sqrt{2})} \sqrt{e/(n+e) + D_0/N} = o(1)$ in $U_h/\sqrt{n N}$ (as $D_0 \le (n+1)^e = 2^{o(m)}$). On $B_0$ complete blocks decomposing the basis into residual-degree layers $G_0 \sqcup \dots \sqcup G_e$, writing $X_i : G_a \to G_{a+1}$ for formal multiplication by $x_i$ and $A_i|_{G_e} = \sum_{a=0}^e R_a X_i$ (so $Z_i = R_e X_i$), comparing the $G_a$-component of $A_i A_j u = A_j A_i u$ ($u \in G_e$, $1 \le a \le e$) yields the descending systems
+\[
+  X_i R_{a-1} X_j u - X_j R_{a-1} X_i u \;=\; R_a X_j Z_i u - R_a X_i Z_j u \qquad (a = e, \dots, 1).
+\]
+Any linear map $D : G_{e+1} \to G_{a-1}$ in the kernel of the left-hand side satisfies $x_i D(x_j u) = x_j D(x_i u)$ independently inside each block's polynomial ring $\mathbb{R}[x_0, \dots, x_{n-1}]$. Iteratively replacing the $e + 1$ variable factors of any degree-$(e+1)$ monomial $v$ by $x_0$ gives $x_0^{e+1} D(v) = v D(x_0^{e+1})$; specializing to $v = x_1^{e+1}$ ($n \ge 2$) forces $x_0^{e+1} \mid D(x_0^{e+1})$, which contradicts $\deg D(x_0^{e+1}) = a - 1 < e + 1$ unless $D(x_0^{e+1}) = 0$ and hence $D = 0$. Thus $Z_i$ uniquely recovers $R_{e-1}, \dots, R_0$, and the reciprocal perturbation~\eqref{eq:rect-recip-bounds} at $L = L_0 = e + 2$ costs $O(t\sqrt{L_0}) = O(m^{3/10}) = o(2^{g_h(X)/2})$ since $3/10 < \lambda/2$, completing the transfer. Because its panel midpoint ceiling is $c_{\mathrm{gold}} \log_2 n = c_{\mathrm{gold}} \lfloor m^{1/4} \rfloor \gg \log_2 m$, that larger-panel extension can express superlogarithmic bounds, whereas Theorem~\ref{thm:deg1-reduction} sharpens to $e = 1, L_0 = 3$ with zero linear solve at the cost of the $2 c_{\mathrm{gold}} \log_2 m + c_{\mathrm{gold}}$ panel midpoint ceiling.
+\end{remark}
+
+We conclude Section~\ref{sec:cosine-seven} with the exact output-height normalization governing disjoint-slot readings (used in Step~2 of Theorem~\ref{thm:cosine-seven} and in the paid contraction analysis of Section~\ref{sec:structural-escape}).
+
+\begin{proposition}[Disjoint-slot reading with explicit output-height normalization]
+\label{prop:disjoint-slot-height}
+Let $T$ be an $n \times N$ table. Suppose that in each of $B_0$ batches ($1 \le b \le B_0$) we sum $S$ transformed slot tables $Z_{b, \nu}$ ($1 \le \nu \le S$), each obtained by local linear maps from $T[:, Q_{b, \nu}]$ for pairwise disjoint ordered lists $Q_{b, \nu}$ of $D_+$ columns of $T$ across all batches and slots ($B_0 S D_+ \le N$). Assume every $Z_{b, \nu}$ and every batch sum $Y_b := \sum_{\nu=1}^S Z_{b, \nu}$ has common shape $a \times D_+$ ($1 \le a \le n$), retaining zero padding whenever $a = n$, and let excess be measured on area $a D_+$ as $e_h(Y_b) := h(C_{Y_b}) - \log_2(a D_+)$. If $e_h(Y_b) \ge H$ for every $1 \le b \le B_0$, then
+\begin{equation}
+  a D_+ 2^H \;\le\; \left(\sum_{\nu=1}^S \sqrt{F_h(Z_{b, \nu})}\right)^{\!2} \;\le\; S \sum_{\nu=1}^S F_h(Z_{b, \nu}),
+  \label{eq:slot-height-1}
+\end{equation}
+and consequently
+\begin{equation}
+  e_h(T) \;\ge\; H - 2\log_2 S + \log_2\!\left(\frac{B_0 S D_+}{N}\right) + \log_2\!\left(\frac{a}{n}\right).
+  \label{eq:slot-height-2}
+\end{equation}
+In particular, for every $n \ge 2$ (taking $S = 1$, $a = 1$, $H = 0$, and $B_0 = \lfloor N/D_+ \rfloor$ with $B_0 D_+ > N/2$), the $n \times N$ first-row-only table (all ones in row~$1$ and zeros in rows $2, \dots, n$, where $e_h(T) = -\log_2 n$ and $F_h(Z_{b, 1}) = D_+$) disproves both replacing $a D_+$ by $n D_+$ in~\eqref{eq:slot-height-1} and omitting $\log_2(a/n)$ from the final bound~\eqref{eq:slot-height-2}. By contrast, a strict Walsh panel $T = H_m[I, :]$ projected onto its first row ($S = 1, a = 1, H = 0, F_h(Z_{b, 1}) = D_+$) disproves only the intermediate area normalization $n D_+ \le D_+$ in~\eqref{eq:slot-height-1}, not the final bound~\eqref{eq:slot-height-2} without $\log_2(a/n)$ (since $e_h(T) \ge 0 \ge \log_2(B_0 D_+ / N)$ by Lemma~\ref{lem:unit-square-calculus} item~3).
+\end{proposition}
+
+\begin{proof}
+By hypothesis $F_h(Y_b) \ge a D_+ 2^H$. Folding $Y_b = \sum_{\nu=1}^S Z_{b, \nu}$ on the common $a \times D_+$ output spaces via~\eqref{eq:folding-s1} and applying Cauchy--Schwarz yields~\eqref{eq:slot-height-1}. Monotonicity under local maps and disjoint column-group reading (Lemma~\ref{lem:unit-square-calculus} item~3) give $\sum_{b, \nu} F_h(Z_{b, \nu}) \le \sum_{b, \nu} F_h(T[:, Q_{b, \nu}]) \le F_h(T) = n N 2^{e_h(T)}$. Summing~\eqref{eq:slot-height-1} over $b = 1, \dots, B_0$ gives $B_0 a D_+ 2^H \le S n N 2^{e_h(T)}$; dividing by $S n N$ and taking $\log_2$ yields~\eqref{eq:slot-height-2}. On the first-row-only table ($F_h(T) = N$, $e_h(T) = -\log_2 n$), projecting both left legs onto row~$1$ gives $1 \times D_+$ all-ones slots with $F_h(Z_{b, 1}) = D_+$ and $H = 0$ on area $a D_+ = D_+$, violating both $n D_+ \le D_+$ and $-\log_2 n \ge \log_2(B_0 D_+/N) > -1$ for every $n \ge 2$, while satisfying~\eqref{eq:slot-height-1}--\eqref{eq:slot-height-2} directly. On a strict Walsh panel projected onto row~$1$, $F_h(Z_{b, 1}) = D_+$ violates $n D_+ \le D_+$ for every $n \ge 2$, whereas $e_h(T) \ge 0$ already exceeds $\log_2(B_0 D_+/N) \le 0$.
+\end{proof}
