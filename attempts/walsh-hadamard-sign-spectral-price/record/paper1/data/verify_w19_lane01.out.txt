@@ -1,0 +1,21 @@
+PHASE 16 WAVE 19 LANE 01 EXACT VERIFICATION
+Positive checks:
+  1. Analytic Theorem 1, floor inversion, and n=k corollary ledger: PASS (18 groups)
+  2. Premise P 64-bucket hash (2*71^8 < 8*64^8), T=27 3D-V0 fixture, F_5 cubic: PASS
+     T=27 fixture q=500 (2925/2925 minors nonzero) => floor(10^6 q^2 E||P_{W(G)} X_0||^2) = 45002660
+     T=27 fixture q=50000 (2925/2925 minors nonzero) => floor(10^6 q^2 E||P_{W(G)} X_0||^2) = 45000000
+     F_5 cubic: n=625, exact rank t=21, k=22, max_roots=3, p_e=3/5 < 3/sqrt(22)
+  3. Section 4.2 Cauchy-Binet (16 subsets) & Prop 4.3 (n=8, 256 masks): PASS
+     Exact E[tr(M_E^2)] at p_e=1/64 = 67/8192
+  4. Lemma 7 (2D unequal opt + singleton opt + D=1..24 harmonic) & Lemma 8 union: PASS
+  5. Lemma 9 stereographic 27-transversal, w_j identity, t=0, cell mixing: PASS
+  6. Exact K=4 Walsh algebra (160 monochromatic events), B8 supports (4, 16), B10 rank (1, 4): PASS
+Positive check groups passed: 6/6
+Negative controls rejected: 6/6
+  REJECTED NC1_reversed_deletion_sign: reversed_deletion_sign_disp_and_bound_violation
+  REJECTED NC2_conditioning_other_pools_on_success: conditioning_on_success_breaks_law_and_omega
+  REJECTED NC3_flipped_individual_cofactor: flipped_individual_cofactor_sign+opposite_sign_failed
+  REJECTED NC4_missing_half_in_floor_deduction: missing_half_factor_at_rational_and_integer_boundaries
+  REJECTED NC5_omitted_variation_charge: omitted_variation_charge_violation
+  REJECTED NC6_duplicate_projected_column: singular_projected_minor
+ALL CHECKS PASSED

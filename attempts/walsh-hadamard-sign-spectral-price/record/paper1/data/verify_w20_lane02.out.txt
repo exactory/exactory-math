@@ -1,0 +1,9 @@
+SECTION 1 PASS: rational enclosures (ln, pi, isqrt, signed intervals, b0 margin)
+SECTION 2 PASS: P=52 (5 real C through 10^600 + K=10^500*K0), P=72 (4 real C through 10^600 + K=10^500*K0), P=82 regression verified; tightest P=52 ratios: L/cap<83/100 (coarse 8282/9900<84/100), rayleigh/tau<84/100 (coarse 314/375), c2(1+4u)/cap<83/100 (coarse 41/50), union=6788/98000 < 1/8
+SECTION 3 PASS: chained inversions certified for P=52 (10^-8, K>=10^30000, exp 23373<30000, lnK<69078), P=72 (10^-6, K>=10^40000, exp 33361<40000, lnK<92104), and P=82 (5*10^-6, K>=10^40000)
+SECTION 4 PASS: linear-term atom deletion (unequal weights + singleton), tr(P E_Q) at true mass 1/(1-w)=100/99 with nu=1/200, and negative tr(P B_Y)=-1/49 verified
+SECTION 5 PASS: noncommuting 4x4 compression P B_T P (f^T B_T h = -29/1225 != 0), tied eigenvalues (1/10 = 1/10), and d = r = 3 degenerate complement verified
+SECTION 6 PASS: 8-row ledger (682,350 -> 82 -> 72 -> 52) & unique deterministic barrier (6,8,2,52)
+SECTION 7 PASS: boundaries B5, B8 (T_eta supp 4 -> 16, peak 4 -> 9/2), B10 (rank 1 vs 4) verified
+SECTION 8 PASS: all 12 non-hardcoded negative controls rejected at intended predicates
+ALL CHECKS PASSED: positive_checks=98 negative_controls_rejected=12

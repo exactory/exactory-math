@@ -1,0 +1,34 @@
+Spectral arithmetic and slow windows: 84 dyadic placements, slow density >= 37/100
+REJECT: below-threshold x violates weighted column-cover separation
+REJECT: below-threshold x violates uniform m-fold cover separation
+REJECT: weighted column-cover radical certificate fails for excessive kappa
+REJECT: unpaid repeated column excess violates block-column slope bound
+REJECT: omitting agreement rows allows non-constant column gauge to zero residual
+Weighted column-cover separation: kappa=2,16,256 verified; histograms: 2145 no-half: 465
+REJECT: repeated singleton cannot serve as a disagreement row
+REJECT: off-list pair cannot certify an allowed disagreement
+REJECT: allowed pair exceeds Z_0/16384 despite off-list zero residual
+Allowed lists and singletons: 1 singleton, 15 dense rows, off-list obstruction checked
+REJECT: ambient non-tangent direction violates Hessian gauge annihilation
+REJECT: unbalanced gauge breaks border Lagrange stationarity equations
+REJECT: unweighted first-order projection fails L-weighted Schur orthogonality
+REJECT: unrealized true Zariski tangent E_11 leaves V_cusp immediately
+REJECT: opposite true Zariski tangent -E_12 violates real cusp sign r_12 >= 0
+REJECT: one-sided singular cusp arc has strictly positive leading J derivative
+Variational geometry on 4x4 balanced X_0: rank(J_P) = 9 7/7 Sylvester minors > 0, Q_schur = 9849873/15614144 < Q_pi0 = 11/16 cusp dJ = 4/15
+REJECT: curve folding ceiling exceeds target x Z_0/70 by > 279x
+REJECT: degree-0 homogeneity makes K-step subdivision K^2 times worse
+REJECT: row-dependent non-crossing partner destroys crossing probability
+REJECT: row-dependent partner fiber collapses below 2 chi_t floor
+Obstructions checked: folding > 399/100, diagonal multiplicity: 216 layer grid: 441 slope jump > 99/1000
+REJECT: B1 individual h-optima do not yield a common child
+REJECT: B2 transitive forbidden tier Tier(c1)
+REJECT: B2 transitive forbidden tier Tier(c2)
+REJECT: B2 transitive forbidden tier Pathway2
+REJECT: B2 transitive forbidden tier Tier(c-SA)
+REJECT: B8 unique Fourier dominance does not preserve common-label support
+REJECT: B10 rank-one multiplier does not bound signed output rank
+REJECT: B12 single-panel supporting slope fails simultaneous two-panel compatibility
+Boundary controls B1, B2, B8, B10, B12 verified; T_eta supports: [4, 16]
+Total negative controls verified: 26
+ALL W19-05 EXACT CHECKS PASSED

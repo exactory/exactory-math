@@ -1,0 +1,34 @@
+patterns | shifts, active-set counts 114 pairs, ratio relations OK
+rejected | repeated color destroys joint linear independence of W columns
+scale | 256 quadruples each way, private variables and Laurent terms OK
+rejected | parity on 16 signs has influence 16 exceeding ternary bound 8
+rejected | omitting +4Bp/n_S matching allowance fails correlation bound
+circuits | 3125 forms, max ternary inf 48/16, walk to 129, 54 L1+matching slack checks OK
+rejected | permutation-adaptive test breaks unconditional permutation mean
+permutations | 1680 injections, max range 8/3 | polynomial (D_A) 8 cases OK
+rejected | duplicate row collapses Gram difference to zero
+rejected | cleared 0/0 quotient fails explicit nonzero denominator guard
+quotient | m=4096 covered 16777201 intervals 109883 terminal ranks 6808 and 104857 | union exponents -83/2496 -25561/319488
+rejected | doubling small matching entry breaks reciprocal matching norm
+E^# class | 328 masks, 23250 evaluation minors across 3 stages, C_* < 7/2 OK
+margins | 65 exact odd Chebyshev integrals through 129, tensor powers 0..5 OK
+rejected | D-dependent constant C_D=1 without power slack fails W18-01 coefficient 1/2
+rejected | bounded K=3 (R=1 < 10^250) cannot trigger W18-01 K >= 10^122500000 contradiction
+rejected | zero margin mu_z=0 on full column z=1 rejected by strict separation
+rejected | zero Gram matrix rejected despite nonnegativity
+rejected | column-specific rank-1 kernels rejected as a common kernel
+rejected | single simplex dependence is hit by one deletion (row 3), not requiring two
+B6 bridge | W18-01 power slack, G_0/Pi_W equivalence, 14/16 primal+dual H_2 witness OK
+rejected | disjoint packing nu=1 cannot certify hitting number tau=2 on general-position pentagon
+rejected | single-panel rank 2 fails to bound union-of-panels rank 8
+rejected | tiny singleton projection loss 1/1048577 fails cone separation at p=1/2
+dichotomy | pentagon nu=1<nu*=5/3<tau=2 | H_4 4-ray disjoint pairs 96 | H_3 panel union rank 8 OK
+rejected | unchanged maximizing coordinates of T_eta do not preserve common-label support
+rejected | positive rank-one multiplier on H_3 does not produce rank-one output
+rejected | system-dependent child (cost 1) fails common-child threshold (cost 3)
+rejected | indirect restricted-tier dependency c1 rejected
+rejected | indirect restricted-tier dependency c2 rejected
+rejected | indirect restricted-tier dependency Pathway2 rejected
+rejected | indirect restricted-tier dependency c-SA rejected
+boundaries | T_eta peaks 4 -> 25/4,15/4, supports 4->16, B1/B2/B10 controls OK
+W19-04 | all checks verified | positive checks: 587035 | negative controls rejected: 23

@@ -1,0 +1,28 @@
+PHASE16_W19_LANE03_VERIFICATION_OK
+1_geometry_constants: w=1048576 r_u=1048536 s_minus=1143421 s_plus=1156901 r_g=1048555 s_minus_g=1143442 s_plus_g=1156922 loss_U=57 loss_disjoint=51
+2_compression_ceilings: pairs=3969 deg1_input_checks=441 binom_checks=120 coupled_entries=256
+3_commutators_inverse: weyl_checked=228 comm10_counts=(19200, 6912, 1800) cap16_inverse_ok=True
+4_perturbation_grid: minors_walsh=2508 minors_pos=2508 rank_pairs_z1=[(2, 12), (3, 12)] rank_pairs_z2=[(1, 24), (3, 24), (6, 12)] core_checked=64 grid_entries=576
+5_section13_corrected: valid_fixtures=4
+6_vanishing_ideal_reduction: stair_border_polys=9 stair_border_rank=4 deg1_comm_ranks=[4, 4, 4, 4, 4, 4] deg1_concat_ranks=[6, 6, 6] e2_recovery_ranks=(30, 10) staircase_ceiling_checks=1271
+7_negative_controls_rejected: 20
+  REJECTED_AS_EXPECTED: NC1a_discarded_row_old_area_first_row_ones
+  REJECTED_AS_EXPECTED: NC1b_discarded_row_old_area_strict_walsh
+  REJECTED_AS_EXPECTED: NC2_singular_evaluation_E
+  REJECTED_AS_EXPECTED: NC3_independently_conjugated_border_operator
+  REJECTED_AS_EXPECTED: NC4_compression_false_degree_1_vs_15
+  REJECTED_AS_EXPECTED: NC5_quotient_rank_substituting_formal_dim
+  REJECTED_AS_EXPECTED: NC6_drop_cap16_before_derivative
+  REJECTED_AS_EXPECTED: NC7_drop_bit_wire_value_in_comm10
+  REJECTED_AS_EXPECTED: NC8_drop_second_coupling_term
+  REJECTED_AS_EXPECTED: NC9_repeated_denominator_root
+  REJECTED_AS_EXPECTED: NC10_positive_control_fails_walsh_signs
+  REJECTED_AS_EXPECTED: NC11_B10_rank_one_multiplier_preserves_full_rank
+  REJECTED_AS_EXPECTED: NC12_B8_T_eta_support_expansion
+  REJECTED_AS_EXPECTED: NC13_B1_quantifier_swap_common_choice
+  REJECTED_AS_EXPECTED: NC14_B2_tier_contamination_rejected
+  REJECTED_AS_EXPECTED: NC15_deg1_mutated_Z_breaks_symmetry_and_slice
+  REJECTED_AS_EXPECTED: NC16_undercharged_two_copy_normalization
+  REJECTED_AS_EXPECTED: NC17_capped_staircase_violates_clean_boundary
+  REJECTED_AS_EXPECTED: NC18_two_sided_naive_sum_vs_four_piece_max
+  REJECTED_AS_EXPECTED: NC19_8bit_group_rejects_duplicate_and_zero_xor

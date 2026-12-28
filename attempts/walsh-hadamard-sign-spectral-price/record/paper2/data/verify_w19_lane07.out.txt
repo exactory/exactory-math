@@ -1,0 +1,125 @@
+=== PHASE 16 WAVE 19 LANE 07 EXACT VERIFICATION ===
+Status: ALL CHECKS PASSED (pure int and Fraction, zero floats)
+
+[1. Core enclosures and polynomial bounds (Lemma 2)]
+x_28 floor*10^12: 2452642461422 ceil*10^12: 2452642461423
+x_29 floor*10^12: 2476346359081 ceil*10^12: 2476346359082
+poly P10_216_on_0.29 margin>0: True val<1: True der<1: True
+poly P10_200_on_0.32 margin>0: True val<1: True der<1: True
+
+[2. Recurrence, refined envelopes, and signed-parity phase checks (Lemma 3)]
+U28_e_cap_hi floor*10^9: 320236769
+U28_a_cap_hi floor*10^9: 286115578
+U28_bd_total_hi floor*10^9: 248640624
+U28_m2_phase_checks: 65536 negative_int_exponents_handled_exact: 1616
+U29_m2_W18_11_phase_checks: 65536 negative_int_exponents_handled_exact: 1052
+
+[3. Tilted pressure certificates at U=28 (Lemma 4)]
+W18-06_Law1 f floor*10^12: 29879108633 D floor*10^12: 46166733 U+ floor*10^12: 29887029593 cap: 2988703/100000000
+New_Law2    f floor*10^12: 29879032393 D floor*10^12: 46558721 U+ floor*10^12: 29887020607 cap: 29887021/1000000000
+Law2_coupling_disagree_ub floor*10^9: 1008605429
+4spin_parity_alignment_checked_vectors: 16
+
+[4. Cover, binning, and shorter common shift lists (Lemmas 5 and 6)]
+Exhaustive_greedy_covers_1_to_3_bits: 273
+Law2_var_c_hi floor*10^9: 60951415
+Laplace_H2_Mbin1 floor*10^9: 2306853008 cap: 47/20
+Laplace_H2_Mbin2 floor*10^9: 2700638339 cap: 68/25
+Arctanh_0.636_hi floor*10^9: 751427824 < 76/100 < 1
+Min_list_true_margins_over_rho floor*10^9 (M1L3, M1L4, M2L3, M2L4): 2438282 5015414 5569088 14288738 > 1/512
+MW_fixture_min_avg: 3/4
+
+[5. Balanced 4D radial ordering, interpolation, and contraction (Theorem 7)]
+Balanced_rect_min_gaps: (2, 2)
+Univariate_complex_interp_identities: 48
+Reduced_4D_min_score_gap: 1
+Reduced_4D_strict_diagonal_entries: 65536
+
+[6. All-size spectral price bounds (Proposition 8)]
+beta_28_W18_06_hi floor*10^12: 2315141650633 < 2315141651/10^9
+beta_28_NEW_hi    floor*10^12: 2315141644339 < 2315141645/10^9
+W18_06_rem_max floor*10^6: 21935484 < 22
+U28_Mbin1_mL3_rem floor*10^6: 17888963 at Delta= 21 < 18
+U28_Mbin1_mL4_balanced_rem floor*10^6: min= 18423414 at Delta= 12 max= 18890952 at Delta= 21 (all Delta in [6,21] exceed 18)
+U28_Mbin1_mL4_unbalanced_rem floor*10^6: min= 20638626 at Delta= 3 max= 21692519 at Delta= 15 (all Delta in [0,15] exceed 20)
+U28_Mbin2_mL4_rem floor*10^6: 17893988 at Delta= 21 < 18
+U28_Mbin2_mL3_rem floor*10^6: 16841151 at Delta= 21 < 17 (NEW RECORD)
+U28_pad_excess_k_le_21 floor*10^6: 6363713
+
+[7. Universal K K^T = U I_d obstruction and d >= 5 classification (Theorems 9 and 10)]
+U1_Poisson_B2_lo floor*10^9: 177985366
+U81_t_crit_hi_negative: True
+Universal_B2_min_margin_over_2315 at U= 28 floor*10^12: 37924542
+Universal_B2J_min_margin_over_rec at U= 31 floor*10^12: 36017319
+Deg4_lower K27 B* floor*10^9: 30913677 tc_rec floor*10^9: 30892887 B*>tc: True
+Deg4_lower K28 B* floor*10^9: 29882109 tc_rec floor*10^9: 29887021 B*>tc: False
+Deg4_lower K29 B* floor*10^9: 28918134 tc_rec floor*10^9: 28914286 B*>tc: True
+Deg4_lower K30 B* floor*10^9: 28013038 tc_rec floor*10^9: 27972564 B*>tc: True
+Beta28_lower_from_K28_deg4 floor*10^12: 2315138209941 > 2315138/10^6
+t_crit_28_at_2315_hi floor*10^9: 29684450 < 29685/10^6
+
+[8. Correlated-support obstructions beyond 60 strings and small-m barrier (Theorems 11 and 12)]
+W18_06_E60_w90 floor*10^5: 1643064
+NEW_disj_E60_w90 floor*10^5: 1637061
+NEW_unbounded_m60_t29_lb floor*10^7: 289440
+NEW_unbounded_m60_t28_lb floor*10^7: 299149
+Beyond60_bench_exclusions (m, max_w, E floor*10^5):
+  m= 60 w<= 368 E floor*10^5= 1649937
+  m= 61 w<= 90 E floor*10^5= 1656481
+  m= 62 w<= 31 E floor*10^5= 1662874
+  m= 63 w<= 18 E floor*10^5= 1669537
+  m= 64 w<= 11 E floor*10^5= 1675955
+  m= 65 w<= 7 E floor*10^5= 1678819
+  m= 66 w<= 4 E floor*10^5= 1678565
+  m= 67 w<= 2 E floor*10^5= 1681357
+  m= 68 w<= 2 E floor*10^5= 1700000
+Beyond60_2315_exclusions (m, max_w, E floor*10^5):
+  m= 61 w<= 163 E floor*10^5= 1667799
+  m= 62 w<= 85 E floor*10^5= 1674469
+  m= 63 w<= 25 E floor*10^5= 1680361
+  m= 64 w<= 17 E floor*10^5= 1687047
+  m= 65 w<= 9 E floor*10^5= 1690540
+  m= 66 w<= 6 E floor*10^5= 1696831
+  m= 67 w<= 3 E floor*10^5= 1701754
+  m= 68 w<= 3 E floor*10^5= 1710614
+Extended_deletion_single_column_sizes_2_to_50: 49
+Extended_deletion_pool_sizes_2_to_59: 58
+Small_m_exact_barrier_Tstar4_Tstar5: 3 (verified at cap=99/100)
+
+[9. Boundary controls and negative controls]
+B8_T_eta_supports: 4 -> 16
+Negative_controls_total: 16 rejected_count: 16
+  PASS_MUTATION_REJECTED: NC01_signed_parity_int_and_u28_phase_flip
+  PASS_MUTATION_REJECTED: NC02_binary_singular_recurrence_J8
+  PASS_MUTATION_REJECTED: NC03_corrupted_orthogonal_K28
+  PASS_MUTATION_REJECTED: NC04_odd_dim_nonsquare_U28
+  PASS_MUTATION_REJECTED: NC05_dim6_mod7_obstruction_U28
+  PASS_MUTATION_REJECTED: NC06_reversed_mw_update_sign
+  PASS_MUTATION_REJECTED: NC07_independent_per_cell_shift_list
+  PASS_MUTATION_REJECTED: NC08_projection_4sum_and_complement
+  PASS_MUTATION_REJECTED: NC09_omitted_crossed_radial_penalty
+  PASS_MUTATION_REJECTED: NC10_dropped_imaginary_spoke_coord
+  PASS_MUTATION_REJECTED: NC11_omitted_row_tag_correction
+  PASS_MUTATION_REJECTED: NC12_wrong_grouped_flip_denominator
+  PASS_MUTATION_REJECTED: NC13_omitted_annihilator_reciprocal_tilt
+  PASS_MUTATION_REJECTED: NC14_3class_barrier_capacity_violation
+  PASS_MUTATION_REJECTED: NC15_B8_T_eta_support_violation
+  PASS_MUTATION_REJECTED: NC16_B10_rank_one_multiplier_not_rank_one
+
+[10. Proven positive margins across certified theorem comparisons]
+  margin Law2_pressure_slack_t28_new_minus_U_plus floor*10^15: 392752
+  margin Law1_pressure_slack_t28_w18_minus_U_plus floor*10^15: 406887
+  margin Beta28_new_below_2315141645e-9 floor*10^15: 660093
+  margin Beta28_w18_below_2315141651e-9 floor*10^15: 366965
+  margin Additive_17_margin_Mbin2_mL3 floor*10^15: 158848197752635
+  margin Additive_18_margin_Mbin1_mL3 floor*10^15: 111036790660237
+  margin Additive_18_margin_Mbin2_mL4 floor*10^15: 106011800247462
+  margin Universal_B2_min_margin_over_2315 floor*10^15: 37924542633
+  margin Universal_B2J_min_margin_outside_27_30 floor*10^15: 36017319592
+  margin K29_p4_lower_margin_over_tc28 floor*10^15: 3847952614
+  margin Unbounded_m60_log2_margin floor*10^15: 110677944613
+  margin Beyond60_bench_log2_margin floor*10^15: 24992976000
+  margin Beyond60_2315_log2_margin floor*10^15: 20637895360
+Smallest_proven_margin_name: Beta28_w18_below_2315141651e-9
+Smallest_proven_margin_floor*10^15: 366965
+Smallest_proven_margin_lb_rational: 73393/200000000000000

@@ -1,0 +1,31 @@
+PHASE16_W20_LANE03_VERIFICATION: ALL_CHECKS_PASSED
+CONSTANTS: lambda in (1246979603717467/2000000000000000, 779362252323417/1250000000000000); theta in (8835/100000, 8836/100000); decay_gt_1_7=True
+DEFICITS: 1-1/sqrt(2) > 2928/10000; 2-sqrt(2) > 5857/10000; stack2_coeff > 3878/10000; lam-stack2 < 2357/10000; horiz_trace_lt_4=True; r_checks=9; m_tail_nonzero=2..200; deg1_B0_ge_1=7..200
+HYPERBOLIC_2X2_PIVOTS: 3x3=(2,1,0,piv2=1); 4x4=(2,2,0,piv2=2); H2_zero_diag=(2,2,0,piv2=2)
+FIXTURE_A_TAIL2: m=3 n1=2 B0=2 b=6 tail=2 words=10 sigma_rank=4 max_neg_dev=2 max_off=1/3 comm=[4, 4] concat=[4, 4] fourier=(4, 6)
+FIXTURE_B_TAIL0: m=3 n1=3 B0=2 b=8 tail=0 words=36 sigma_rank=8 max_neg_dev=0 max_off=0 comm=[4, 4, 4, 4, 4, 4] concat=[6, 6, 6] fourier=(8, 8) mag_inv=True
+FIXTURE_C_TAIL1: m=4 n1=4 B0=3 b=15 tail=1 words=15 sigma_rank=5 max_neg_dev=1 max_off=1/15 comm_len=12 concat=[12, 12, 12, 12]
+RECIPROCAL_POS_L3: n1=2 B0=2 b=6 comm=[4, 4] concat=[4, 4] all_H_pd=True
+CUBE_ROOT_QOMEGA: verified_pairs=[(2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (4, 1), (4, 2)] all_det_E_nonzero=True all_det_Rstack_nonzero=True all_ranks_exact=True
+GENERIC_VS_UNIVERSAL_B0_1: deg_detE=4 deg_comm=[1, 1] gen_comm=[2, 2] exact_det_formula=True
+NEGATIVE_CONTROLS: total=20 all_rejected=True
+  NC_PASS_REJECT NC1_reversed_slice -> intertwining_failed+nonzero_A_commutator
+  NC_PASS_REJECT NC2a_changed_walsh_sign_tail0 -> nonzero_xor_negative_index_out_of_tail_band
+  NC_PASS_REJECT NC2b_changed_walsh_sign_tail2 -> sigma_not_equal_to_restricted_walsh_gram
+  NC_PASS_REJECT NC3_positive_control_as_walsh -> nonzero_xor_negative_index_out_of_tail_band
+  NC_PASS_REJECT NC4_raw_trace_as_walsh -> raw_trace_magnitude_drift
+  NC_PASS_REJECT NC5a_repeated_group_cube -> singular_evaluation_E
+  NC_PASS_REJECT NC5b_single_cube_root -> singular_evaluation_E
+  NC_PASS_REJECT NC6_zero_weight_singular_Rstack -> r_stack_singular_rank_drop
+  NC_PASS_REJECT NC7a_duplicated_slots -> duplicated_column_slot
+  NC_PASS_REJECT NC7b_dropped_output_height -> output_height_first_inequality_failed
+  NC_PASS_REJECT NC8a_free_inertia_homogeneity -> homogeneity_failed
+  NC_PASS_REJECT NC8b_free_inertia_additivity_balanced -> additivity_failed
+  NC_PASS_REJECT NC8c_free_inertia_additivity_unconditional -> additivity_failed
+  NC_PASS_REJECT NC9_rational_readout_two_chambers -> only_trivial_zero_solution
+  NC_PASS_REJECT NC10_independent_E_conjugation -> intertwining_failed
+  NC_PASS_REJECT NC11_commutator_transfer_deficit -> strictly_negative_commutator_transfer_margin
+  NC_PASS_REJECT NC12_B1_quantifier_swap -> no_common_system_independent_child
+  NC_PASS_REJECT NC13_B8_fourier_dominance_shortcut -> support_expanded_beyond_common_label
+  NC_PASS_REJECT NC14_B10_rank_one_gauge -> multiplicative_gauge_preserves_full_rank
+  NC_PASS_REJECT NC15_B2_tier_leakage -> forbidden_tier_Forbidden_Stability_Tier(c2)
